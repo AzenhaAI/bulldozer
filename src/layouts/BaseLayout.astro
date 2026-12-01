@@ -69,9 +69,8 @@ const fullTitle = title ? fitTitle([`${title} · BullDozer`, title, dropParen(ti
 const nDatasets = datasets.length;
 const nCountries = buildCountryIndex().length;
 // What the app lists (data/catalog.json): without the single-country series.
-const nIndicators = datasets.filter((d) => !d.slug.startsWith('rlms-') && !d.slug.startsWith('cbr-')).length;
 // The A6 flyer's wording (19 Nov 2026), as on the share card (scripts/og_site.mjs).
-const desc = fitDesc(description ?? `The world in numbers, sourced: ${nIndicators} indicators with every country ranked, maps, world surveys, country profiles and Ask AI. Free, no account, no ads.`);
+const desc = fitDesc(description ?? `The world in numbers, sourced: 300+ indicators with every country ranked, maps, world surveys, country profiles and Ask AI. Free, no account, no ads.`);
 const canonical = new URL(Astro.url.pathname, 'https://azenha.ai').href;
 // Site-level entity markup, homepage only (Google reads WebSite/SearchAction from
 // the site root). The SearchAction declares the on-site search so Google can offer

@@ -27,7 +27,7 @@ const out = args.includes('--out') ? args[args.indexOf('--out') + 1] : join(site
 const catalogFile = join(site, 'dist', 'data', 'catalog.json');
 if (!existsSync(catalogFile)) throw new Error('dist/data/catalog.json is missing: run npm run build first');
 const nIndicators = JSON.parse(readFileSync(catalogFile, 'utf8')).length;
-const indicators = `${Math.floor(nIndicators / 10) * 10}+`;
+const indicators = '300+'; // owner decision 1.12.2026: one rounded figure everywhere
 
 const icon = readFileSync(join(site, 'public', 'icon-512.png')).toString('base64');
 const F = 'Helvetica Neue, Helvetica, Arial, sans-serif';
