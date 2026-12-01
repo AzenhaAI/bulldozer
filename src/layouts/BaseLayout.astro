@@ -68,7 +68,6 @@ const fullTitle = title ? fitTitle([`${title} · BullDozer`, title, dropParen(ti
 // long after the catalogue passed 230.
 const nDatasets = datasets.length;
 const nCountries = buildCountryIndex().length;
-// What the app lists (data/catalog.json): without the single-country series.
 // The A6 flyer's wording (19 Nov 2026), as on the share card (scripts/og_site.mjs).
 const desc = fitDesc(description ?? `The world in numbers, sourced: 300+ indicators with every country ranked, maps, world surveys, country profiles and Ask AI. Free, no account, no ads.`);
 const canonical = new URL(Astro.url.pathname, 'https://azenha.ai').href;
