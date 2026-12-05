@@ -572,6 +572,9 @@ table.data td.num { text-align: right; font-family: var(--mono); }
 
 /* Footer */
 .site-footer { border-top: 1px solid var(--border); margin-top: 40px; padding: 28px 0; color: var(--text-dim); font-size: 13px; }
+.foot-social { display: inline-flex; align-items: center; gap: 11px; margin-left: 12px; vertical-align: middle; }
+.foot-social .soc { display: inline-flex; color: var(--text-dim); line-height: 0; transition: color 0.15s ease; }
+.foot-social .soc:hover { color: var(--accent); text-decoration: none; }
 .site-footer .container { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
 
 /* ---- mobile: keep charts and tables inside the viewport ---- */
