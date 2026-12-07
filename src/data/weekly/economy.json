@@ -1,5 +1,5 @@
 {
- "asOf": "2026-11-30",
+ "asOf": "2026-12-07",
  "forecastYear": "2026",
  "degraded": [
   "OECD OECD.SDD.NAD,DSD_NAMAIN1@DF_QNA_EXPENDITURE_GROWTH_OECD,1.1",
@@ -29,8 +29,8 @@
    },
    "cpiForecast": 3.6,
    "unemployment": {
-    "value": 3.9,
-    "period": "Oct 2026",
+    "value": 3.8,
+    "period": "Nov 2026",
     "source": "ILO"
    },
    "currentAccount": -3.9,
@@ -68,10 +68,10 @@
    "budgetBalance": -8,
    "yield10y": null,
    "currency": {
-    "perUsd": 6.65,
-    "period": "30 Nov 2026",
+    "perUsd": 6.67,
+    "period": "7 Dec 2026",
     "source": "ECB",
-    "changeYoy": 6.4
+    "changeYoy": 6.1
    }
   },
   {
@@ -96,7 +96,7 @@
    "cpiForecast": 2,
    "unemployment": {
     "value": 2.4,
-    "period": "Sep 2026",
+    "period": "Oct 2026",
     "source": "ILO"
    },
    "currentAccount": 4.6,
@@ -109,9 +109,9 @@
    },
    "currency": {
     "perUsd": 160,
-    "period": "30 Nov 2026",
+    "period": "7 Dec 2026",
     "source": "ECB",
-    "changeYoy": -2.2
+    "changeYoy": -3.2
    }
   },
   {
@@ -149,9 +149,9 @@
    },
    "currency": {
     "perUsd": 0.77,
-    "period": "30 Nov 2026",
+    "period": "7 Dec 2026",
     "source": "ECB",
-    "changeYoy": -1.3
+    "changeYoy": -2.7
    }
   },
   {
@@ -188,10 +188,10 @@
     "changeBp": 75
    },
    "currency": {
-    "perUsd": 1.43,
-    "period": "30 Nov 2026",
+    "perUsd": 1.42,
+    "period": "7 Dec 2026",
     "source": "ECB",
-    "changeYoy": -1.8
+    "changeYoy": -2
    }
   },
   {
@@ -200,23 +200,23 @@
    "gdp": {
     "value": 1.3,
     "period": "Q3 2026",
-    "source": "OECD"
+    "source": "IMF"
    },
    "gdpQoqAnn": {
     "value": 1.7,
     "period": "Q3 2026",
-    "source": "OECD"
+    "source": "IMF"
    },
    "gdpForecast": 1.1,
    "cpi": {
-    "value": 4,
-    "period": "Oct 2026",
+    "value": 3.7,
+    "period": "Nov 2026",
     "source": "Eurostat"
    },
    "cpiForecast": 3.1,
    "unemployment": {
-    "value": 6.5,
-    "period": "Sep 2026",
+    "value": 6.6,
+    "period": "Oct 2026",
     "source": "Eurostat"
    },
    "currentAccount": 1.2,
@@ -229,9 +229,9 @@
    },
    "currency": {
     "perUsd": 0.92,
-    "period": "30 Nov 2026",
+    "period": "7 Dec 2026",
     "source": "ECB",
-    "changeYoy": -5.8
+    "changeYoy": -6.7
    }
   },
   {
@@ -240,23 +240,23 @@
    "gdp": {
     "value": 0.6,
     "period": "Q3 2026",
-    "source": "OECD"
+    "source": "IMF"
    },
    "gdpQoqAnn": {
     "value": 0.9,
     "period": "Q3 2026",
-    "source": "OECD"
+    "source": "IMF"
    },
    "gdpForecast": 0.6,
    "cpi": {
-    "value": 3.5,
-    "period": "Oct 2026",
+    "value": 3.1,
+    "period": "Nov 2026",
     "source": "Eurostat"
    },
    "cpiForecast": 3.1,
    "unemployment": {
-    "value": 6.3,
-    "period": "Sep 2026",
+    "value": 6.6,
+    "period": "Oct 2026",
     "source": "Eurostat"
    },
    "currentAccount": 1.4,
@@ -269,9 +269,9 @@
    },
    "currency": {
     "perUsd": 0.92,
-    "period": "30 Nov 2026",
+    "period": "7 Dec 2026",
     "source": "ECB",
-    "changeYoy": -5.8
+    "changeYoy": -6.7
    }
   },
   {
@@ -289,14 +289,14 @@
    },
    "gdpForecast": 0.7,
    "cpi": {
-    "value": 5.2,
-    "period": "Oct 2026",
+    "value": 5.1,
+    "period": "Nov 2026",
     "source": "Eurostat"
    },
    "cpiForecast": 3.8,
    "unemployment": {
-    "value": 6,
-    "period": "Sep 2026",
+    "value": 6.6,
+    "period": "Oct 2026",
     "source": "Eurostat"
    },
    "currentAccount": -2.8,
@@ -309,9 +309,9 @@
    },
    "currency": {
     "perUsd": 0.92,
-    "period": "30 Nov 2026",
+    "period": "7 Dec 2026",
     "source": "ECB",
-    "changeYoy": -5.8
+    "changeYoy": -6.7
    }
   },
   {
@@ -320,23 +320,23 @@
    "gdp": {
     "value": -0.1,
     "period": "Q3 2026",
-    "source": "OECD"
+    "source": "IMF"
    },
    "gdpQoqAnn": {
     "value": -0.5,
     "period": "Q3 2026",
-    "source": "OECD"
+    "source": "IMF"
    },
    "gdpForecast": 0.4,
    "cpi": {
-    "value": 3.7,
-    "period": "Oct 2026",
+    "value": 3.2,
+    "period": "Nov 2026",
     "source": "Eurostat"
    },
    "cpiForecast": 2.4,
    "unemployment": {
-    "value": 8.5,
-    "period": "Sep 2026",
+    "value": 8.3,
+    "period": "Oct 2026",
     "source": "Eurostat"
    },
    "currentAccount": -0.7,
@@ -349,9 +349,9 @@
    },
    "currency": {
     "perUsd": 0.92,
-    "period": "30 Nov 2026",
+    "period": "7 Dec 2026",
     "source": "ECB",
-    "changeYoy": -5.8
+    "changeYoy": -6.7
    }
   },
   {
@@ -360,23 +360,23 @@
    "gdp": {
     "value": 1.2,
     "period": "Q3 2026",
-    "source": "OECD"
+    "source": "IMF"
    },
    "gdpQoqAnn": {
     "value": 0.9,
     "period": "Q3 2026",
-    "source": "OECD"
+    "source": "IMF"
    },
    "gdpForecast": 1.3,
    "cpi": {
-    "value": 2.9,
-    "period": "Oct 2026",
+    "value": 2.7,
+    "period": "Nov 2026",
     "source": "Eurostat"
    },
    "cpiForecast": 2.7,
    "unemployment": {
     "value": 4.1,
-    "period": "Sep 2026",
+    "period": "Oct 2026",
     "source": "Eurostat"
    },
    "currentAccount": 4.5,
@@ -389,9 +389,9 @@
    },
    "currency": {
     "perUsd": 0.92,
-    "period": "30 Nov 2026",
+    "period": "7 Dec 2026",
     "source": "ECB",
-    "changeYoy": -5.8
+    "changeYoy": -6.7
    }
   },
   {
@@ -400,23 +400,23 @@
    "gdp": {
     "value": 1.9,
     "period": "Q2 2026",
-    "source": "OECD"
+    "source": "IMF"
    },
    "gdpQoqAnn": {
     "value": 1.4,
     "period": "Q2 2026",
-    "source": "OECD"
+    "source": "IMF"
    },
    "gdpForecast": 1.8,
    "cpi": {
-    "value": 5.7,
-    "period": "Oct 2026",
+    "value": 4.5,
+    "period": "Nov 2026",
     "source": "Eurostat"
    },
    "cpiForecast": 4.2,
    "unemployment": {
-    "value": 7.6,
-    "period": "Sep 2026",
+    "value": 7.7,
+    "period": "Oct 2026",
     "source": "Eurostat"
    },
    "currentAccount": -6.6,
@@ -429,9 +429,9 @@
    },
    "currency": {
     "perUsd": 0.92,
-    "period": "30 Nov 2026",
+    "period": "7 Dec 2026",
     "source": "ECB",
-    "changeYoy": -5.8
+    "changeYoy": -6.7
    }
   },
   {
@@ -440,23 +440,23 @@
    "gdp": {
     "value": 0.8,
     "period": "Q3 2026",
-    "source": "OECD"
+    "source": "IMF"
    },
    "gdpQoqAnn": {
     "value": 0.1,
     "period": "Q3 2026",
-    "source": "OECD"
+    "source": "IMF"
    },
    "gdpForecast": 0.8,
    "cpi": {
     "value": 5.6,
-    "period": "Oct 2026",
+    "period": "Nov 2026",
     "source": "Eurostat"
    },
    "cpiForecast": 3.3,
    "unemployment": {
-    "value": 6.3,
-    "period": "Sep 2026",
+    "value": 6.5,
+    "period": "Oct 2026",
     "source": "Eurostat"
    },
    "currentAccount": 0.7,
@@ -469,9 +469,9 @@
    },
    "currency": {
     "perUsd": 0.92,
-    "period": "30 Nov 2026",
+    "period": "7 Dec 2026",
     "source": "ECB",
-    "changeYoy": -5.8
+    "changeYoy": -6.7
    }
   },
   {
@@ -480,17 +480,17 @@
    "gdp": {
     "value": 2.1,
     "period": "Q3 2026",
-    "source": "OECD"
+    "source": "IMF"
    },
    "gdpQoqAnn": {
     "value": 2.6,
     "period": "Q3 2026",
-    "source": "OECD"
+    "source": "IMF"
    },
    "gdpForecast": 1.5,
    "cpi": {
-    "value": 3.3,
-    "period": "Oct 2026",
+    "value": 3,
+    "period": "Nov 2026",
     "source": "Eurostat"
    },
    "cpiForecast": 2.9,
@@ -509,9 +509,9 @@
    },
    "currency": {
     "perUsd": 0.92,
-    "period": "30 Nov 2026",
+    "period": "7 Dec 2026",
     "source": "ECB",
-    "changeYoy": -5.8
+    "changeYoy": -6.7
    }
   },
   {
@@ -520,23 +520,23 @@
    "gdp": {
     "value": 2.7,
     "period": "Q3 2026",
-    "source": "OECD"
+    "source": "IMF"
    },
    "gdpQoqAnn": {
     "value": 2.6,
     "period": "Q3 2026",
-    "source": "OECD"
+    "source": "IMF"
    },
    "gdpForecast": 2.5,
    "cpi": {
-    "value": 4.9,
-    "period": "Oct 2026",
+    "value": 4.1,
+    "period": "Nov 2026",
     "source": "Eurostat"
    },
    "cpiForecast": 3.7,
    "unemployment": {
     "value": 10.3,
-    "period": "Sep 2026",
+    "period": "Oct 2026",
     "source": "Eurostat"
    },
    "currentAccount": 2.6,
@@ -549,9 +549,9 @@
    },
    "currency": {
     "perUsd": 0.92,
-    "period": "30 Nov 2026",
+    "period": "7 Dec 2026",
     "source": "ECB",
-    "changeYoy": -5.8
+    "changeYoy": -6.7
    }
   },
   {
@@ -560,12 +560,12 @@
    "gdp": {
     "value": 1.6,
     "period": "Q3 2026",
-    "source": "OECD"
+    "source": "IMF"
    },
    "gdpQoqAnn": {
-    "value": 2,
+    "value": 2.2,
     "period": "Q3 2026",
-    "source": "OECD"
+    "source": "IMF"
    },
    "gdpForecast": 1.8,
    "cpi": {
@@ -575,8 +575,8 @@
    },
    "cpiForecast": 2.1,
    "unemployment": {
-    "value": 2.8,
-    "period": "Sep 2026",
+    "value": 3,
+    "period": "Oct 2026",
     "source": "Eurostat"
    },
    "currentAccount": -1.9,
@@ -589,9 +589,9 @@
    },
    "currency": {
     "perUsd": 22.4,
-    "period": "30 Nov 2026",
+    "period": "7 Dec 2026",
     "source": "ECB",
-    "changeYoy": -6.7
+    "changeYoy": -7.4
    }
   },
   {
@@ -600,12 +600,12 @@
    "gdp": {
     "value": 5.7,
     "period": "Q2 2026",
-    "source": "OECD"
+    "source": "IMF"
    },
    "gdpQoqAnn": {
     "value": 3.6,
     "period": "Q2 2026",
-    "source": "OECD"
+    "source": "IMF"
    },
    "gdpForecast": 3.7,
    "cpi": {
@@ -615,8 +615,8 @@
    },
    "cpiForecast": 1.8,
    "unemployment": {
-    "value": 6.8,
-    "period": "Sep 2026",
+    "value": 6.6,
+    "period": "Oct 2026",
     "source": "Eurostat"
    },
    "currentAccount": 11.2,
@@ -628,10 +628,10 @@
     "changeBp": 73
    },
    "currency": {
-    "perUsd": 6.86,
-    "period": "30 Nov 2026",
+    "perUsd": 6.88,
+    "period": "7 Dec 2026",
     "source": "ECB",
-    "changeYoy": -5.9
+    "changeYoy": -6.8
    }
   },
   {
@@ -640,12 +640,12 @@
    "gdp": {
     "value": 1.6,
     "period": "Q2 2026",
-    "source": "OECD"
+    "source": "IMF"
    },
    "gdpQoqAnn": {
     "value": 2.7,
     "period": "Q2 2026",
-    "source": "OECD"
+    "source": "IMF"
    },
    "gdpForecast": 1.5,
    "cpi": {
@@ -668,10 +668,10 @@
     "changeBp": 47
    },
    "currency": {
-    "perUsd": 9.83,
-    "period": "30 Nov 2026",
+    "perUsd": 9.89,
+    "period": "7 Dec 2026",
     "source": "ECB",
-    "changeYoy": 3.4
+    "changeYoy": 2.1
    }
   },
   {
@@ -680,12 +680,12 @@
    "gdp": {
     "value": 4,
     "period": "Q2 2026",
-    "source": "OECD"
+    "source": "IMF"
    },
    "gdpQoqAnn": {
     "value": 4.5,
     "period": "Q2 2026",
-    "source": "OECD"
+    "source": "IMF"
    },
    "gdpForecast": 3.4,
    "cpi": {
@@ -695,8 +695,8 @@
    },
    "cpiForecast": 3.2,
    "unemployment": {
-    "value": 3.4,
-    "period": "Sep 2026",
+    "value": 3.6,
+    "period": "Oct 2026",
     "source": "Eurostat"
    },
    "currentAccount": -1.9,
@@ -708,10 +708,10 @@
     "changeBp": 92
    },
    "currency": {
-    "perUsd": 4.11,
-    "period": "30 Nov 2026",
+    "perUsd": 4.08,
+    "period": "7 Dec 2026",
     "source": "ECB",
-    "changeYoy": -10.8
+    "changeYoy": -10.9
    }
   },
   {
@@ -747,12 +747,12 @@
    "gdp": {
     "value": 2.8,
     "period": "Q3 2026",
-    "source": "OECD"
+    "source": "IMF"
    },
    "gdpQoqAnn": {
     "value": 1.8,
     "period": "Q3 2026",
-    "source": "OECD"
+    "source": "IMF"
    },
    "gdpForecast": 2.5,
    "cpi": {
@@ -776,9 +776,9 @@
    },
    "currency": {
     "perUsd": 10.3,
-    "period": "30 Nov 2026",
+    "period": "7 Dec 2026",
     "source": "ECB",
-    "changeYoy": -8
+    "changeYoy": -8.8
    }
   },
   {
@@ -787,12 +787,12 @@
    "gdp": {
     "value": 2.6,
     "period": "Q2 2026",
-    "source": "OECD"
+    "source": "IMF"
    },
    "gdpQoqAnn": {
     "value": 7.8,
     "period": "Q2 2026",
-    "source": "OECD"
+    "source": "IMF"
    },
    "gdpForecast": 1.9,
    "cpi": {
@@ -815,10 +815,10 @@
     "changeBp": 33
    },
    "currency": {
-    "perUsd": 0.84,
-    "period": "30 Nov 2026",
+    "perUsd": 0.85,
+    "period": "7 Dec 2026",
     "source": "ECB",
-    "changeYoy": -4.1
+    "changeYoy": -5.6
    }
   },
   {
@@ -827,12 +827,12 @@
    "gdp": {
     "value": 2.6,
     "period": "Q2 2026",
-    "source": "OECD"
+    "source": "IMF"
    },
    "gdpQoqAnn": {
     "value": 4.6,
     "period": "Q2 2026",
-    "source": "OECD"
+    "source": "IMF"
    },
    "gdpForecast": 2.7,
    "cpi": {
@@ -850,10 +850,10 @@
    "budgetBalance": -3.1,
    "yield10y": null,
    "currency": {
-    "perUsd": 50.8,
-    "period": "30 Nov 2026",
+    "perUsd": 51,
+    "period": "7 Dec 2026",
     "source": "ECB",
-    "changeYoy": -16.4
+    "changeYoy": -16.7
    }
   },
   {
@@ -871,8 +871,8 @@
    },
    "gdpForecast": 1.9,
    "cpi": {
-    "value": 4.3,
-    "period": "Sep 2026",
+    "value": 4.9,
+    "period": "Oct 2026",
     "source": "IMF"
    },
    "cpiForecast": 3.9,
@@ -890,10 +890,10 @@
     "changeBp": 103
    },
    "currency": {
-    "perUsd": 1.51,
-    "period": "30 Nov 2026",
+    "perUsd": 1.52,
+    "period": "7 Dec 2026",
     "source": "ECB",
-    "changeYoy": 1.3
+    "changeYoy": -0.7
    }
   },
   {
@@ -918,7 +918,7 @@
    "yield10y": null,
    "currency": {
     "perUsd": 7.83,
-    "period": "30 Nov 2026",
+    "period": "7 Dec 2026",
     "source": "ECB",
     "changeYoy": -0.6
    }
@@ -952,10 +952,10 @@
    "budgetBalance": -7.5,
    "yield10y": null,
    "currency": {
-    "perUsd": 92.3,
-    "period": "30 Nov 2026",
+    "perUsd": 92.7,
+    "period": "7 Dec 2026",
     "source": "ECB",
-    "changeYoy": -3.1
+    "changeYoy": -3
    }
   },
   {
@@ -983,10 +983,10 @@
    "budgetBalance": -2.9,
    "yield10y": null,
    "currency": {
-    "perUsd": 18394,
-    "period": "30 Nov 2026",
+    "perUsd": 18374,
+    "period": "7 Dec 2026",
     "source": "ECB",
-    "changeYoy": -9.4
+    "changeYoy": -9.3
    }
   },
   {
@@ -1014,10 +1014,10 @@
    "budgetBalance": -3.5,
    "yield10y": null,
    "currency": {
-    "perUsd": 4.13,
-    "period": "30 Nov 2026",
+    "perUsd": 4.16,
+    "period": "7 Dec 2026",
     "source": "ECB",
-    "changeYoy": 0.2
+    "changeYoy": -1.2
    }
   },
   {
@@ -1027,8 +1027,8 @@
    "gdpQoqAnn": null,
    "gdpForecast": 3.6,
    "cpi": {
-    "value": 9.6,
-    "period": "Oct 2026",
+    "value": 9.7,
+    "period": "Nov 2026",
     "source": "IMF"
    },
    "cpiForecast": 7.1,
@@ -1051,13 +1051,13 @@
    "iso": "PHL",
    "name": "Philippines",
    "gdp": {
-    "value": 2.8,
-    "period": "Q1 2026",
+    "value": 2.3,
+    "period": "Q3 2026",
     "source": "IMF"
    },
    "gdpQoqAnn": {
-    "value": 3.8,
-    "period": "Q1 2026",
+    "value": 0.3,
+    "period": "Q3 2026",
     "source": "IMF"
    },
    "gdpForecast": 3.4,
@@ -1076,8 +1076,8 @@
    "budgetBalance": -4.2,
    "yield10y": null,
    "currency": {
-    "perUsd": 63.8,
-    "period": "30 Nov 2026",
+    "perUsd": 64.2,
+    "period": "7 Dec 2026",
     "source": "ECB",
     "changeYoy": -8
    }
@@ -1097,8 +1097,8 @@
    },
    "gdpForecast": 5,
    "cpi": {
-    "value": 2.2,
-    "period": "Sep 2026",
+    "value": 1.9,
+    "period": "Oct 2026",
     "source": "IMF"
    },
    "cpiForecast": 2.3,
@@ -1112,9 +1112,9 @@
    "yield10y": null,
    "currency": {
     "perUsd": 1.29,
-    "period": "30 Nov 2026",
+    "period": "7 Dec 2026",
     "source": "ECB",
-    "changeYoy": 0.5
+    "changeYoy": 0.2
    }
   },
   {
@@ -1151,10 +1151,10 @@
     "changeBp": 128
    },
    "currency": {
-    "perUsd": 1331,
-    "period": "30 Nov 2026",
+    "perUsd": 1312,
+    "period": "7 Dec 2026",
     "source": "ECB",
-    "changeYoy": 10.4
+    "changeYoy": 12.2
    }
   },
   {
@@ -1206,9 +1206,9 @@
    "yield10y": null,
    "currency": {
     "perUsd": 33.9,
-    "period": "30 Nov 2026",
+    "period": "7 Dec 2026",
     "source": "ECB",
-    "changeYoy": -5
+    "changeYoy": -5.9
    }
   },
   {
@@ -1275,10 +1275,10 @@
    "budgetBalance": -8.1,
    "yield10y": null,
    "currency": {
-    "perUsd": 5.56,
-    "period": "30 Nov 2026",
+    "perUsd": 5.69,
+    "period": "7 Dec 2026",
     "source": "ECB",
-    "changeYoy": -4
+    "changeYoy": -6.6
    }
   },
   {
@@ -1395,10 +1395,10 @@
     "changeBp": 54
    },
    "currency": {
-    "perUsd": 19.7,
-    "period": "30 Nov 2026",
+    "perUsd": 19.8,
+    "period": "7 Dec 2026",
     "source": "ECB",
-    "changeYoy": -6.9
+    "changeYoy": -8.1
    }
   },
   {
@@ -1489,10 +1489,10 @@
     "changeBp": 28
    },
    "currency": {
-    "perUsd": 3.31,
-    "period": "30 Nov 2026",
+    "perUsd": 3.3,
+    "period": "7 Dec 2026",
     "source": "ECB",
-    "changeYoy": -1.5
+    "changeYoy": -2
    }
   },
   {
@@ -1525,7 +1525,7 @@
    "yield10y": null,
    "currency": {
     "perUsd": 3.75,
-    "period": "Oct 2026",
+    "period": "Nov 2026",
     "source": "IMF",
     "changeYoy": 0
    }
@@ -1559,10 +1559,10 @@
    "budgetBalance": -4.4,
    "yield10y": null,
    "currency": {
-    "perUsd": 17.5,
-    "period": "30 Nov 2026",
+    "perUsd": 17.4,
+    "period": "7 Dec 2026",
     "source": "ECB",
-    "changeYoy": -1.9
+    "changeYoy": -2.7
    }
   }
  ],
