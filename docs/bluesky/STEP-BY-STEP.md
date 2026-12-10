@@ -6,6 +6,7 @@
 |---|---|
 | `profile/avatar-1000.png` | аватар |
 | `profile/banner-3000x1000.png` | обложка профиля |
+| `p0-intro.png` | картинка для первого поста |
 | `POSTS.md` | тексты постов и alt-тексты, готовые к копированию |
 | `p1…p6-*.png` | картинки к постам; внизу у каждой плашка: Azenha.AI, BullDozer Stats, бейджи сторов, QR `azenha.ai/qr/bulldozer?s=bluesky_post` |
 
@@ -96,7 +97,7 @@ Analytics studio in Madeira. BullDozer: 300+ public datasets, every number linke
 
 1. Нажмите **New Post** (карандаш).
 2. Скопируйте текст **p0** из `POSTS.md`.
-3. Подождите 2–3 секунды: под текстом появится карточка ссылки с картинкой BullDozer. Карточку не удаляйте.
+3. Прикрепите картинку `p0-intro.png` → на превью **ALT** → вставьте alt-текст p0 из `POSTS.md` → **Save**.
 4. Внизу окна проверьте, что язык поста — **English**.
 5. **Post**.
 6. На опубликованном посте: **⋯ → Pin to your profile**.

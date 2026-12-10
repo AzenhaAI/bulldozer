@@ -2,7 +2,7 @@
 Каждый блок копируйте целиком: кнопка копирования справа вверху блока (на GitHub) или выделить всё внутри.
 
 ## p0 · 2026-12-11 (Fri), right after the profile is set up
-Без картинки: дождитесь, пока под текстом появится карточка ссылки.
+Картинка: `p0-intro.png`
 
 **Текст поста** (284 символов):
 
@@ -13,6 +13,12 @@ We build BullDozer: 300+ public datasets, every number linked to its source. Her
 
 #dataviz #opendata
 https://azenha.ai/bulldozer/?utm_source=bluesky&utm_medium=social&utm_campaign=intro
+```
+
+**Alt-текст картинки:**
+
+```text
+Intro card on dark green. Azenha.AI logo (a wheel) and the line "One chart, one number, one source." Below, the BullDozer Stats app icon with "The world in numbers, sourced" and four points: 300+ public datasets parsed from the original publishers; every country ranked, with maps, world surveys and country profiles; every number sourced, with source, year and licence on each chart; free, no account, no ads, on iPhone, Android and the web. On the right, a QR code and App Store and Google Play badges. Bottom: azenha.ai/bulldozer.
 ```
 
 ## p1 · 2026-12-14 (Mon) 15:00 Lisbon

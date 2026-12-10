@@ -4,7 +4,7 @@
 // the page link. The QR redirects by phone: iPhone -> App Store, Android ->
 // Google Play, anything else -> the site; s= tags the source.
 //
-//   node docs/bluesky/profile/make_brand.cjs <qr_banner.svg> <qr_post.svg>
+//   node docs/bluesky/profile/make_brand.cjs <qr_banner.svg> <qr_post.svg> <qr_intro.svg>
 // QR SVGs: segno, https://azenha.ai/qr/bulldozer?s=bluesky_banner / ?s=bluesky_post
 const { chromium } = require('playwright');
 const fs = require('fs');
@@ -12,7 +12,7 @@ const path = require('path');
 const here = __dirname;
 const repo = path.join(here, '..', '..', '..');
 const icon = fs.readFileSync(path.join(repo, 'public', 'icon-512.png')).toString('base64');
-const [qrBanner, qrPost] = process.argv.slice(2).map((f) => fs.readFileSync(f, 'utf8'));
+const [qrBanner, qrPost, qrPost0] = process.argv.slice(2).map((f) => fs.readFileSync(f, 'utf8'));
 
 const C = { bg: '#16382A', ink: '#EAE3D2', dim: '#B9C2B5', gold: '#C9A227' };
 const wheel = (s) => `<svg width="${s}" height="${s}" viewBox="0 0 64 64"><g stroke="${C.ink}" stroke-width="3.4" fill="none" stroke-linecap="round"><circle cx="32" cy="32" r="22.7"/><line x1="32" y1="9.3" x2="32" y2="54.7"/><line x1="51.66" y1="20.65" x2="12.34" y2="43.35"/><line x1="51.66" y1="43.35" x2="12.34" y2="20.65"/></g><circle cx="32" cy="32" r="4" fill="${C.gold}"/></svg>`;
@@ -57,5 +57,28 @@ const appRow = (h, fs1, fs2) => `<div style="display:flex;align-items:center;gap
     ${qrBox(qrPost, 120, 8)}
   </div>`);
   await p.screenshot({ path: path.join(here, 'strip-1600.png') });
+
+  // First post (p0): who we are, what BullDozer is, where to get it.
+  await p.setViewportSize({ width: 1600, height: 1000 });
+  const items = [
+    ['300+ public datasets', 'parsed from the original publishers'],
+    ['Every country ranked', 'maps, world surveys, country profiles'],
+    ['Every number sourced', 'source, year, licence on each chart'],
+    ['Free', 'no account, no ads · iPhone, Android and the web'],
+  ].map(([a, t]) => `<div style="display:flex;gap:18px;align-items:baseline;margin-top:22px"><div style="width:14px;height:14px;border-radius:7px;background:${C.gold};flex:none;transform:translateY(-3px)"></div><div style="font-size:31px"><b>${a}</b> <span style="color:${C.dim}">— ${t}</span></div></div>`).join('');
+  await p.setContent(`${css}<div style="position:relative;width:1600px;height:1000px;padding:70px 80px">
+    <div style="position:absolute;top:0;left:0;right:0;height:10px;background:${C.gold}"></div>
+    <div style="display:flex;align-items:center;gap:26px">${wheel(96)}<div style="font-weight:700;font-size:76px;letter-spacing:-1.5px">Azenha.AI</div></div>
+    <div style="font-size:46px;font-weight:600;margin-top:44px;color:${C.gold}">One chart, one number, one source.</div>
+    <div style="margin-top:44px">${appRow(104, 50, 32)}</div>
+    <div style="margin-top:18px">${items}</div>
+    <div style="position:absolute;right:80px;top:150px;display:flex;flex-direction:column;align-items:center;gap:26px">
+      ${qrBox(qrPost0, 300, 20)}
+      <div style="display:flex;flex-direction:column;gap:16px">${appStore(1.4)}${play(1.4)}</div></div>
+    <div style="position:absolute;left:80px;right:80px;bottom:56px;display:flex;justify-content:space-between;align-items:baseline">
+      <div style="font-size:44px;font-weight:700;color:${C.gold}">azenha.ai/bulldozer</div>
+      <div style="font-size:28px;color:${C.dim}">Scan: iPhone → App Store · Android → Google Play</div></div>
+  </div>`);
+  await p.screenshot({ path: path.join(here, '..', 'p0-intro.png') });
   await b.close();
 })();
