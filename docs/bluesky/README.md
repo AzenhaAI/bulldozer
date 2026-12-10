@@ -24,7 +24,7 @@
 5. Нажать «Verify» → «Update».
 6. Имя: `Azenha.AI`. Аватар `profile/avatar-1000.png`, обложка `profile/banner-3000x1000.png` (колесо с azenha.ai/favicon.svg).
 7. Bio (≤256 символов):
-   `Analytics studio in Funchal, Madeira. BullDozer: 300+ public datasets, every number linked to its source. One chart, one number, one source. azenha.ai/bulldozer`
+   `Analytics studio in Madeira. BullDozer: 300+ public datasets, every number linked to its source. One chart, one number, one source. azenha.ai/bulldozer`
 8. Закрепить пост p1 после публикации.
 
 ## 3. Расписание

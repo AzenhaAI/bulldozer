@@ -12,7 +12,7 @@ const css = `<style>@font-face{font-family:I;src:url(file:///usr/share/fonts/ope
    ${wheel(360)}
    <div><div style="font:700 150px Inter;letter-spacing:-3px">Azenha.AI</div>
    <div style="font:400 64px Inter;opacity:.85;margin-top:24px">Public data, every number sourced.</div>
-   <div style="font:500 56px Inter;color:#C9A227;margin-top:36px">azenha.ai/bulldozer · Funchal, Madeira</div></div></div>`);
+   <div style="font:500 56px Inter;color:#C9A227;margin-top:36px">azenha.ai/bulldozer · Madeira</div></div></div>`);
   await p.screenshot({ path: process.argv[2] + '/banner-3000x1000.png' });
   await b.close();
 })();

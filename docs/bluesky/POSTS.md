@@ -4,10 +4,10 @@
 ## p0 · 2026-12-11 (Fri), right after the profile is set up
 Без картинки: дождитесь, пока под текстом появится карточка ссылки.
 
-**Текст поста** (293 символов):
+**Текст поста** (284 символов):
 
 ```text
-Hi Bluesky! We're Azenha.AI, an analytics studio in Funchal, Madeira.
+Hi Bluesky! We're Azenha.AI, an analytics studio in Madeira.
 
 We build BullDozer: 300+ public datasets, every number linked to its source. Here: one chart, one number, one source.
 

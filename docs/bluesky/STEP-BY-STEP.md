@@ -32,7 +32,7 @@
 4. **Description** (скопируйте целиком):
 
 ```text
-Analytics studio in Funchal, Madeira. BullDozer: 300+ public datasets, every number linked to its source. One chart, one number, one source. azenha.ai/bulldozer
+Analytics studio in Madeira. BullDozer: 300+ public datasets, every number linked to its source. One chart, one number, one source. azenha.ai/bulldozer
 ```
 
 5. **Save**.
