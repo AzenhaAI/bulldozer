@@ -151,7 +151,7 @@ const accessed = new Date().toISOString().slice(0, 10);
 // The edition/vintage clause only, not the whole methodological note.
 const vintageShort = ds.vintage ? ds.vintage.split(/;|\. /)[0].trim() : '';
 const citeEdition = vintageShort && vintageShort.length <= 70 ? `, ${vintageShort}` : '';
-const citation = `BullDozer Stats (Azenha AI), ${ds.title}, from ${ds.source}${citeEdition}, accessed ${accessed}, ${dsUrl}`;
+const citation = `BullDozer Stats (Azenha.AI), ${ds.title}, from ${ds.source}${citeEdition}, accessed ${accessed}, ${dsUrl}`;
 // Meta and og:description, from the ranking the page shows (lib/seoDescription).
 const seoDesc = datasetDescription({
   title: ds.title, source: ds.source, unit: ds.unit, data: latestData, projectedFrom: ds.projectedFrom,
@@ -228,7 +228,7 @@ const breadcrumbLd = {
       </p>
       <div class="cite-box" id="cite">
         <b>Cite this</b>
-        <code id="cite-text" data-pre={`BullDozer Stats (Azenha AI), ${ds.title}, from ${ds.source}${citeEdition}, accessed `} data-post={`, ${dsUrl}`}>{citation}</code>
+        <code id="cite-text" data-pre={`BullDozer Stats (Azenha.AI), ${ds.title}, from ${ds.source}${citeEdition}, accessed `} data-post={`, ${dsUrl}`}>{citation}</code>
         <button type="button" class="ghost-btn" id="cite-copy" style="margin:0">Copy citation</button>
       </div>
       <script>
