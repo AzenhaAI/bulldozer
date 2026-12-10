@@ -7,7 +7,7 @@
 | `profile/avatar-1000.png` | аватар |
 | `profile/banner-3000x1000.png` | обложка профиля |
 | `POSTS.md` | тексты постов и alt-тексты, готовые к копированию |
-| `p1…p6-*.png` | картинки к постам |
+| `p1…p6-*.png` | картинки к постам; внизу у каждой плашка: Azenha.AI, BullDozer Stats, бейджи сторов, QR `azenha.ai/qr/bulldozer?s=bluesky_post` |
 
 Названия кнопок Bluesky иногда меняет. Если кнопка называется чуть иначе, ищите по смыслу.
 
@@ -27,7 +27,7 @@
 Откройте **Profile → Edit Profile**:
 
 1. **Avatar**: загрузите `profile/avatar-1000.png`. Bluesky обрежет его в круг, колесо в него помещается.
-2. **Banner**: загрузите `profile/banner-3000x1000.png`. Слева на обложке пусто специально: туда ложится аватар.
+2. **Banner**: загрузите `profile/banner-3000x1000.png`. На обложке: Azenha.AI, иконка BullDozer Stats, ссылка azenha.ai/bulldozer, бейджи App Store и Google Play и QR-код `azenha.ai/qr/bulldozer?s=bluesky_banner` (iPhone → App Store, Android → Google Play, компьютер → сайт). Слева пусто специально: туда ложится аватар.
 3. **Display name**: `Azenha.AI`
 4. **Description** (скопируйте целиком):
 
@@ -130,6 +130,7 @@ Analytics studio in Madeira. BullDozer: 300+ public datasets, every number linke
 
 ## Шаг 8. Как понять, что работает
 
+- Сканы QR видны отдельно: App Store Connect → кампании `bluesky_banner` / `bluesky_post`; Google Play → install referrer `utm_source=bluesky_banner` / `bluesky_post`; сайт → `utm_medium=qr`.
 - В аналитике сайта фильтр **utm_source = bluesky**. Кампании: `intro`, `cultural-map`, `cultural-dimensions`, `hofstede-uncertainty`, `hofstede-masculinity`, `happiness-finland`, `happiness-portugal`.
 - В Bluesky смотрите лайки, репосты и ответы под каждым постом. Встроенной статистики охвата в Bluesky нет.
 - Через 2 недели пришлите мне цифры: подписчики, переходы по кампаниям, лучший и худший пост. Подготовлю следующую серию.

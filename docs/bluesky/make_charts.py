@@ -237,3 +237,14 @@ for (box, vals, yr, yt, ylab, fmt, inv, lf) in [
         d.text((P[j][0] + (10 * S if j == 0 else 0), P[j][1] + dy), lf(vals[j], j), font=font('b', 14), fill=INK, anchor=anc)
 im.save(f'{OUT}/p6-portugal-happiness.png', optimize=True)
 print('scores', sc, 'ranks', rk_, 'n', nn)
+
+# ---------------------------------------------------------------- brand strip
+# Company name, app, store badges and QR under every chart (profile/strip-1600.png,
+# built by profile/make_brand.cjs).
+import glob, os
+strip = Image.open(f'{OUT}/profile/strip-1600.png').convert('RGB')
+for f in sorted(glob.glob(f'{OUT}/p[1-6]-*.png')):
+    c = Image.open(f).convert('RGB')
+    out = Image.new('RGB', (W, c.height + strip.height), BG)
+    out.paste(c, (0, 0)); out.paste(strip, (0, c.height))
+    out.save(f, optimize=True)
