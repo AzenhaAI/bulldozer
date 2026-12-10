@@ -1,4 +1,6 @@
-# Bluesky · Azenha.AI — план на 2 недели (1–14 декабря 2026)
+# Bluesky · Azenha.AI — план запуска (11–22 декабря 2026)
+
+Пошаговая инструкция: `STEP-BY-STEP.md`. Тексты для копирования: `POSTS.md`.
 
 Публикует владелец аккаунта вручную. Тексты постов и alt-тексты лежат в `posts.json`, графики — `p1…p6-*.png` (1600×1000, <100 КБ).
 Графики пересобираются из `src/data` командой `python3 docs/bluesky/make_charts.py` из корня репозитория.
@@ -18,9 +20,9 @@
 1. Зарегистрировать аккаунт на bsky.app с временным handle `azenhaai.bsky.social`, на рабочую почту студии.
 2. Settings → Account → Handle → «I have my own domain» → ввести `azenha.ai`. Bluesky покажет ваш DID (`did:plc:…`).
 3. **Способ A — DNS (рекомендую):** Cloudflare → DNS → Add record: Type `TXT`, Name `_atproto`, Content `did=did:plc:…`, Proxy не нужен. Не зависит от деплоя сайта.
-4. **Способ B — файл:** в репозитории корневого сайта azenha.ai (не BullDozer: он отдаётся из `/bulldozer`) создать `public/.well-known/atproto-did` — одна строка с DID, без `did=` и без перевода строки в конце. Cloudflare Pages отдаёт её как есть; проверить `curl https://azenha.ai/.well-known/atproto-did` (сейчас 404). Не должно быть редиректа.
+4. **Способ B — файл:** в репозитории корневого сайта `AzenhaAI/azenha` (его корень и есть корень сайта) создать `.well-known/atproto-did` — одна строка с DID, без `did=` и без перевода строки в конце. Cloudflare Pages отдаёт её как есть; проверить `curl https://azenha.ai/.well-known/atproto-did` (сейчас 404). Не должно быть редиректа.
 5. Нажать «Verify» → «Update».
-6. Имя: `Azenha.AI`. Аватар: колесо с https://azenha.ai/favicon.svg, экспортированное в PNG 1000×1000. Это не `public/favicon.svg` из репозитория BullDozer: там буква «B».
+6. Имя: `Azenha.AI`. Аватар `profile/avatar-1000.png`, обложка `profile/banner-3000x1000.png` (колесо с azenha.ai/favicon.svg).
 7. Bio (≤256 символов):
    `Analytics studio in Funchal, Madeira. BullDozer: 300+ public datasets, every number linked to its source. One chart, one number, one source. azenha.ai/bulldozer`
 8. Закрепить пост p1 после публикации.
@@ -29,12 +31,15 @@
 
 | # | Дата (15:00 по Лиссабону = 10:00 ET) | Тема | utm_campaign |
 |---|---|---|---|
-| p1 | вт 1 дек | Культурная карта Инглхарта–Вельцеля | cultural-map |
-| p2 | чт 3 дек | Hofstede: дистанция власти × индивидуализм | cultural-dimensions |
-| p3 | пн 7 дек | Hofstede: избегание неопределённости, Португалия 2-я | hofstede-uncertainty |
-| p4 | ср 9 дек | Hofstede: «маскулинность», Швеция 5 / Словакия 110 | hofstede-masculinity |
-| p5 | пт 11 дек | Финляндия — 1-я во всех выпусках WHR 2019–2026 | happiness-finland |
-| p6 | пн 14 дек | Португалия: балл стоит, место −14 | happiness-portugal |
+| p0 | пт 11 дек, сразу после настройки | Знакомство, без картинки | intro |
+| p1 | пн 14 дек | Культурная карта Инглхарта–Вельцеля | cultural-map |
+| p2 | вт 15 дек | Hofstede: дистанция власти × индивидуализм | cultural-dimensions |
+| p3 | чт 17 дек | Hofstede: избегание неопределённости, Португалия 2-я | hofstede-uncertainty |
+| p4 | пт 18 дек | Hofstede: «маскулинность», Швеция 5 / Словакия 110 | hofstede-masculinity |
+| p5 | пн 21 дек | Финляндия — 1-я во всех выпусках WHR 2019–2026 | happiness-finland |
+| p6 | вт 22 дек | Португалия: балл стоит, место −14 | happiness-portugal |
+
+Первоначальный план (1–14 дек) сдвинут: на 10 декабря аккаунт ещё не создан.
 
 Каждый пост: одна картинка + **alt-текст обязательно** (в этом сообществе пост без alt воспринимают плохо) + ссылка в тексте. Пост с картинкой не показывает карточку ссылки, но сама ссылка кликабельна.
 
