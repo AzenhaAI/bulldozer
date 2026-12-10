@@ -47,7 +47,7 @@
 
 Фиды (закрепить у себя, туда попадают посты с #dataviz):
 - Data Viz 📊 — https://bsky.app/profile/jacqueschrag.com/feed/aaandndedmea6
-- 📊 Data & Viz — https://bsky.app/profile/aendra.com/feed/data
+- StatsSky (Steve Haroz) — https://bsky.app/profile/steveharoz.com/feed/aaaizix3x5clu (📊 Data & Viz от aendra.com с 10.12 не работает)
 - #30DayChartChallenge — https://bsky.app/profile/ansgarw.bsky.social/feed/aaaiqrocszqie (актуален в апреле)
 
 Стартовые наборы:

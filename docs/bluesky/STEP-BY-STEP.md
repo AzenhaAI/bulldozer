@@ -79,7 +79,7 @@ Analytics studio in Madeira. BullDozer: 300+ public datasets, every number linke
 **Фиды**: откройте ссылку → **Pin to home**. Фид появится вкладкой на главной.
 
 - https://bsky.app/profile/jacqueschrag.com/feed/aaandndedmea6 (Data Viz 📊)
-- https://bsky.app/profile/aendra.com/feed/data (📊 Data & Viz)
+- https://bsky.app/profile/steveharoz.com/feed/aaaizix3x5clu (StatsSky, Steve Haroz; лента 📊 Data & Viz от aendra.com с 10.12 не работает)
 
 **Стартовые наборы**: откройте ссылку и пролистайте список. Не нажимайте Follow all на всё подряд: подпишитесь выборочно, примерно на 30–50 аккаунтов в день. Массовые подписки с нового аккаунта выглядят как спам.
 
