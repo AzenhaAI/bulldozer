@@ -11,6 +11,7 @@ JSON fields (paths are relative to $SMM_ROOT):
   answer     index of the right option
   reveal     list of lines shown with the answer
   source     small source line at the bottom (required: no unsourced facts)
+  music      optional 'happy' | 'calm': original background track (kit/music.py); music_seed varies the melody
   timing     optional {"intro":1.2,"step":0.5,"think":3,"reveal":3.5}
 Writes <out>, <out>.end.png (last frame) and <out>-cover.png (question frame)."""
 import os, sys, json, subprocess, argparse
@@ -88,6 +89,11 @@ def build(path, out_dir=None):
     p.stdin.close(); p.wait()
     render(q, bg, T['th'] + 0.01, T).save(out.rsplit('.', 1)[0] + '-cover.png')
     r = kit.add_endcard_video(raw, out, q['app'], '9x16', 3); os.remove(raw)
+    if q.get('music'):  # original synthesised track (kit/music.py), no third-party rights
+        import music; tmp = out + '.nomusic.mp4'; os.replace(out, tmp)
+        music.add_music(tmp, out, style=q['music'], seed=q.get('music_seed', 1)); os.remove(tmp)
+        for f in (out + '.music.wav',):
+            if os.path.exists(f): os.remove(f)
     r['size_mb'] = round(os.path.getsize(out) / 1e6, 2)
     return r
 
