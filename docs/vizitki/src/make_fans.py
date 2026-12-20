@@ -5,7 +5,7 @@ import os
 from PIL import Image, ImageDraw, ImageFilter
 H = os.path.dirname(os.path.abspath(__file__))
 SHOTS = {'ativa': ['1-events', '2-home', '3-busroute'], 'papagaio': ['1-dictionary', '2-coach', '3-verbs'],
-         'bulldozer': ['1-polls', '2-home', '3-stats'], 'alfacat': ['1-markets', '2-news', '3-ticker']}
+         'bulldozer': ['1-polls', '2-home', '3-stats'], 'alfacat': ['1-markets', '2-ask', '3-ticker']}
 PW = 440
 
 def phone(im, pw):
