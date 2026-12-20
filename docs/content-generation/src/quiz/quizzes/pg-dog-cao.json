@@ -1,0 +1,12 @@
+{
+  "app": "papagaio",
+  "out": "pg-quiz-dog-cao.mp4",
+  "bg": "croa/src/dog-yellow.jpg",
+  "focus": [0.0, 0.45],
+  "kicker": "EUROPEAN PORTUGUESE · QUIZ",
+  "question": ["In Portugal,", "a dog is…"],
+  "options": ["o cão", "o cachorro"],
+  "answer": 0,
+  "reveal": ["In Portugal, um cachorro is a puppy.", "Same dog, Brazil says cachorro."],
+  "source": "Photo: shelter dog, CROA Santa Cruz, Madeira"
+}

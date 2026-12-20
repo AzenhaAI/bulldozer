@@ -1,0 +1,15 @@
+{
+  "app": "ativa",
+  "out": "croa-quiz-what-is-croa.mp4",
+  "bg": "croa/src/croa-building.jpg",
+  "kicker": "QUIZ · SANTA CRUZ, MADEIRA",
+  "question": ["What does", "CROA stand for?"],
+  "options": [
+    "Clube Regional de Observação de Aves",
+    "Centro de Recolha Oficial Animal",
+    "Casa Rural de Ofícios Antigos"
+  ],
+  "answer": 1,
+  "reveal": ["The official animal shelter of Santa Cruz.", "Dogs and cats waiting for a home."],
+  "source": "Sign at the shelter, photo 20 Dec 2026"
+}
