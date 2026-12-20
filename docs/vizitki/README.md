@@ -8,9 +8,15 @@
 |---|---|---|---|
 | `cards/` | `<app>-banner-3000x1000.png` | 3000×1000 | большая визитка: логотип Azenha.AI, иконка, название, описание, адрес, значки сторов, QR |
 | `cards/` | `<app>-strip-1600x170.png` | 1600×170 | узкая визитка в одну строку, под графиками и картинками |
+| `cards/` | `<app>-wide-3000x1000.png` | 3000×1000 | большая визитка без пустого левого края |
+| `cards/` | `<app>-story-1080x1920.png` | 1080×1920 | вертикальная визитка с описанием для Stories (сверху 250 px и снизу 300 px свободны) |
+| `cards/` | `<app>-square-1080x1080.png` | 1080×1080 | квадрат для Instagram и Telegram |
 | `endcards/` | `<app>-endcard-9x16.png` | 1080×1920 | последние 2–3 с Shorts, Reels, TikTok |
 | `endcards/` | `<app>-endcard-16x9.png` | 1920×1080 | последние 5–10 с длинных роликов YouTube |
 | `endcards/` | `<app>-footer-1080x300.png` | 1080×300 | полоса внизу постов, каруселей, пинов (без описания) |
+| `endcards/` | `<app>-footer-desc-1080x300.png` | 1080×300 | та же полоса с описанием |
+| `print/` | `<app>-a4-6-cards.pdf` (+ `.png`) | A4 | шесть визиток с описанием на листе (2×3, ячейка 105×99 мм), резать по пунктиру |
+| `print/` | `ativa-papagaio-…` и `bulldozer-alfacat-a4-6-phone-pairs.pdf` (+ `.png`) | A4 | шесть пар «телефончиков» на листе (2×3), как `a4-6x-phone-pairs` из madeira-ativa-app `tool/flyer_phones.py` |
 | `bluesky-original/` | баннер, полоса, вводный пост | — | первая версия, только BullDozer Stats (ветка `smm/bluesky-launch`) |
 
 `<app>` = `ativa`, `papagaio`, `bulldozer`, `alfacat`.
@@ -24,6 +30,7 @@
 ## QR
 - Визитки: `https://azenha.ai/qr/<app>?s=card_banner` и `?s=card_strip`.
 - Концовки и полосы 1080×300: `https://azenha.ai/qr/<app>` без метки.
+- Новые форматы: `?s=card_wide`, `card_story`, `card_square`, `card_footer`; печать: визитки `?s=print`, телефончики `?s=flyer`.
 - Редирект (проверено 20.12.2026): iPhone → App Store, Android → Google Play, компьютер → страница приложения на сайте. `s=` попадает в utm и campaign token App Store.
 
 ## Как пересобрать
@@ -32,6 +39,8 @@ cd docs/vizitki/src
 node make_cards.cjs        # нужен playwright и шрифт Inter; пишет в ../cards/
 ```
 - `make_cards.cjs`: названия и описания в объекте `APPS`, разметка баннера и полосы.
+- `make_qr.py` и `make_more.cjs`: QR и разметка форматов wide, story, square, footer-desc и печатных листов (`python3 make_qr.py && node make_more.cjs`). Значки сторов здесь берутся из `badges/` (официальные PNG).
+- Плитки на телефончиках: шесть разделов из карточки шаринга каждого приложения (`scripts/og_site.mjs` в его репозитории), только названия, без цифр.
 - `orig.cjs`: исходный скрипт Bluesky-кита, из него берутся цвета, колесо Azenha и значки сторов.
 - `qr/*.svg`: QR-коды (python `qrcode`, SvgPathImage, border=0, уровень M).
 - `icons/`: иконки 512×512 из AzenhaAI/azenha `<app>/icon-512.png`.
@@ -45,8 +54,6 @@ node make_cards.cjs        # нужен playwright и шрифт Inter; пише
 - Lunário Duo добавить после одобрения в Google Play.
 
 ## Идеи доработки
-- Большая визитка без пустого левого края (сейчас 900 px оставлены под аватар Bluesky).
-- Вертикальная визитка 1080×1920 с описанием для Stories.
-- Квадрат 1080×1080 для Instagram и Telegram.
-- Полоса 1080×300 с описанием, как у узкой визитки.
-- Печатная визитка 85×55 мм (300 dpi, вылеты 3 мм).
+- На старых `banner` и `strip` значки сторов нарисованы кодом (`orig.cjs`): пересобрать с официальными PNG из `badges/`.
+- Печатная визитка 85×55 мм для типографии (300 dpi, вылеты 3 мм).
+- Листы на 10 и 12 телефончиков, как `a4-10x-phones` и `a4-12x-phones`.

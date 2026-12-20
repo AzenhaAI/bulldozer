@@ -1,0 +1,12 @@
+"""QR codes for the extra formats: python3 make_qr.py  -> qr/<app>_<name>.svg
+border=0, level M, same as the first set. s= tags the source in the store reports."""
+import qrcode, qrcode.image.svg, os
+H = os.path.dirname(os.path.abspath(__file__))
+TAGS = {'wide': 'card_wide', 'story': 'card_story', 'square': 'card_square', 'footer': 'card_footer',
+        'print': 'print', 'flyer': 'flyer'}
+for app in ('ativa', 'papagaio', 'bulldozer', 'alfacat'):
+    for name, tag in TAGS.items():
+        q = qrcode.QRCode(error_correction=qrcode.constants.ERROR_CORRECT_M, border=0, box_size=10)
+        q.add_data(f'https://azenha.ai/qr/{app}?s={tag}'); q.make(fit=True)
+        q.make_image(image_factory=qrcode.image.svg.SvgPathImage).save(os.path.join(H, 'qr', f'{app}_{name}.svg'))
+        print(app, name, 'version', q.version)
