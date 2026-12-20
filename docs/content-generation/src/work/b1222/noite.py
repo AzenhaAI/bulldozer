@@ -1,6 +1,7 @@
-import sys; sys.path.insert(0,'/tmp/claude-0/s/610387975501/scratchpad/kit'); import kit
+import os,sys; _HERE=os.path.dirname(os.path.abspath(__file__)); SMM_ROOT=os.environ.get('SMM_ROOT') or sys.exit('Set SMM_ROOT to the SMM working folder (see README)')
+import sys; sys.path.insert(0,os.path.join(_HERE,'../../kit')); import kit
 from PIL import Image,ImageDraw
-W='/tmp/claude-0/s/610387975501/scratchpad/work/b1222'; D='/tmp/claude-0/s/610387975501/scratchpad/program/m/d/'
+W=SMM_ROOT+'/work/b1222'; D=SMM_ROOT+'/program/m/d/'
 BG,INK,GOLD,SUB='#1F4D32','#F5F2EA','#FFD229','#B9CBB9'
 def band(w,h,plat,content):
     Image.new('RGB',(w,h),BG).save(W+'/_nb.png'); kit.apply_band(W+'/_nb.png',W+'/_nbo.png','ativa',plat)

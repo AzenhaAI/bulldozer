@@ -1,11 +1,12 @@
+import os,sys; _HERE=os.path.dirname(os.path.abspath(__file__)); SMM_ROOT=os.environ.get('SMM_ROOT') or sys.exit('Set SMM_ROOT to the SMM working folder (see README)'); _REPO=os.path.normpath(os.path.join(_HERE,'../../../..'))
 import sys,json
-S='/tmp/claude-0/s/610387975501/scratchpad'; sys.path.insert(0,S+'/kit'); import kit
+S=SMM_ROOT; sys.path.insert(0,os.path.join(_HERE,'../kit')); import kit
 from PIL import Image,ImageDraw,ImageFont
 F=lambda w,s:ImageFont.truetype(f'/usr/share/fonts/opentype/inter/Inter-{w}.otf',int(s))
 G20=['USA','CHN','DEU','JPN','GBR','IND','FRA','RUS','ITA','BRA','CAN','KOR','MEX','AUS','TUR','IDN','SAU','ARG','ZAF']
 NAME={'USA':'USA','CHN':'China','DEU':'Germany','JPN':'Japan','GBR':'UK','IND':'India','FRA':'France','RUS':'Russia','ITA':'Italy','BRA':'Brazil','CAN':'Canada','KOR':'South Korea','MEX':'Mexico','AUS':'Australia','TUR':'Türkiye','IDN':'Indonesia','SAU':'Saudi Arabia','ARG':'Argentina','ZAF':'South Africa'}
 def load(f):
-    d=json.load(open(f'/home/user/bulldozer/src/data/macro/{f}.json'))['data']; r={}
+    d=json.load(open(f'{_REPO}/src/data/macro/{f}.json'))['data']; r={}
     for x in d:
         if x['period']=='2026': r[x['iso']]=x['value']
     return r

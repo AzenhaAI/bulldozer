@@ -1,3 +1,4 @@
+import os,sys; _HERE=os.path.dirname(os.path.abspath(__file__)); SMM_ROOT=os.environ.get('SMM_ROOT') or sys.exit('Set SMM_ROOT to the SMM working folder (see README)')
 import json,re
 def U(app,path,src,camp): return f"https://azenha.ai/{app}/{path}?utm_source={src}&utm_medium=social&utm_campaign={camp}"
 def I(ch,time,title,note,texts,files=()):
@@ -24,7 +25,7 @@ Thank you to everyone who walked a trail with us, sent a correction or shared a 
 https://azenha.ai/?utm_source=linkedin&utm_medium=social&utm_campaign=yearinreview
 
 #opendata #indieapps #madeira""")]),
-I('PIN','10:00','The world at New Year: 5 numbers (BullDozer)','Пин 1000×1500, полоса BullDozer, QR ?s=pinterest проверен. Цифры из /home/user/bulldozer/src/data/macro: imf-population (Индия 1476.6 млн, 2026), imf-gdp-usd (США 32 642 млрд $), imf-gdp-growth (Гайана +22.3 %, 191 экономика), gpi-global-peace (Исландия 1.095, 160 стран, 2025), owid-renewables (7 стран ≥99.95 % в 2024: Albania, Bhutan, DR Congo, Ethiopia, Iceland, Nepal, Paraguay). Значения IMF за 2026 — оценки IMF (подписано на картинке). Лицензия GPI: QoG «free for research use», как у Hofstede — для коммерческого использования нужно разрешение IEP.',[
+I('PIN','10:00','The world at New Year: 5 numbers (BullDozer)','Пин 1000×1500, полоса BullDozer, QR ?s=pinterest проверен. Цифры из src/data/macro (репозиторий bulldozer): imf-population (Индия 1476.6 млн, 2026), imf-gdp-usd (США 32 642 млрд $), imf-gdp-growth (Гайана +22.3 %, 191 экономика), gpi-global-peace (Исландия 1.095, 160 стран, 2025), owid-renewables (7 стран ≥99.95 % в 2024: Albania, Bhutan, DR Congo, Ethiopia, Iceland, Nepal, Paraguay). Значения IMF за 2026 — оценки IMF (подписано на картинке). Лицензия GPI: QoG «free for research use», как у Hofstede — для коммерческого использования нужно разрешение IEP.',[
 ('Title','The world at New Year: 5 numbers to end 2026'),
 ('Description','Five numbers for the end of 2026, each with its source: India is the most populous country with 1.48 billion people; the United States is the largest economy with $32.6 trillion; Guyana grew fastest, +22.3%, of 191 economies (IMF World Economic Outlook, Oct 2026, 2026 estimates); Iceland is the most peaceful of 160 countries (Global Peace Index 2025); 7 countries made all their electricity from renewables in 2024 (Our World in Data). More in BullDozer Stats.'),
 ('Link',U('bulldozer','','pinterest','newyear'))],[('Pin','1229-pin-world-new-year.png','img')]),
@@ -432,7 +433,7 @@ import os
 for d in days:
     for it in d['items']:
         for f in it['files']:
-            p='/tmp/claude-0/s/610387975501/scratchpad/program/'+f['path']
+            p=SMM_ROOT+'/program/'+f['path']
             if not os.path.exists(p): print('MISSING',p)
             elif os.path.getsize(p)>14e6: print('BIG',p)
-json.dump(dict(days=days,issues=issues),open('/tmp/claude-0/s/610387975501/scratchpad/work/b1229/result.json','w'),ensure_ascii=False,indent=1)
+json.dump(dict(days=days,issues=issues),open(SMM_ROOT+'/work/b1229/result.json','w'),ensure_ascii=False,indent=1)

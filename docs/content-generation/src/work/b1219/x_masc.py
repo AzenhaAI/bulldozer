@@ -1,8 +1,9 @@
+import os,sys; _HERE=os.path.dirname(os.path.abspath(__file__)); SMM_ROOT=os.environ.get('SMM_ROOT') or sys.exit('Set SMM_ROOT to the SMM working folder (see README)'); _REPO=os.path.normpath(os.path.join(_HERE,'../../../../..'))
 import sys,json,statistics
-sys.path.insert(0,'/tmp/claude-0/s/610387975501/scratchpad/kit'); import kit
+sys.path.insert(0,os.path.join(_HERE,'../../kit')); import kit
 from PIL import Image,ImageDraw
-S='/tmp/claude-0/s/610387975501/scratchpad'
-d=json.load(open('/home/user/bulldozer/src/data/surveys/hofstede-masculinity.json'))
+S=SMM_ROOT
+d=json.load(open(_REPO+'/src/data/surveys/hofstede-masculinity.json'))
 rows=sorted([r for r in d['data'] if r.get('value') is not None],key=lambda r:(-r['value'],r['entity']))
 n=len(rows); med=statistics.median([r['value'] for r in rows]); print(n,med)
 W,H=1200,675; BG='#17191f'; ACC='#ffb000'; SUB='#9aa0ab'; BAR='#3b3f4a'

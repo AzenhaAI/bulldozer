@@ -2,10 +2,11 @@
 Funchal phrases, cut the old studio card at 166.5 s and append the Madeira Ativa 16:9 end card.
 Per-frame correction is linear: F' = F + a(t) * (clean - original), with a(t) measured on the
 original text itself in every frame (handles the scene cross-fades exactly)."""
+import os,sys; _HERE=os.path.dirname(os.path.abspath(__file__)); SMM_ROOT=os.environ.get('SMM_ROOT') or sys.exit('Set SMM_ROOT to the SMM working folder (see README)')
 import sys, subprocess, json, numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont
-sys.path.insert(0, '/tmp/claude-0/s/610387975501/scratchpad/kit'); import kit
-W = '/tmp/claude-0/s/610387975501/scratchpad/work/long'; V = '/tmp/claude-0/s/610387975501/scratchpad/vod'
+sys.path.insert(0,os.path.join(_HERE,'../../../kit')); import kit
+W = SMM_ROOT+'/work/long'; V = SMM_ROOT+'/vod'
 SRC = f'{W}/dl/video_madeira_docs/azenha_water_mills_of_madeira_1920x1080.mp4'
 I = '/usr/share/fonts/opentype/inter/'
 FPS = 30; WW, HH = 1920, 1080
@@ -78,7 +79,7 @@ for n, (M, P, core, ring, con, _m) in MAPS.items():
 WINDOWS = [(int(26.0 * FPS), int(44.6 * FPS), 'cap'), (int(111.8 * FPS), int(130.0 * FPS), 'm1'), (int(141.4 * FPS), int(157.6 * FPS), 'm2')]
 
 # ---------- audio ----------
-subprocess.run(['python3', f'{W}/scripts/audiofix.py', SRC, f'{W}/tmp/mills_a.wav',
+subprocess.run(['python3', f'{_HERE}/audiofix.py', SRC, f'{W}/tmp/mills_a.wav',
                 '--mute', '38.465:39.445:0.015', '--mute', '176.10:190:0.40', '--trunc', str(T_END)], check=True)
 
 # ---------- frame pipeline ----------

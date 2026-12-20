@@ -1,5 +1,6 @@
-import sys; sys.path.insert(0,'/tmp/claude-0/s/610387975501/scratchpad/work/long/scripts'); import srt
-W='/tmp/claude-0/s/610387975501/scratchpad/work/long'; V='/tmp/claude-0/s/610387975501/scratchpad/vod'
+import os,sys; _HERE=os.path.dirname(os.path.abspath(__file__)); SMM_ROOT=os.environ.get('SMM_ROOT') or sys.exit('Set SMM_ROOT to the SMM working folder (see README)')
+import sys; sys.path.insert(0,_HERE); import srt
+W=SMM_ROOT+'/work/long'; V=SMM_ROOT+'/vod'
 c=srt.read(f'{W}/dl/video_madeira_docs/ativa_how_levadas_were_built_1920x1080.en.srt')
 srt.replace(c,'shows a walled water lane above Funchal.','shows a walled water lane.')
 for x in c:

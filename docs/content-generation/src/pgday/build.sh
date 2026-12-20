@@ -1,5 +1,6 @@
 set -e
-cd /tmp/claude-0/s/610387975501/scratchpad/pgday
+: "${SMM_ROOT:?set SMM_ROOT to the SMM working folder}"
+cd "$SMM_ROOT"/pgday
 R="repos/AzenhaAI/madeira-ativa/contents/youtube/app_videos/papagaio"
 for f in papagaio_day_in_madeira_1920x1080_multitrack.mp4 papagaio_day_in_madeira_1920x1080.en.srt papagaio_day_in_madeira_1920x1080.pt.srt papagaio_day_in_madeira_1920x1080.de.srt papagaio_day_in_madeira_1920x1080.ru.srt thumb_papagaio_1280x720.jpg; do
   [ -s "$f" ] || gh api "$R/$f?ref=youtube-cultural-map-video" -H "Accept: application/vnd.github.raw" > "$f"

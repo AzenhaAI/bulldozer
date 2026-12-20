@@ -1,7 +1,8 @@
+import os,sys; _HERE=os.path.dirname(os.path.abspath(__file__)); SMM_ROOT=os.environ.get('SMM_ROOT') or sys.exit('Set SMM_ROOT to the SMM working folder (see README)')
 import sys,os
-sys.path.insert(0,'/tmp/claude-0/s/610387975501/scratchpad/kit'); import kit
+sys.path.insert(0,os.path.join(_HERE,'../../kit')); import kit
 from PIL import Image,ImageDraw
-S='/tmp/claude-0/s/610387975501/scratchpad'; D=S+'/program/m/d'; T=S+'/work/b1219/pgx'; os.makedirs(T,exist_ok=True)
+S=SMM_ROOT; D=S+'/program/m/d'; T=S+'/work/b1219/pgx'; os.makedirs(T,exist_ok=True)
 W,H=1080,1350
 BG=(14,26,20); CARD=(22,37,29); CARDB=(32,50,41); GREEN=(52,209,123); INK=(242,245,243); SUB=(159,184,170); GREY=(128,140,134); RED=(200,16,46); NOTE=(205,215,210)
 F=kit.F; L=110; R=W-110

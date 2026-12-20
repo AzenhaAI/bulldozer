@@ -1,3 +1,4 @@
+import os,sys; _HERE=os.path.dirname(os.path.abspath(__file__)); SMM_ROOT=os.environ.get('SMM_ROOT') or sys.exit('Set SMM_ROOT to the SMM working folder (see README)')
 import json
 N={}
 N['19tt']=("Файл 1219-pr23-stone-quiz.mp4 (24 с, 12,3 МБ) для TikTok, Shorts, Reels, X и Pinterest. Квиз из каталога; старая концовка без QR (с 21,0 с) заменена официальной карточкой Ativa 9:16 на 3 с, QR проверен (azenha.ai/qr/ativa). "
@@ -44,4 +45,4 @@ N['issues']=[
  "Week 52: время Volta à Cidade 28.12 расходится (events.json 18:00, правила AARAM — главный старт 20:00); в тексте 20:00. Блок троп и Discord — [CHECK] заполнить утром 21.12.",
  "Ролики 1219-pr23-stone-quiz и 1221-pr23-story сжаты двухпроходным кодированием с лёгким шумоподавлением (12,3 и 13,3 МБ): CRF 28 давал 15,5 и 36 МБ. QR в конечной карточке всех роликов — официальный azenha.ai/qr/ativa (без ?s=)."
 ]
-json.dump(N,open('/tmp/claude-0/s/610387975501/scratchpad/work/b1219/notes.json','w'),ensure_ascii=False,indent=1)
+json.dump(N,open(SMM_ROOT+'/work/b1219/notes.json','w'),ensure_ascii=False,indent=1)

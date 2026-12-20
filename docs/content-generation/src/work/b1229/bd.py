@@ -1,7 +1,8 @@
-import sys,json; sys.path.insert(0,'/tmp/claude-0/s/610387975501/scratchpad/kit'); import kit
+import os,sys; _HERE=os.path.dirname(os.path.abspath(__file__)); SMM_ROOT=os.environ.get('SMM_ROOT') or sys.exit('Set SMM_ROOT to the SMM working folder (see README)'); _REPO=os.path.normpath(os.path.join(_HERE,'../../../../..'))
+import sys,json; sys.path.insert(0,os.path.join(_HERE,'../../kit')); import kit
 from PIL import Image,ImageDraw
-S='/tmp/claude-0/s/610387975501/scratchpad'; D=S+'/program/m/d'; T=S+'/work/b1229/tmp'
-M='/home/user/bulldozer/src/data/macro/'
+S=SMM_ROOT; D=S+'/program/m/d'; T=S+'/work/b1229/tmp'
+M=_REPO+'/src/data/macro/'
 BG='#17191F'; W_='#FFFFFF'; AC='#FFB000'; SUB='#9AA0AB'; GRID='#2A2D36'; F=kit.F
 def L(f): return json.load(open(M+f))['data']
 def wrap(d,t,f,w):

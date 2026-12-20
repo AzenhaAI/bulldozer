@@ -1,3 +1,4 @@
+import os,sys; _HERE=os.path.dirname(os.path.abspath(__file__)); SMM_ROOT=os.environ.get('SMM_ROOT') or sys.exit('Set SMM_ROOT to the SMM working folder (see README)')
 import json,re
 def L(app,path,plat,camp): return f'https://azenha.ai/{app}/{path}?utm_source={plat}&utm_medium=social&utm_campaign={camp}'
 def xlen(s): return len(re.sub(r'https?://\S+','x'*23,s))
@@ -119,4 +120,4 @@ for d in days:
             if 'title' in l.lower() and 'Pinterest' in l or l.endswith('— title') or l=='Title': print('T',l,len(s))
             if 'description' in l.lower() and ('Pinterest' in l or '—' in l or l=='Description') and it['ch']!='YT': print('D',l,len(s))
             if it['ch'] in ('IG','TT') and l in('Instagram','TikTok','Instagram Reels'): print('#',l,s.count('#'))
-json.dump({'days':days},open('/tmp/claude-0/s/610387975501/scratchpad/work/b1222/result.json','w'),ensure_ascii=False,indent=1)
+json.dump({'days':days},open(SMM_ROOT+'/work/b1222/result.json','w'),ensure_ascii=False,indent=1)

@@ -1,6 +1,7 @@
-import sys,json; sys.path.insert(0,'/tmp/claude-0/s/610387975501/scratchpad/kit'); import kit
+import os,sys; _HERE=os.path.dirname(os.path.abspath(__file__)); SMM_ROOT=os.environ.get('SMM_ROOT') or sys.exit('Set SMM_ROOT to the SMM working folder (see README)')
+import sys,json; sys.path.insert(0,os.path.join(_HERE,'../../kit')); import kit
 from PIL import Image,ImageDraw
-W='/tmp/claude-0/s/610387975501/scratchpad/work/b1222'; OUT='/tmp/claude-0/s/610387975501/scratchpad/program/m/d/1222-li-alfacat-themes.png'
+W=SMM_ROOT+'/work/b1222'; OUT=SMM_ROOT+'/program/m/d/1222-li-alfacat-themes.png'
 d=json.load(open(W+'/dl/indices.json')); ds=d['dates']; i0=ds.index('2025-12-31'); last=ds[-1]
 want=[('themes','CYSC','Cybersecurity stocks'),('themes','SEMI','Semiconductor stocks'),('lines','AIDX','AI stocks'),('lines','ALFA','All US stocks (AlfaCat Composite)'),
       ('lines','QQQ','Nasdaq 100 index'),('lines','VOO','S&P 500 index'),('themes','GLP1','GLP-1 stocks'),('themes','DEFN','Defence stocks'),('themes','APWR','Power-for-AI stocks')]

@@ -1,6 +1,7 @@
+import os,sys; _HERE=os.path.dirname(os.path.abspath(__file__)); SMM_ROOT=os.environ.get('SMM_ROOT') or sys.exit('Set SMM_ROOT to the SMM working folder (see README)')
 import sys,os,json,shutil
-sys.path.insert(0,'/tmp/claude-0/s/610387975501/scratchpad/kit'); import kit
-S='/tmp/claude-0/s/610387975501/scratchpad'; V=S+'/work/b1219/vid'; D=S+'/program/m/d'
+sys.path.insert(0,os.path.join(_HERE,'../../kit')); import kit
+S=SMM_ROOT; V=S+'/work/b1219/vid'; D=S+'/program/m/d'
 jobs=[
  (V+'/pr23_what_is_this_stone_en_1080x1920.mp4', D+'/1219-pr23-stone-quiz.mp4', dict(secs=3,cut_at=21.0)),
  (S+'/src/socialkit/reels/r05-words.mp4', D+'/1219-r05-words-reel.mp4', dict(secs=3,cut_at=None)),

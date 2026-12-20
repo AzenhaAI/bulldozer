@@ -1,7 +1,8 @@
+import os,sys; _HERE=os.path.dirname(os.path.abspath(__file__)); SMM_ROOT=os.environ.get('SMM_ROOT') or sys.exit('Set SMM_ROOT to the SMM working folder (see README)')
 import sys,os,json,shutil,subprocess,math,random
-sys.path.insert(0,'/tmp/claude-0/s/610387975501/scratchpad/kit'); import kit
+sys.path.insert(0,os.path.join(_HERE,'../../kit')); import kit
 from PIL import Image,ImageDraw
-S='/tmp/claude-0/s/610387975501/scratchpad'; W=S+'/work/b1225'; D=S+'/program/m/d'
+S=SMM_ROOT; W=S+'/work/b1225'; D=S+'/program/m/d'
 BG,INK,GOLD,SUB='#1F4D32','#F5F2EA','#FFD229','#B9CBB9'
 only=sys.argv[1:]
 def want(k): return not only or k in only

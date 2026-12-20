@@ -1,7 +1,8 @@
+import os,sys; _HERE=os.path.dirname(os.path.abspath(__file__)); SMM_ROOT=os.environ.get('SMM_ROOT') or sys.exit('Set SMM_ROOT to the SMM working folder (see README)')
 import sys,glob,os,subprocess
-sys.path.insert(0,'/tmp/claude-0/s/610387975501/scratchpad/kit'); import kit
-D='/tmp/claude-0/s/610387975501/scratchpad/program/m/d/'
-W='/tmp/claude-0/s/610387975501/scratchpad/work/verify0103/'
+sys.path.insert(0,os.path.join(_HERE,'../../kit')); import kit
+D=SMM_ROOT+'/program/m/d/'
+W=SMM_ROOT+'/work/verify0103/'
 for f in sorted(glob.glob(D+'010[3-7]-*')):
     b=os.path.basename(f)
     if f.endswith('.mp4'):

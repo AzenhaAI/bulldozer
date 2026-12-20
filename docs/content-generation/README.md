@@ -6,7 +6,7 @@
 | Папка | Что внутри |
 |---|---|
 | `src/kit/kit.py` | общие функции: `apply_band(src, out, app, platform)` — полоса с иконкой, адресом, значками сторов и QR под картинку; `add_endcard_video(src, out, app, orient, secs, cut_at, keep_audio)` — концовка с QR к ролику; `qr_check(path)`; `probe` |
-| `src/kit/badges, icons, endcards` | официальные значки App Store и Google Play, иконки приложений 512×512, концовки 9:16 и 16:9 и полосы 1080×300 |
+| `src/kit/icons, endcards` (и `badges`, пока отсутствует) | официальные значки App Store и Google Play, иконки приложений 512×512, концовки 9:16 и 16:9 и полосы 1080×300 |
 | `src/ant`, `src/nvda` | ролики «Guess the stock» (AlfaCat) и карточки для X, LinkedIn, Threads |
 | `src/debt`, `src/g20b`, `src/now/g20.py` | квиз о госдолге G20, пузырьковая диаграмма и ролик «самые быстрорастущие», график ВВП и ВВП на человека (BullDozer Stats) |
 | `src/q12` | квиз «Portugal or Brazil?» (PapaGaio) |
@@ -21,7 +21,15 @@
 
 ## Как запускать
 - Python 3.11, pillow, qrcode, opencv-python-headless, numpy; ffmpeg; Node с Playwright для HTML-рендеров; шрифт Inter.
-- Скрипты писались под рабочую папку сессии `/tmp/claude-0/s/610387975501/scratchpad` (≈50 файлов с абсолютными путями). Первая доработка — вынести путь в одну переменную окружения, например `SMM_ROOT`.
+- Рабочая папка задаётся переменной окружения `SMM_ROOT`; без неё скрипты останавливаются с подсказкой:
+  ```bash
+  export SMM_ROOT=/path/to/smm-work
+  python3 docs/content-generation/src/debt/b.py
+  ```
+  - Код берётся из репозитория относительно самого скрипта: `kit/`, `srt.py`, `audiofix.py`, данные `src/data/...`.
+  - Медиа, промежуточные файлы и результаты лежат в `$SMM_ROOT`, структура как в старой сессии: `program/m/d/` (готовые файлы дня), `vod/` (длинные ролики), `work/<пакет>/` (кадры, tmp, dl, result.json), `src/pinkit/`, `pgday/`, `<проект>/` (например, `debt/fr/` для кадров квиза). Папки для кадров скрипт сам не создаёт.
+  - Ресурсы кита (`icons/`, `endcards/`, `badges/`) ищутся сначала в `src/kit/`, потом в `$SMM_ROOT/kit/`. В Python: `kit.root('program/m/d')` — путь внутри `SMM_ROOT`, `kit.KIT` — папка кита.
+  - **Официальных значков `badges/apple.png` и `badges/google.png` в ветке нет**: без них `apply_band` не работает. Положите их в `src/kit/badges/` или `$SMM_ROOT/kit/badges/`.
 - Медиафайлы (ролики, исходные фото, готовые картинки) в ветку не входят: они в артефакте программы и видеотеки.
 - Токен Instagram в коде не хранится: прокси подставляет его для graph.facebook.com, в запросе стоит `Authorization: Bearer dummy`.
 
@@ -37,6 +45,7 @@
 Одна тема в день для всех сетей; вторая только для LinkedIn и X, если она бизнесовая. В каждую сеть 1 публикация в день, максимум 2. Пакет на завтра приходит вечером, владелец ставит отложенные публикации: LinkedIn 08:30, X 09:00, Threads 12:00, Shorts 17:00, TikTok и Reels 19:00, Story 19:30, Pinterest 21:00.
 
 ## Идеи доработки
+- ~~Вынести пути в `SMM_ROOT`~~ — сделано 20.12.2026.
 - Один шаблон квиз-ролика (вопрос, варианты, таймер, ответ, концовка) с данными из JSON вместо отдельного `b.py` на каждый ролик.
 - Общий модуль текстов для площадок (TikTok, Shorts, Reels, X, Threads, LinkedIn, Pinterest) и alt text.
 - Проверка перед выдачей: QR декодируется, концовка на месте, размер ≤ лимита площадки, правила контента соблюдены.

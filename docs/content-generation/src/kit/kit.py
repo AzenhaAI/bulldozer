@@ -8,20 +8,33 @@ apps: ativa, papagaio, bulldozer, alfacat"""
 import sys,os,subprocess,json as _json
 from PIL import Image,ImageDraw,ImageFont
 import qrcode
-S='/tmp/claude-0/s/610387975501/scratchpad'
+KIT=os.path.dirname(os.path.abspath(__file__))   # kit assets in the repo: icons/, endcards/, badges/
+ROOT=os.environ.get('SMM_ROOT','')                 # working folder for media and outputs (program/, vod/, work/)
+def root(*parts):
+    """Path under $SMM_ROOT; exits with a clear message if it is not set."""
+    if not ROOT: sys.exit('Set SMM_ROOT to the SMM working folder (see README)')
+    return os.path.join(ROOT,*parts)
+def _asset(*parts):
+    """Kit asset: the repo's kit/ folder first, then $SMM_ROOT/kit/."""
+    for base in (KIT, os.path.join(ROOT,'kit') if ROOT else None):
+        if base and os.path.exists(os.path.join(base,*parts)): return os.path.join(base,*parts)
+    sys.exit(f"kit asset missing: {'/'.join(parts)} (put it in {KIT}/{'/'.join(parts)})")
 I='/usr/share/fonts/opentype/inter/'; F=lambda w,s:ImageFont.truetype(I+f'Inter-{w}.otf',max(8,int(s)))
 APPS={'ativa':('Madeira Ativa','#16382A','#f5f2ea','#ffd229','#b9cbb9'),'papagaio':('PapaGaio','#0e1a14','#f2f5f3','#34d17b','#9fb8aa'),
       'bulldozer':('BullDozer Stats','#17191f','#ffffff','#ffb000','#9aa0ab'),'alfacat':('AlfaCat','#0b1f1d','#eef7f5','#2dd4bf','#8fb5ae')}
-ap=Image.open(S+'/badges/apple.png').convert('RGBA'); ap=ap.crop(ap.getbbox())
-gp=Image.open(S+'/badges/google.png').convert('RGBA'); gp=gp.crop(gp.getbbox())
+_B={}
+def _badge(n):
+    if n not in _B: b=Image.open(_asset('badges',f'{n}.png')).convert('RGBA'); _B[n]=b.crop(b.getbbox())
+    return _B[n]
 def badges(h):
+    ap,gp=_badge('apple'),_badge('google')
     a=ap.resize((round(ap.width*h/ap.height),h),Image.LANCZOS); g=gp.resize((round(gp.width*h/gp.height),h),Image.LANCZOS)
     gap=max(8,h//3); o=Image.new('RGBA',(a.width+gap+g.width,h),(0,0,0,0)); o.paste(a,(0,0),a); o.paste(g,(a.width+gap,0),g); return o
 def qr(url,box):
     q=qrcode.QRCode(error_correction=qrcode.constants.ERROR_CORRECT_M,border=1,box_size=10); q.add_data(url); q.make(fit=True)
     return q.make_image(fill_color='black',back_color='white').convert('RGB').resize((box,box),Image.NEAREST)
 def icon(app,sz):
-    im=Image.open(f'{S}/endcards/icons/{app}.png').convert('RGBA').resize((sz,sz),Image.LANCZOS)
+    im=Image.open(_asset('icons',f'{app}.png')).convert('RGBA').resize((sz,sz),Image.LANCZOS)
     m=Image.new('L',(sz,sz),0); ImageDraw.Draw(m).rounded_rectangle((0,0,sz-1,sz-1),round(sz*.22),fill=255)
     o=Image.new('RGBA',(sz,sz),(0,0,0,0)); o.paste(im,(0,0),m)
     if app=='ativa':  # same green as its own ground: an outline keeps it a tile
@@ -52,7 +65,6 @@ def apply(src,out,app,tag,credit=True):
     qx=W-m-qs; o.paste(t,(qx,y0+(bh-qs)//2))
     d.text((qx-round(bh*0.08),y0+bh/2),'Scan\nto install',font=F('SemiBold',bh*0.10),fill=sub,anchor='rm',align='right')
     o.save(out)
-ENDCARDS=S+'/program/m/endcards'
 def apply_band(src,out,app,platform,credit=True):
     """Shrinks the image and adds the app band at the bottom (QR azenha.ai/qr/<app>?s=<platform>)."""
     apply(src,out,app,platform,credit); return out
@@ -71,12 +83,12 @@ def probe(path):
     r=subprocess.run(['ffprobe','-v','error','-show_entries','format=duration,size:stream=index,codec_type,codec_name,width,height,r_frame_rate','-of','json',path],capture_output=True,text=True)
     return _json.loads(r.stdout or '{}')
 def add_endcard_video(src,out,app,orient='9x16',secs=3,cut_at=None,keep_audio=False):
-    """Trim src at cut_at (s), append the official end card (program/m/endcards/<app>-endcard-<orient>.png) for `secs` s with a 0.3 s fade-in.
+    """Trim src at cut_at (s), append the official end card (kit/endcards/<app>-endcard-<orient>.png) for `secs` s with a 0.3 s fade-in.
     keep_audio=False: audio trimmed at cut_at, faded out over 1 s, padded with silence under the card.
     keep_audio=True: the source audio runs on untouched (use when narration continues over the old card; card length = rest of the source).
     Encodes libx264 crf 21, writes the last frame to out+'.end.png'. Returns {'out','duration','qr'}."""
     W,H=(1080,1920) if orient=='9x16' else (1920,1080)
-    card=f'{ENDCARDS}/{app}-endcard-{orient}.png'
+    card=_asset('endcards',f'{app}-endcard-{orient}.png')
     pr=probe(src); dur=float(pr['format']['duration'])
     has_a=any(s['codec_type']=='audio' for s in pr.get('streams',[]))
     cut=float(cut_at) if cut_at is not None else dur

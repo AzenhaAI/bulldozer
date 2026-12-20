@@ -1,3 +1,4 @@
+import os,sys; _HERE=os.path.dirname(os.path.abspath(__file__)); SMM_ROOT=os.environ.get('SMM_ROOT') or sys.exit('Set SMM_ROOT to the SMM working folder (see README)')
 import json,re
 U=lambda app,path,src,camp: f'https://azenha.ai/{app}/{path}?utm_source={src}&utm_medium=social&utm_campaign={camp}'
 def T(label,text): return {'label':label,'text':text}
@@ -163,7 +164,7 @@ dy_t="What is dividend yield? Formula and what to watch"
 dy_d="Dividend yield = annual dividend per share ÷ share price × 100%: the income return before any price change. A falling price pushes the yield up, so a high yield can be a warning, not a bargain. Investing basics from the AlfaCat glossary. Educational, not investment advice."
 dy_l=U('alfacat','glossary/','pinterest','glossary')
 
-N=json.load(open('/tmp/claude-0/s/610387975501/scratchpad/work/b1219/notes.json'))
+N=json.load(open(SMM_ROOT+'/work/b1219/notes.json'))
 days=[
  {'date':'2026-12-19','items':[
   {'ch':'TT','title':'Quiz: what is this stone? PR 23 Levada da Azenha (Ativa)','time':'12:00','note':N['19tt'],
@@ -199,7 +200,7 @@ days=[
 ]
 issues=N['issues']
 out={'days':days,'issues':issues}
-json.dump(out,open('/tmp/claude-0/s/610387975501/scratchpad/work/b1219/result.json','w'),ensure_ascii=False,indent=1)
+json.dump(out,open(SMM_ROOT+'/work/b1219/result.json','w'),ensure_ascii=False,indent=1)
 
 # ---- checks ----
 import os
@@ -230,7 +231,7 @@ for d in days:
                 if 'utm_source=' not in url: bad.append(('UTM',url))
             if L=='Telegram @madeira_ativa': print('TG',len(s))
         for f in it['files']:
-            p='/tmp/claude-0/s/610387975501/scratchpad/program/'+f['path']
+            p=SMM_ROOT+'/program/'+f['path']
             if not os.path.exists(p): bad.append(('MISSING',p))
             elif os.path.getsize(p)>14e6: bad.append(('BIG',p))
 print('BAD',bad)

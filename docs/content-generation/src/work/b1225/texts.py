@@ -1,3 +1,4 @@
+import os,sys; _HERE=os.path.dirname(os.path.abspath(__file__)); SMM_ROOT=os.environ.get('SMM_ROOT') or sys.exit('Set SMM_ROOT to the SMM working folder (see README)')
 import json,re
 def U(app,path,src,camp): return f'https://azenha.ai/{app}/{path}?utm_source={src}&utm_medium=social&utm_campaign={camp}'
 def I(ch,time,title,note,texts,files): return dict(ch=ch,time=time,title=title,note=note,texts=[dict(label=a,text=b) for a,b in texts],files=[dict(label=a,path='m/d/'+b,kind=('video' if b.endswith('.mp4') else 'img')) for a,b in files])
@@ -177,5 +178,5 @@ for d in days:
             if L in('Instagram','Instagram Reels') and 'http' in tx: warn+=' IGLINK'
             if tx.count('Azenha.AI')>1: warn+=' STUDIO2'
             if warn or L in ('X','X video','Threads'): print(d['date'],it['ch'],L,len(tx),xw(tx) if L.startswith('X') else '',warn)
-json.dump(dict(days=days,issues=issues),open('/tmp/claude-0/s/610387975501/scratchpad/work/b1225/result.json','w'),ensure_ascii=False,indent=1)
+json.dump(dict(days=days,issues=issues),open(SMM_ROOT+'/work/b1225/result.json','w'),ensure_ascii=False,indent=1)
 print('ok')

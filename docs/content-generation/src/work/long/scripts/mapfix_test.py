@@ -1,8 +1,9 @@
+import os,sys; _HERE=os.path.dirname(os.path.abspath(__file__)); SMM_ROOT=os.environ.get('SMM_ROOT') or sys.exit('Set SMM_ROOT to the SMM working folder (see README)')
 import numpy as np,cv2,subprocess
 from PIL import Image,ImageDraw,ImageFont
 I='/usr/share/fonts/opentype/inter/'
-SRC='/tmp/claude-0/s/610387975501/scratchpad/work/long/dl/video_madeira_docs/azenha_water_mills_of_madeira_1920x1080.mp4'
-T='/tmp/claude-0/s/610387975501/scratchpad/work/long/tmp/'
+SRC=SMM_ROOT+'/work/long/dl/video_madeira_docs/azenha_water_mills_of_madeira_1920x1080.mp4'
+T=SMM_ROOT+'/work/long/tmp/'
 def grab(t):
     p=subprocess.run(['ffmpeg','-v','error','-ss',str(t),'-i',SRC,'-frames:v','1','-f','rawvideo','-pix_fmt','rgb24','-'],capture_output=True)
     return np.frombuffer(p.stdout,np.uint8).reshape(1080,1920,3).astype(np.float32)

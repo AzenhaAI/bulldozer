@@ -1,5 +1,6 @@
+import os,sys; _HERE=os.path.dirname(os.path.abspath(__file__)); SMM_ROOT=os.environ.get('SMM_ROOT') or sys.exit('Set SMM_ROOT to the SMM working folder (see README)')
 import sys,subprocess
-S='/tmp/claude-0/s/610387975501/scratchpad'; sys.path.insert(0,S+'/kit'); import kit
+S=SMM_ROOT; sys.path.insert(0,os.path.join(_HERE,'../kit')); import kit
 from PIL import Image,ImageDraw,ImageFont
 F=lambda w,s:ImageFont.truetype(f'/usr/share/fonts/opentype/inter/Inter-{w}.otf',int(s))
 BG=(11,31,29); INK=(238,247,245); TEAL=(45,212,191); SUB=(143,181,174); BOX=(20,48,45); RED=(255,120,110); GRN=(80,220,150)

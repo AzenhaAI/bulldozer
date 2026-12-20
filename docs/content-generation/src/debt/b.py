@@ -1,10 +1,11 @@
+import os,sys; _HERE=os.path.dirname(os.path.abspath(__file__)); SMM_ROOT=os.environ.get('SMM_ROOT') or sys.exit('Set SMM_ROOT to the SMM working folder (see README)'); _REPO=os.path.normpath(os.path.join(_HERE,'../../../..'))
 import sys,json,subprocess
-S='/tmp/claude-0/s/610387975501/scratchpad'; sys.path.insert(0,S+'/kit'); import kit
+S=SMM_ROOT; sys.path.insert(0,os.path.join(_HERE,'../kit')); import kit
 from PIL import Image,ImageDraw,ImageFont
 F=lambda w,s:ImageFont.truetype(f'/usr/share/fonts/opentype/inter/Inter-{w}.otf',int(s))
 NAME={'USA':'USA','CHN':'China','DEU':'Germany','JPN':'Japan','GBR':'UK','IND':'India','FRA':'France','RUS':'Russia','ITA':'Italy','BRA':'Brazil','CAN':'Canada','KOR':'South Korea','MEX':'Mexico','AUS':'Australia','TUR':'Türkiye','IDN':'Indonesia','SAU':'Saudi Arabia','ARG':'Argentina','ZAF':'South Africa'}
 v={}
-for x in json.load(open('/home/user/bulldozer/src/data/macro/imf-govt-debt.json'))['data']:
+for x in json.load(open(_REPO+'/src/data/macro/imf-govt-debt.json'))['data']:
     if x['period']=='2026' and x['iso'] in NAME: v[x['iso']]=x['value']
 order=sorted(v,key=lambda i:v[i])  # lowest first
 print([(NAME[i],v[i]) for i in order])

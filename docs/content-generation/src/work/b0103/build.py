@@ -1,3 +1,4 @@
+import os,sys; _HERE=os.path.dirname(os.path.abspath(__file__)); SMM_ROOT=os.environ.get('SMM_ROOT') or sys.exit('Set SMM_ROOT to the SMM working folder (see README)')
 import json, re
 
 def L(app, path, src, camp):
@@ -299,11 +300,11 @@ issues = [
 ]
 
 out = {"days": days, "issues": issues}
-json.dump(out, open('/tmp/claude-0/s/610387975501/scratchpad/work/b0103/out.json', 'w'), ensure_ascii=False, indent=1)
+json.dump(out, open(SMM_ROOT+'/work/b0103/out.json', 'w'), ensure_ascii=False, indent=1)
 
 # checks
 import os
-base = '/tmp/claude-0/s/610387975501/scratchpad/program/'
+base = SMM_ROOT+'/program/'
 for d in days:
     for x in d['items']:
         for f in x['files']:

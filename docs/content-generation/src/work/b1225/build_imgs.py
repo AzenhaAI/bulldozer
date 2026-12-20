@@ -1,7 +1,8 @@
-import sys; sys.path.insert(0,'/tmp/claude-0/s/610387975501/scratchpad/kit'); import kit
+import os,sys; _HERE=os.path.dirname(os.path.abspath(__file__)); SMM_ROOT=os.environ.get('SMM_ROOT') or sys.exit('Set SMM_ROOT to the SMM working folder (see README)')
+import sys; sys.path.insert(0,os.path.join(_HERE,'../../kit')); import kit
 from PIL import Image,ImageDraw
 import math
-W='/tmp/claude-0/s/610387975501/scratchpad/work/b1225'; D='/tmp/claude-0/s/610387975501/scratchpad/program/m/d/'
+W=SMM_ROOT+'/work/b1225'; D=SMM_ROOT+'/program/m/d/'
 A=dict(bg='#1F4D32',ink='#F5F2EA',gold='#FFD229',sub='#B9CBB9')
 P=dict(bg='#0E1A14',ink='#F2F5F3',gold='#34D17B',sub='#9FB8AA')
 F=kit.F

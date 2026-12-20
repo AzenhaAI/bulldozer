@@ -1,6 +1,7 @@
-import sys; sys.path.insert(0,'/tmp/claude-0/s/610387975501/scratchpad/kit'); import kit
+import os,sys; _HERE=os.path.dirname(os.path.abspath(__file__)); SMM_ROOT=os.environ.get('SMM_ROOT') or sys.exit('Set SMM_ROOT to the SMM working folder (see README)')
+import sys; sys.path.insert(0,os.path.join(_HERE,'../../kit')); import kit
 from PIL import Image,ImageDraw
-S='/tmp/claude-0/s/610387975501/scratchpad'; D=S+'/program/m/d'
+S=SMM_ROOT; D=S+'/program/m/d'
 im=Image.open(D+'/1219-pin-alfacat-beta.png').convert('RGB'); d=ImageDraw.Draw(im)
 BG=(11,31,29); BOX=(18,48,44); TEAL='#2DD4BF'; INK='#EEF7F5'; SUB=(144,182,176)
 d.rectangle((0,0,1080,1320),fill=BG)
