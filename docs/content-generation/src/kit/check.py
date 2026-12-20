@@ -10,6 +10,7 @@ Videos (.mp4 .mov):
 Texts (.md .txt; one post per '## ' or '### ' section):
   no "Funchal"; "BullDozer Stats" spelled exactly; "Azenha.AI" at most once per post (URLs ignored);
   AlfaCat: no ETF / crypto / FX; no tokens.
+--partner: partner video (kit/partner.py): the end card is the partner's, with a small series footer; only its QR is checked.
 --unbranded: owner-approved post without band / end card: the band and end-card checks are skipped (reported as SKIP).
 Exit code 1 if any FAIL. Limits are in LIMITS below: check them against the platforms' current rules now and then."""
 import os, re, sys, json, argparse, subprocess
@@ -91,6 +92,8 @@ def check_video(r, f, a):
     app = a.app or (re.match(r'https://azenha\.ai/qr/(\w+)', q).group(1) if q.startswith('https://azenha.ai/qr/') else None)
     if not q: r.fail(f, 'end card', 'last frame has no readable QR')
     elif app and not q.startswith(expect_qr(app, None)): r.fail(f, 'end card', f'QR {q} is not {app}')
+    elif a.partner:
+        (r.ok if '?s=' in q else r.fail)(f, 'end card', f'partner card, series footer QR {q}' + ('' if '?s=' in q else ' has no ?s=<platform>'))
     else:
         d = endcard_match(fr, app) if app else 1e9
         (r.ok if d < 12 else r.fail)(f, 'end card', f'{q}; differs from official {app} card by {d:.1f}/255')
@@ -147,7 +150,7 @@ def check_code(r, d):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('files', nargs='*'); ap.add_argument('--app', choices=list(kit.APPS)); ap.add_argument('--platform')
-    ap.add_argument('--unbranded', action='store_true'); ap.add_argument('--json', action='store_true'); ap.add_argument('--code')
+    ap.add_argument('--unbranded', action='store_true'); ap.add_argument('--partner', action='store_true'); ap.add_argument('--json', action='store_true'); ap.add_argument('--code')
     a = ap.parse_args(argv); r = Report()
     if a.code: check_code(r, a.code)
     a.texts_alt = alt_from_texts(a.files)
