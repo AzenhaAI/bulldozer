@@ -16,6 +16,7 @@
 | `endcards/` | `<app>-footer-1080x300.png` | 1080×300 | полоса внизу постов, каруселей, пинов (без описания) |
 | `endcards/` | `<app>-footer-desc-1080x300.png` | 1080×300 | та же полоса с описанием |
 | `print/` | `<app>-a4-6-cards.pdf` (+ `.png`) | A4 | шесть визиток с описанием на листе (2×3, ячейка 105×99 мм), резать по пунктиру |
+| `print/` | `<app>-a4-6-fan-cards.pdf` (+ `.png`) | A4 | шесть раздаток на листе (2×3): веер из трёх скриншотов App Store, название, четыре строки с карточки шаринга, QR 24 мм; по образцу A6-флаера (`tool/flyer.py`) |
 | `print/` | `ativa-papagaio-…` и `bulldozer-alfacat-a4-6-phone-pairs.pdf` (+ `.png`) | A4 | шесть пар «телефончиков» на листе (2×3), как `a4-6x-phone-pairs` из madeira-ativa-app `tool/flyer_phones.py` |
 | `bluesky-original/` | баннер, полоса, вводный пост | — | первая версия, только BullDozer Stats (ветка `smm/bluesky-launch`) |
 
@@ -30,7 +31,7 @@
 ## QR
 - Визитки: `https://azenha.ai/qr/<app>?s=card_banner` и `?s=card_strip`.
 - Концовки и полосы 1080×300: `https://azenha.ai/qr/<app>` без метки.
-- Новые форматы: `?s=card_wide`, `card_story`, `card_square`, `card_footer`; печать: визитки `?s=print`, телефончики `?s=flyer`.
+- Новые форматы: `?s=card_wide`, `card_story`, `card_square`, `card_footer`; печать: визитки `?s=print`, телефончики `?s=flyer`, раздатки с веером `?s=flyer_fan`.
 - Редирект (проверено 20.12.2026): iPhone → App Store, Android → Google Play, компьютер → страница приложения на сайте. `s=` попадает в utm и campaign token App Store.
 
 ## Как пересобрать
@@ -41,6 +42,7 @@ node make_cards.cjs        # нужен playwright и шрифт Inter; пише
 - `make_cards.cjs`: названия и описания в объекте `APPS`, разметка баннера и полосы.
 - `make_qr.py` и `make_more.cjs`: QR и разметка форматов wide, story, square, footer-desc и печатных листов (`python3 make_qr.py && node make_more.cjs`). Значки сторов здесь берутся из `badges/` (официальные PNG).
 - Плитки на телефончиках: разделы и их строчки с живых карточек шаринга (og-картинка страницы `azenha.ai/<app>`, прочитаны 20.12.2026): у Madeira Ativa пять разделов, у остальных шесть. У AlfaCat из строчек убраны ETF, крипто и валюты. Числа на карточках меняются (44 тропы, 110,000+ слов, 290+ показателей): перед новой печатью сверить.
+- `make_fans.py`: веера телефонов `fans/<app>.png` из скриншотов в `shots/` (взяты из карточек приложений в App Store через iTunes lookup API; при новых скриншотах в сторе скачать заново).
 - `orig.cjs`: исходный скрипт Bluesky-кита, из него берутся цвета и колесо Azenha. Значки сторов в `make_cards.cjs` — официальные PNG из `badges/`; нарисованные кодом остались только в `bluesky-original/`.
 - `qr/*.svg`: QR-коды (python `qrcode`, SvgPathImage, border=0, уровень M).
 - `icons/`: иконки 512×512 из AzenhaAI/azenha `<app>/icon-512.png`.
