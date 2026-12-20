@@ -93,10 +93,12 @@ const footer = (a, A) => { const [bg, ink, ac, sub] = A.own; return `<style>html
 
 // ---- print -----------------------------------------------------------------
 const PRINT = `<style>@page{size:A4 portrait;margin:0}*{box-sizing:border-box;margin:0;padding:0}
-html,body{width:210mm;height:297mm;background:#fff}body{font-family:Inter;color:#16382A;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.sheet{position:relative;width:210mm;height:297mm;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr 1fr}
-.cut{position:absolute;border:0 dashed #9fb0aa}.cut.v{top:0;bottom:0;left:105mm;border-left-width:.25mm}.cut.h{left:0;right:0;border-top-width:.25mm}`;
-const CUTS = '<i class="cut v"></i><i class="cut h" style="top:99mm"></i><i class="cut h" style="top:198mm"></i>';
+html,body{width:210mm;height:297mm;background:#fff;overflow:hidden}body{font-family:Inter;color:#16382A;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+/* the grid is drawn at 90% in the middle of the page: 10.5 mm at the sides and 14.85 mm at top and bottom stay clear of the
+   printer's unprintable zone and are trimmed off along the outer lines, so all six pieces come out the same, 94.5 x 89.1 mm */
+.sheet{position:relative;width:210mm;height:297mm;transform:scale(.9);transform-origin:50% 50%;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr 1fr}
+.cut{position:absolute;border:0 dashed #9fb0aa}.cut.v{top:-20mm;bottom:-20mm;border-left-width:.28mm}.cut.h{left:-20mm;right:-20mm;border-top-width:.28mm}`;
+const CUTS = [0, 105, 210].map((x) => `<i class="cut v" style="left:${x}mm"></i>`).join('') + [0, 99, 198, 297].map((y) => `<i class="cut h" style="top:${y}mm"></i>`).join('');
 
 // Six cards on A4: light ground to spare the ink, 6 mm clear of every cut.
 const printCards = (a, A) => { const ac = A.ph.link; const card = `<div class="cell"><div class="card">
@@ -105,7 +107,7 @@ const printCards = (a, A) => { const ac = A.ph.link; const card = `<div class="c
   <div class="bot"><b style="color:${ac}">azenha.ai/${a}</b><span class="st">${wheel(13, '#16382A').replace('width="13" height="13"', 'style="width:3.6mm;height:3.6mm"')}Azenha.AI</span></div>
   <i class="stripe" style="background:${A.ph.stripe}"></i></div></div>`;
   return `${PRINT}
-.cell{padding:6mm}.card{position:relative;width:100%;height:100%;background:#faf8f2;border:.15mm solid #cfd6d2;border-radius:3mm;overflow:hidden;padding:6mm 6.5mm 6.6mm;display:flex;flex-direction:column;justify-content:space-between}
+.cell{padding:4mm}.card{position:relative;width:100%;height:100%;background:#faf8f2;border:.15mm solid #cfd6d2;border-radius:3mm;overflow:hidden;padding:6mm 6.5mm 6.6mm;display:flex;flex-direction:column;justify-content:space-between}
 .top{display:flex;align-items:center;gap:4mm}.nm{font-weight:800;font-size:${full(A).length > 13 ? 17 : 20}pt;line-height:1.1;letter-spacing:-.02em;white-space:nowrap}.tg{font-size:9.4pt;line-height:1.25;margin-top:1mm;color:#3d5148;text-wrap:balance}
 .mid{display:flex;align-items:center;gap:6mm}.qr{width:34mm;height:34mm;background:#fff;padding:2.4mm;border-radius:2mm;border:.15mm solid #dfe5e2;flex:none}
 .rt{display:flex;flex-direction:column;gap:2.4mm}.get{font-weight:700;font-size:11pt}
@@ -129,7 +131,7 @@ ${k} .fan{background:url(data:image/png;base64,${b64('fans/' + a + '.png')}) top
 ${k} .nm{font-size:${full(A).length > 13 ? 15.5 : 18}pt}${k} .tg{font-size:${A.tag.length > 36 ? 7 : 8.6}pt}${k} li::before{background:${P.accent}}`; };
 // cells: six app keys, row by row (left, right, left, right, ...)
 const fanSheet = (cells) => `${PRINT}
-.cell{padding:5mm;min-width:0;min-height:0;overflow:hidden}.card{position:relative;width:100%;height:100%;background:#fdfcf8;border:.15mm solid #c3ccc7;overflow:hidden;display:flex;flex-direction:column}
+.cell{padding:3mm;min-width:0;min-height:0;overflow:hidden}.card{position:relative;width:100%;height:100%;background:#fdfcf8;border:.15mm solid #c3ccc7;overflow:hidden;display:flex;flex-direction:column}
 .band{position:relative;height:36mm;flex:none;overflow:hidden}
 .fan{position:absolute;left:-1.5mm;top:3mm;width:98mm;height:80mm}
 .body{flex:1;display:flex;gap:3mm;padding:3mm 4.5mm 0}.lft{flex:1;min-width:0;display:flex;flex-direction:column}
