@@ -41,7 +41,7 @@ node make_cards.cjs        # нужен playwright и шрифт Inter; пише
 - `make_cards.cjs`: названия и описания в объекте `APPS`, разметка баннера и полосы.
 - `make_qr.py` и `make_more.cjs`: QR и разметка форматов wide, story, square, footer-desc и печатных листов (`python3 make_qr.py && node make_more.cjs`). Значки сторов здесь берутся из `badges/` (официальные PNG).
 - Плитки на телефончиках: шесть разделов и их строчки из карточки шаринга каждого приложения (`scripts/og_site.mjs` в его репозитории). У AlfaCat из строчек убраны ETF, крипто и валюты, у BullDozer Stats не указано число показателей (оно считается при сборке сайта).
-- `orig.cjs`: исходный скрипт Bluesky-кита, из него берутся цвета, колесо Azenha и значки сторов.
+- `orig.cjs`: исходный скрипт Bluesky-кита, из него берутся цвета и колесо Azenha. Значки сторов в `make_cards.cjs` — официальные PNG из `badges/`; нарисованные кодом остались только в `bluesky-original/`.
 - `qr/*.svg`: QR-коды (python `qrcode`, SvgPathImage, border=0, уровень M).
 - `icons/`: иконки 512×512 из AzenhaAI/azenha `<app>/icon-512.png`.
 - `badges/`: официальные значки App Store и Google Play для `kit.py`.
@@ -54,6 +54,5 @@ node make_cards.cjs        # нужен playwright и шрифт Inter; пише
 - Lunário Duo добавить после одобрения в Google Play.
 
 ## Идеи доработки
-- На старых `banner` и `strip` значки сторов нарисованы кодом (`orig.cjs`): пересобрать с официальными PNG из `badges/`.
 - Печатная визитка 85×55 мм для типографии (300 dpi, вылеты 3 мм).
 - Листы на 10 и 12 телефончиков, как `a4-10x-phones` и `a4-12x-phones`.

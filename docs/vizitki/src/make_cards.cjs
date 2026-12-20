@@ -6,6 +6,10 @@ const src = fs.readFileSync(path.join(__dirname, 'orig.cjs'), 'utf8');
 // reuse the drawing helpers from the original kit
 const helpers = src.slice(src.indexOf('const C ='), src.indexOf('const appRow'));
 eval(helpers.replace(/const /g, 'var '));
+// Store badges: the official artwork from badges/, set by height only (k=1: 64 px), never the drawn ones.
+const png = (f) => fs.readFileSync(path.join(H, 'badges', f)).toString('base64');
+const official = (f) => (k) => `<img src="data:image/png;base64,${png(f)}" style="height:${64 * k}px;width:auto;display:block">`;
+appStore = official('apple.png'); play = official('google.png');
 const APPS = {
   ativa:     { name: 'Madeira <span style="color:#C9A227">Ativa</span>', tag: 'Trails, events and the island today' },
   papagaio:  { name: 'Papa<span style="color:#C9A227">Gaio</span>', tag: 'European Portuguese as Portugal speaks it' },
