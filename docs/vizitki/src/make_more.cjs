@@ -116,25 +116,32 @@ const printCards = (a, A) => { const ac = A.ph.link; const card = `<div class="c
 // 105 x 99 mm cell: the fan of three store screenshots on a tinted band, the name large,
 // the four strongest lines of the share card, a 25 mm code that opens the store directly.
 const TOP = { ativa: [0, 1, 2, 3], papagaio: [0, 1, 2, 5], bulldozer: [0, 1, 2, 5], alfacat: [0, 3, 4, 5] };
-const fanCards = (a, A) => { const P = A.ph; const pts = TOP[a].map((i) => `<li><span><b>${A.points[i][0]}</b> — ${A.points[i][1]}</span></li>`).join('');
-  const card = `<div class="cell"><div class="card"><div class="band"><i class="fan"></i></div>
+const fanCard = (a) => { const A = APPS[a], P = A.ph; const pts = TOP[a].map((i) => `<li><span><b>${A.points[i][0]}</b> — ${A.points[i][1]}</span></li>`).join('');
+  return `<div class="cell"><div class="card k-${a}"><div class="band"><i class="fan"></i></div>
   <div class="body"><div class="lft"><div class="top">${icon(a, 9.5, 'mm')}<div class="nm">${A.a}${A.sp}<span style="color:${P.link}">${A.b}</span></div></div>
     <div class="tg">${A.tag}</div><ul>${pts}</ul><div class="bd">${badges('6.4mm', '1.8mm', false)}</div></div>
     <div class="rgt"><div class="qr">${qrSvg(a, 'fan')}</div><div class="scan">Scan to install</div><div class="free">${A.free}</div></div></div>
-  <div class="bot"><b style="color:${P.link}">azenha.ai/${a}</b><span class="st">${wheel(13, '#16382A').replace('width="13" height="13"', 'style="width:3.2mm;height:3.2mm"')}Azenha.AI</span></div></div></div>`;
-  return `${PRINT}
-.cell{padding:5mm;min-width:0;min-height:0;overflow:hidden}.card{position:relative;width:100%;height:100%;background:#fdfcf8;border:.15mm solid #c3ccc7;overflow:hidden;display:flex;flex-direction:column;color:${P.ink}}
-.band{position:relative;height:36mm;flex:none;overflow:hidden;background:radial-gradient(120% 140% at 50% 110%,#fff 0%,${P.screen} 45%,color-mix(in srgb,${P.accent} 26%,#fff) 100%);border-bottom:1.1mm solid ${P.stripe}}
-.fan{position:absolute;left:-1.5mm;top:3mm;width:98mm;height:77.5mm;background:url(data:image/png;base64,${b64('fans/' + a + '.png')}) top center/100% auto no-repeat}
+  <div class="bot"><b style="color:${P.link}">azenha.ai/${a}</b><span class="st">${wheel(13, '#16382A').replace('width="13" height="13"', 'style="width:3.2mm;height:3.2mm"')}Azenha.AI</span></div></div></div>`; };
+// the part of the style that follows the app's colours, scoped to its cards
+const fanCss = (a) => { const A = APPS[a], P = A.ph, k = `.k-${a}`; return `
+${k}{color:${P.ink}}${k} .band{background:radial-gradient(120% 140% at 50% 110%,#fff 0%,${P.screen} 45%,color-mix(in srgb,${P.accent} 26%,#fff) 100%);border-bottom:1.1mm solid ${P.stripe}}
+${k} .fan{background:url(data:image/png;base64,${b64('fans/' + a + '.png')}) top center/100% auto no-repeat}
+${k} .nm{font-size:${full(A).length > 13 ? 15.5 : 18}pt}${k} .tg{font-size:${A.tag.length > 36 ? 7 : 8.6}pt}${k} li::before{background:${P.accent}}`; };
+// cells: six app keys, row by row (left, right, left, right, ...)
+const fanSheet = (cells) => `${PRINT}
+.cell{padding:5mm;min-width:0;min-height:0;overflow:hidden}.card{position:relative;width:100%;height:100%;background:#fdfcf8;border:.15mm solid #c3ccc7;overflow:hidden;display:flex;flex-direction:column}
+.band{position:relative;height:36mm;flex:none;overflow:hidden}
+.fan{position:absolute;left:-1.5mm;top:3mm;width:98mm;height:80mm}
 .body{flex:1;display:flex;gap:3mm;padding:3mm 4.5mm 0}.lft{flex:1;min-width:0;display:flex;flex-direction:column}
-.top{display:flex;align-items:center;gap:2.6mm}.nm{font-weight:800;font-size:${full(A).length > 13 ? 15.5 : 18}pt;letter-spacing:-.02em;white-space:nowrap;line-height:1}
-.tg{font-weight:700;font-size:${A.tag.length > 36 ? 7 : 8.6}pt;margin-top:1.8mm;white-space:nowrap}
+.top{display:flex;align-items:center;gap:2.6mm}.nm{font-weight:800;letter-spacing:-.02em;white-space:nowrap;line-height:1}
+.tg{font-weight:700;margin-top:1.8mm;white-space:nowrap}
 ul{list-style:none;display:grid;gap:.7mm;margin-top:1.8mm}li{display:flex;gap:1.5mm;align-items:baseline;font-size:6.2pt;line-height:1.2}
-li::before{content:"";flex:none;width:1.5mm;height:1.5mm;border-radius:50%;background:${P.accent};transform:translateY(-.1mm)}li b{font-weight:700}
+li::before{content:"";flex:none;width:1.5mm;height:1.5mm;border-radius:50%;transform:translateY(-.1mm)}li b{font-weight:700}
 .bd{margin-top:auto;padding-top:1.2mm}.rgt{flex:none;width:24mm;display:flex;flex-direction:column;align-items:center;gap:1.2mm;padding-top:.5mm}
 .qr{width:24mm;height:24mm;background:#fff;padding:1.4mm;border-radius:1.6mm;border:.15mm solid #dfe5e2}.scan{font-weight:700;font-size:7.4pt}.free{font-size:5.6pt;opacity:.8;text-align:center;white-space:nowrap}
-.bot{display:flex;justify-content:space-between;align-items:center;padding:2.2mm 4.5mm 3mm;font-size:9.4pt}.bot b{font-weight:800}.st{display:flex;align-items:center;gap:1.2mm;font-weight:700;font-size:7.6pt;color:#16382A}</style>
-<div class="sheet">${card.repeat(6)}${CUTS}</div>`; };
+.bot{display:flex;justify-content:space-between;align-items:center;padding:2.2mm 4.5mm 3mm;font-size:9.4pt}.bot b{font-weight:800}.st{display:flex;align-items:center;gap:1.2mm;font-weight:700;font-size:7.6pt;color:#16382A}
+${[...new Set(cells)].map(fanCss).join('')}</style>
+<div class="sheet">${cells.map(fanCard).join('')}${CUTS}</div>`;
 
 // Phone pairs, after tool/flyer_phones.py: narrow phones, each tile a section and its one line.
 // The lines are those of the live share cards (azenha.ai/<app> og image, read 20.12.2026);
@@ -210,7 +217,9 @@ while(!fits()&&s>6){s-=.25;n.forEach(function(b){b.style.fontSize=s+'px'})}})();
   const pp = await (await b.newContext({ viewport: { width: 794, height: 1123 }, deviceScaleFactor: 3 })).newPage();
   const sheet = async (html, base) => { await pp.setContent(html); await pp.evaluate(() => document.fonts.ready);
     await pp.pdf({ path: out('print', base + '.pdf'), preferCSSPageSize: true, printBackground: true }); await pp.screenshot({ path: out('print', base + '.png') }); };
-  for (const [a, A] of Object.entries(APPS)) { await sheet(printCards(a, A), `${a}-a4-6-cards`); await sheet(fanCards(a, A), `${a}-a4-6-fan-cards`); }
+  for (const [a, A] of Object.entries(APPS)) { await sheet(printCards(a, A), `${a}-a4-6-cards`); await sheet(fanSheet(Array(6).fill(a)), `${a}-a4-6-fan-cards`); }
+  // two apps on one sheet: the first in the left column, the second in the right
+  for (const [l, r] of [['ativa', 'papagaio'], ['bulldozer', 'alfacat']]) await sheet(fanSheet([l, r, l, r, l, r]), `${l}-${r}-a4-6-fan-cards`);
   await sheet(phonePairs('ativa', 'papagaio'), 'ativa-papagaio-a4-6-phone-pairs');
   await sheet(phonePairs('bulldozer', 'alfacat'), 'bulldozer-alfacat-a4-6-phone-pairs');
   await b.close();

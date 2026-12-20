@@ -1,6 +1,8 @@
 """Three phones fanned out, transparent ground: python3 make_fans.py -> fans/<app>.png
-Screens are the apps' own App Store screenshots (shots/, from the iTunes lookup API).
-Madeira Ativa's store images are framed posters, so the screen is cut out of the frame."""
+Light theme throughout (owner, 20.12.2026). Madeira Ativa: its App Store screenshots (framed
+posters, so the screen is cut out of the frame). PapaGaio, BullDozer Stats, AlfaCat: the store
+shows only dark screens, so shots/ holds the light theme of the web apps at azenha.ai/<app>,
+taken at 393 x 852 with a drawn status bar on top."""
 import os
 from PIL import Image, ImageDraw, ImageFilter
 H = os.path.dirname(os.path.abspath(__file__))
