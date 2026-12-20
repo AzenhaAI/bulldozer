@@ -93,7 +93,9 @@ def check_video(r, f, a):
     if not q: r.fail(f, 'end card', 'last frame has no readable QR')
     elif app and not q.startswith(expect_qr(app, None)): r.fail(f, 'end card', f'QR {q} is not {app}')
     elif a.partner:
-        (r.ok if '?s=' in q else r.fail)(f, 'end card', f'partner card, series footer QR {q}' + ('' if '?s=' in q else ' has no ?s=<platform>'))
+        if '?s=' not in q: r.fail(f, 'end card', f'partner card, series footer QR {q} has no ?s=<platform>')
+        elif a.platform and app and q != expect_qr(app, a.platform): r.fail(f, 'end card', f'partner card QR {q}, expected {expect_qr(app, a.platform)}')
+        else: r.ok(f, 'end card', f'partner card, series footer QR {q}')
     else:
         d = endcard_match(fr, app) if app else 1e9
         (r.ok if d < 12 else r.fail)(f, 'end card', f'{q}; differs from official {app} card by {d:.1f}/255')
