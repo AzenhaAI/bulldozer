@@ -1,0 +1,14 @@
+{
+  "app": "ativa",
+  "campaign": "croa",
+  "title": "What does CROA stand for? Madeira quiz",
+  "hook": "What does CROA stand for? 🐾",
+  "body": ["A quick quiz from Santa Cruz, Madeira.", "The answer is on the shelter's own sign, and the dogs there are waiting for a home."],
+  "question": "Comment your guess before the timer ends!",
+  "credit": "Shelter: @cro_santacruz",
+  "hashtags": ["Madeira", "SantaCruz", "Quiz", "ShelterDogs", "MadeiraIsland"],
+  "platforms": ["tiktok", "shorts", "reels_ig", "reels_fb", "x", "threads"],
+  "sources": ["Sign at the shelter, photo 20 Dec 2026", "Instagram @cro_santacruz"],
+  "files": ["croa-quiz-what-is-croa.mp4", "croa-quiz-what-is-croa-cover.png"],
+  "alt": {"croa-quiz-what-is-croa-cover.png": "Quiz frame over a photo of the CROA shelter building in Santa Cruz, Madeira: \"What does CROA stand for?\" with three options: A Clube Regional de Observação de Aves, B Centro de Recolha Oficial Animal, C Casa Rural de Ofícios Antigos."}
+}
