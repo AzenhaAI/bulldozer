@@ -6,7 +6,7 @@
 | Папка | Что внутри |
 |---|---|
 | `src/kit/kit.py` | общие функции: `apply_band(src, out, app, platform)` — полоса с иконкой, адресом, значками сторов и QR под картинку; `add_endcard_video(src, out, app, orient, secs, cut_at, keep_audio)` — концовка с QR к ролику; `qr_check(path)`; `probe` |
-| `src/kit/icons, endcards` (и `badges`, пока отсутствует) | официальные значки App Store и Google Play, иконки приложений 512×512, концовки 9:16 и 16:9 и полосы 1080×300 |
+| `src/kit/badges, icons, endcards` | официальные значки App Store и Google Play, иконки приложений 512×512, концовки 9:16 и 16:9 и полосы 1080×300 |
 | `src/ant`, `src/nvda` | ролики «Guess the stock» (AlfaCat) и карточки для X, LinkedIn, Threads |
 | `src/debt`, `src/g20b`, `src/now/g20.py` | квиз о госдолге G20, пузырьковая диаграмма и ролик «самые быстрорастущие», график ВВП и ВВП на человека (BullDozer Stats) |
 | `src/q12` | квиз «Portugal or Brazil?» (PapaGaio) |
@@ -29,7 +29,7 @@
   - Код берётся из репозитория относительно самого скрипта: `kit/`, `srt.py`, `audiofix.py`, данные `src/data/...`.
   - Медиа, промежуточные файлы и результаты лежат в `$SMM_ROOT`, структура как в старой сессии: `program/m/d/` (готовые файлы дня), `vod/` (длинные ролики), `work/<пакет>/` (кадры, tmp, dl, result.json), `src/pinkit/`, `pgday/`, `<проект>/` (например, `debt/fr/` для кадров квиза). Папки для кадров скрипт сам не создаёт.
   - Ресурсы кита (`icons/`, `endcards/`, `badges/`) ищутся сначала в `src/kit/`, потом в `$SMM_ROOT/kit/`. В Python: `kit.root('program/m/d')` — путь внутри `SMM_ROOT`, `kit.KIT` — папка кита.
-  - **Официальных значков `badges/apple.png` и `badges/google.png` в ветке нет**: без них `apply_band` не работает. Положите их в `src/kit/badges/` или `$SMM_ROOT/kit/badges/`.
+  - Значки `src/kit/badges/`: `apple.png` — «Download on the App Store», чёрный, US-UK, из официального SVG Apple (developer.apple.com/assets/elements/badges), растеризован в 718×240; `google.png` — «Get it on Google Play», en, официальный PNG Google (play.google.com/intl/en_us/badges). Значки не перерисовывать и не перекрашивать.
 - Медиафайлы (ролики, исходные фото, готовые картинки) в ветку не входят: они в артефакте программы и видеотеки.
 - Токен Instagram в коде не хранится: прокси подставляет его для graph.facebook.com, в запросе стоит `Authorization: Bearer dummy`.
 
