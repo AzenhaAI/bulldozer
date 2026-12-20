@@ -28,16 +28,16 @@ const qrBox = (app, name, s, pad, u = 'px') => `<div style="background:#fff;bord
 // own: the app's own colours (bg, ink, accent, dim), as on the end cards. points: share-card sections.
 const APPS = {
   ativa: { a: 'Madeira', b: 'Ativa', sp: ' ', tag: 'Trails, events and the island today', free: 'Free · no account · no ads',
-    own: ['#16382A', '#f5f2ea', '#ffd229', '#b9cbb9'], points: ['Levadas', 'Buses', 'Events', 'Island now', 'Orienteering', 'Ask AI'], icons: ['wave', 'bus', 'cal', 'sun', 'compass', 'spark'],
+    own: ['#16382A', '#f5f2ea', '#ffd229', '#b9cbb9'], points: [['Levadas', 'all 44 official trails, open or closed today'], ['Buses', 'door to door by the clock, with changes'], ['Events', 'trail and road races, festas, what’s on'], ['Island now', 'weather, sea, tides, ships, webcams'], ['Orienteering', 'map symbols, controls, a compass'], ['Ask AI', 'quick answers from live data']], icons: ['wave', 'bus', 'cal', 'sun', 'compass', 'spark'],
     ph: { grad: 'linear-gradient(155deg,#1b93c4 0%,#1272a3 55%,#0b5482 100%)', stripe: '#f2a65a', screen: '#fbf6ec', ink: '#0b3d33', accent: '#ee8b33', link: '#0c6880' } },
   papagaio: { a: 'Papa', b: 'Gaio', sp: '', tag: 'European Portuguese as Portugal speaks it', free: 'Free · no ads',
-    own: ['#0e1a14', '#f2f5f3', '#34d17b', '#9fb8aa'], points: ['Dictionary', 'Audio', 'Verbs', 'Madeira', 'Translator', 'AI coach'], icons: ['book', 'audio', 'verb', 'island', 'trans', 'chat'],
+    own: ['#0e1a14', '#f2f5f3', '#34d17b', '#9fb8aa'], points: [['Dictionary', '110,000+ words, in English and Russian'], ['Audio', 'native voice and real examples'], ['Verbs', 'every verb in every tense'], ['Madeira', 'island words no textbook has'], ['Translator', 'Portugal’s Portuguese, not Brazil’s'], ['AI coach', 'practise real conversations']], icons: ['book', 'audio', 'verb', 'island', 'trans', 'chat'],
     ph: { grad: 'linear-gradient(155deg,#34c27a 0%,#1f9a59 55%,#157a46 100%)', stripe: '#d62d2d', screen: '#f1f8f3', ink: '#14261a', accent: '#1fa25c', link: '#1e8a50' } },
   bulldozer: { a: 'BullDozer', b: 'Stats', sp: ' ', tag: 'The world in numbers, sourced', free: 'Free · no account · no ads',
-    own: ['#17191f', '#ffffff', '#ffb000', '#9aa0ab'], points: ['Rankings', 'Maps', 'Polls', 'Countries', 'Ask AI', 'Open data'], icons: ['bars', 'globe', 'chat', 'flag', 'spark', 'book'],
+    own: ['#17191f', '#ffffff', '#ffb000', '#9aa0ab'], points: [['Rankings', 'every country ranked'], ['Maps', 'a globe and a map for any indicator'], ['Polls', 'world surveys: values, trust, happiness'], ['Countries', 'a profile per country, ranks explained'], ['Ask AI', 'questions answered from the data'], ['Open data', 'source, year and licence on each chart']], icons: ['bars', 'globe', 'chat', 'flag', 'spark', 'book'],
     ph: { grad: 'linear-gradient(155deg,#3a3d46 0%,#24262d 55%,#16171a 100%)', stripe: '#ffb000', screen: '#faf8f1', ink: '#1d1f23', accent: '#d98a00', link: '#a35f00' } },
   alfacat: { a: 'Alfa', b: 'Cat', sp: '', tag: 'Stocks and portfolio analysis', free: 'Free · no account · no ads',
-    own: ['#0b1f1d', '#eef7f5', '#2dd4bf', '#8fb5ae'], points: ['Markets', 'Themes', 'Screener', 'Ask AI', 'News', 'Portfolio'], icons: ['line', 'layers', 'filter', 'spark', 'news', 'pie'],
+    own: ['#0b1f1d', '#eef7f5', '#2dd4bf', '#8fb5ae'], points: [['Markets', 'end-of-day snapshot, gainers and losers'], ['Themes', 'AI, chips, defence, power baskets'], ['Screener', 'stocks filtered and ranked'], ['Ask AI', 'any metric or ticker, explained from data'], ['News', 'headlines linked to each ticker’s chart'], ['Portfolio', 'holdings, P/L and a lab, kept on your phone']], icons: ['line', 'layers', 'filter', 'spark', 'news', 'pie'],
     ph: { grad: 'linear-gradient(155deg,#1f6f66 0%,#124741 55%,#0b2b28 100%)', stripe: '#2dd4bf', screen: '#eef7f5', ink: '#0b1f1d', accent: '#14a394', link: '#0f766e' } },
 };
 const full = (A) => A.a + A.sp + A.b;
@@ -111,7 +111,8 @@ const printCards = (a, A) => { const ac = A.ph.link; const card = `<div class="c
 .bot{display:flex;justify-content:space-between;align-items:center;font-size:10.5pt}.bot b{font-weight:700}.st{display:flex;align-items:center;gap:1.4mm;font-weight:700;font-size:9pt}
 .stripe{position:absolute;left:0;right:0;bottom:0;height:1.4mm}</style><div class="sheet">${card.repeat(6)}${CUTS}</div>`; };
 
-// Phone pairs, after tool/flyer_phones.py (A6x6): narrow phones, name-only tiles.
+// Phone pairs, after tool/flyer_phones.py: narrow phones, each tile a section and its one line.
+// The lines are the share cards' own; AlfaCat's keep to stocks, BullDozer's count is left out.
 const I = {
   wave: '<path d="M3 9c3-3 6 3 9 0s6 3 9 0M3 15c3-3 6 3 9 0s6 3 9 0"/>',
   bus: '<rect x="5" y="3" width="14" height="15" rx="3"/><path d="M5 11h14M8 21v-3M16 21v-3"/>',
@@ -136,19 +137,19 @@ const I = {
 };
 const STATUS = '<svg viewBox="0 0 34 12"><g fill="currentColor"><rect x="0" y="8" width="2.4" height="3.5" rx=".6"/><rect x="3.6" y="5.6" width="2.4" height="5.9" rx=".6"/><rect x="7.2" y="3.2" width="2.4" height="8.3" rx=".6"/><rect x="10.8" y=".8" width="2.4" height="10.7" rx=".6"/></g><rect x="18" y="1.3" width="13" height="9" rx="2.2" fill="none" stroke="currentColor" stroke-width="1"/><rect x="19.6" y="2.9" width="9" height="5.8" rx="1.1" fill="currentColor"/></svg>';
 const phone = (a) => { const A = APPS[a], P = A.ph;
-  const tiles = A.points.map((k, i) => `<div class="tile"><span class="ic" style="background:${P.accent}"><svg viewBox="0 0 24 24">${I[A.icons[i]]}</svg></span><p><b>${k}</b></p></div>`).join('');
+  const tiles = A.points.map(([k, v], i) => `<div class="tile"><span class="ic" style="background:${P.accent}"><svg viewBox="0 0 24 24">${I[A.icons[i]]}</svg></span><p><b>${k}</b>${v}</p></div>`).join('');
   return `<div class="phone" style="background:${P.grad};--stripe:${P.stripe}"><div class="screen" style="background:${P.screen};color:${P.ink}">
     <div class="hero" style="background:${P.grad}"><span class="island"></span><div class="status"><span>09:41</span>${STATUS}</div>
       <div class="bar">${icon(a, 5.4, 'mm', 'box-shadow:0 0 0 .4mm #fff,0 .6mm 1.4mm rgba(0,0,0,.35);')}<b><span>${full(A)}</span></b></div><h1>${A.tag}</h1></div>
     <div class="body"><div class="tiles">${tiles}</div>
       <p class="cta">Get <b style="color:${P.link}">${full(A)}</b> free</p>
-      <div class="qr">${qrSvg(a, 'flyer')}</div><div class="stores">${badge('a', '5mm')}${badge('g', '5mm')}</div>
+      <div class="foot"><div class="qr">${qrSvg(a, 'flyer')}</div><div class="stores">${badge('a', '5.3mm')}${badge('g', '5.3mm')}</div></div>
       <p class="meta"><b style="color:${P.link}">azenha.ai/${a}</b></p><span class="home"></span></div></div></div>`; };
 const phonePairs = (a1, a2) => { const cell = `<div class="cell"><div class="pair">${phone(a1)}${phone(a2)}</div><p class="studio">${wheel(13, '#16382A').replace('width="13" height="13"', 'style="width:2.6mm;height:2.6mm"')}<b>Azenha.AI</b></p></div>`;
   return `${PRINT}
-.cell{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.8mm}.pair{display:flex;justify-content:center;gap:5mm}
+.cell{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1mm}.pair{display:flex;justify-content:center;gap:5mm}
 .studio{display:flex;align-items:center;gap:1mm;font-size:6pt;font-weight:700;letter-spacing:.04em}
-.phone{position:relative;width:43mm;height:84mm;--r:5.5mm;--bz:1.2mm;border-radius:var(--r);padding:var(--bz)}
+.phone{position:relative;width:43mm;height:92.5mm;--r:5.5mm;--bz:1.2mm;border-radius:var(--r);padding:var(--bz)}
 .screen{width:100%;height:100%;border-radius:calc(var(--r) - var(--bz));overflow:hidden;display:flex;flex-direction:column;position:relative}
 .hero{color:#fff;display:flex;flex-direction:column;padding:1.2mm 2.2mm 1.8mm;gap:1.1mm;border-bottom:.7mm solid var(--stripe)}
 .island{position:absolute;left:50%;top:1.1mm;width:7mm;height:1.9mm;margin-left:-3.5mm;background:#111816;border-radius:3mm}
@@ -157,12 +158,12 @@ const phonePairs = (a1, a2) => { const cell = `<div class="cell"><div class="pai
 .bar b span{text-decoration:underline;text-decoration-color:var(--stripe);text-decoration-thickness:.16em;text-underline-offset:.14em;text-decoration-skip-ink:none}
 h1{font-size:6.6pt;line-height:1.12;font-weight:700;letter-spacing:-.01em;text-wrap:balance;min-height:2.2em}
 .body{flex:1;display:flex;flex-direction:column;align-items:center;padding:1.5mm 2.2mm 1mm;gap:1.2mm}
-.tiles{display:grid;grid-template-columns:1fr 1fr;gap:1mm;width:100%}.tile{display:flex;align-items:center;gap:1mm;background:#fff;border:.15mm solid #e2e6e3;border-radius:1.2mm;padding:.9mm .8mm}
+.tiles{display:grid;gap:.75mm;width:100%}.tile{display:flex;align-items:center;gap:1mm;background:#fff;border:.15mm solid #e2e6e3;border-radius:1.2mm;padding:.55mm .8mm}
 .tile .ic{flex:none;display:grid;place-items:center;width:3.6mm;height:3.6mm;border-radius:.9mm}.tile .ic svg{width:2.6mm;height:2.6mm;fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-.tile p b{font-size:5.3pt;font-weight:700;white-space:nowrap}
+.tile p{font-size:4.5pt;line-height:1.15;min-width:0}.tile p b{display:block;font-size:5.6pt;font-weight:700}
 .cta{margin-top:auto;font-weight:600;font-size:6.2pt;text-align:center;white-space:nowrap}.cta b{font-weight:800}
-.qr{width:19mm;height:19mm;background:#fff;padding:1mm;border-radius:1mm;box-shadow:0 0 0 .15mm #dfe5e2;flex:none}
-.stores{display:flex;gap:1.2mm}.meta{font-size:6.4pt;font-weight:700}
+.foot{display:flex;align-items:center;gap:1.4mm}.qr{width:15.6mm;height:15.6mm;background:#fff;padding:1mm;border-radius:1mm;box-shadow:0 0 0 .15mm #dfe5e2;flex:none}
+.stores{display:flex;flex-direction:column;gap:1.6mm}.meta{font-size:6.4pt;font-weight:700}
 .home{width:10mm;height:.6mm;border-radius:1mm;background:#1d2421;opacity:.65;flex:none}</style>
 <div class="sheet">${cell.repeat(6)}${CUTS}</div>
 <script>(function(){var n=[].slice.call(document.querySelectorAll('.bar b'));var s=parseFloat(getComputedStyle(n[0]).fontSize);

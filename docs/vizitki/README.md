@@ -40,7 +40,7 @@ node make_cards.cjs        # нужен playwright и шрифт Inter; пише
 ```
 - `make_cards.cjs`: названия и описания в объекте `APPS`, разметка баннера и полосы.
 - `make_qr.py` и `make_more.cjs`: QR и разметка форматов wide, story, square, footer-desc и печатных листов (`python3 make_qr.py && node make_more.cjs`). Значки сторов здесь берутся из `badges/` (официальные PNG).
-- Плитки на телефончиках: шесть разделов из карточки шаринга каждого приложения (`scripts/og_site.mjs` в его репозитории), только названия, без цифр.
+- Плитки на телефончиках: шесть разделов и их строчки из карточки шаринга каждого приложения (`scripts/og_site.mjs` в его репозитории). У AlfaCat из строчек убраны ETF, крипто и валюты, у BullDozer Stats не указано число показателей (оно считается при сборке сайта).
 - `orig.cjs`: исходный скрипт Bluesky-кита, из него берутся цвета, колесо Azenha и значки сторов.
 - `qr/*.svg`: QR-коды (python `qrcode`, SvgPathImage, border=0, уровень M).
 - `icons/`: иконки 512×512 из AzenhaAI/azenha `<app>/icon-512.png`.
