@@ -28,13 +28,13 @@ const qrBox = (app, name, s, pad, u = 'px') => `<div style="background:#fff;bord
 // own: the app's own colours (bg, ink, accent, dim), as on the end cards. points: share-card sections.
 const APPS = {
   ativa: { a: 'Madeira', b: 'Ativa', sp: ' ', tag: 'Trails, events and the island today', free: 'Free · no account · no ads',
-    own: ['#16382A', '#f5f2ea', '#ffd229', '#b9cbb9'], points: [['Levadas', 'all 44 official trails, open or closed today'], ['Buses', 'door to door by the clock, with changes'], ['Events', 'trail and road races, festas, what’s on'], ['Island now', 'weather, sea, tides, ships, webcams'], ['Orienteering', 'map symbols, controls, a compass'], ['Ask AI', 'quick answers from live data']], icons: ['wave', 'bus', 'cal', 'sun', 'compass', 'spark'],
+    own: ['#16382A', '#f5f2ea', '#ffd229', '#b9cbb9'], points: [['Levadas', '44 official trails, open or closed today'], ['Buses', 'door to door by the clock'], ['Events', 'trail and road races, festas, what’s on'], ['Island now', 'weather, sea, ships, webcams'], ['Ask AI', 'quick answers from live data']], icons: ['wave', 'bus', 'cal', 'sun', 'spark'],
     ph: { grad: 'linear-gradient(155deg,#1b93c4 0%,#1272a3 55%,#0b5482 100%)', stripe: '#f2a65a', screen: '#fbf6ec', ink: '#0b3d33', accent: '#ee8b33', link: '#0c6880' } },
   papagaio: { a: 'Papa', b: 'Gaio', sp: '', tag: 'European Portuguese as Portugal speaks it', free: 'Free · no ads',
     own: ['#0e1a14', '#f2f5f3', '#34d17b', '#9fb8aa'], points: [['Dictionary', '110,000+ words, in English and Russian'], ['Audio', 'native voice and real examples'], ['Verbs', 'every verb in every tense'], ['Madeira', 'island words no textbook has'], ['Translator', 'Portugal’s Portuguese, not Brazil’s'], ['AI coach', 'practise real conversations']], icons: ['book', 'audio', 'verb', 'island', 'trans', 'chat'],
     ph: { grad: 'linear-gradient(155deg,#34c27a 0%,#1f9a59 55%,#157a46 100%)', stripe: '#d62d2d', screen: '#f1f8f3', ink: '#14261a', accent: '#1fa25c', link: '#1e8a50' } },
   bulldozer: { a: 'BullDozer', b: 'Stats', sp: ' ', tag: 'The world in numbers, sourced', free: 'Free · no account · no ads',
-    own: ['#17191f', '#ffffff', '#ffb000', '#9aa0ab'], points: [['Rankings', 'every country ranked'], ['Maps', 'a globe and a map for any indicator'], ['Polls', 'world surveys: values, trust, happiness'], ['Countries', 'a profile per country, ranks explained'], ['Ask AI', 'questions answered from the data'], ['Open data', 'source, year and licence on each chart']], icons: ['bars', 'globe', 'chat', 'flag', 'spark', 'book'],
+    own: ['#17191f', '#ffffff', '#ffb000', '#9aa0ab'], points: [['Rankings', '290+ indicators, every country ranked'], ['Maps', 'a globe and a map for any indicator'], ['Polls', 'world surveys: values, trust, happiness'], ['Countries', 'a profile per country, ranks explained'], ['Ask AI', 'questions answered from the data'], ['Open data', 'source, year and licence on each chart']], icons: ['bars', 'globe', 'chat', 'flag', 'spark', 'book'],
     ph: { grad: 'linear-gradient(155deg,#3a3d46 0%,#24262d 55%,#16171a 100%)', stripe: '#ffb000', screen: '#faf8f1', ink: '#1d1f23', accent: '#d98a00', link: '#a35f00' } },
   alfacat: { a: 'Alfa', b: 'Cat', sp: '', tag: 'Stocks and portfolio analysis', free: 'Free · no account · no ads',
     own: ['#0b1f1d', '#eef7f5', '#2dd4bf', '#8fb5ae'], points: [['Markets', 'end-of-day snapshot, gainers and losers'], ['Themes', 'AI, chips, defence, power baskets'], ['Screener', 'stocks filtered and ranked'], ['Ask AI', 'any metric or ticker, explained from data'], ['News', 'headlines linked to each ticker’s chart'], ['Portfolio', 'holdings, P/L and a lab, kept on your phone']], icons: ['line', 'layers', 'filter', 'spark', 'news', 'pie'],
@@ -112,7 +112,8 @@ const printCards = (a, A) => { const ac = A.ph.link; const card = `<div class="c
 .stripe{position:absolute;left:0;right:0;bottom:0;height:1.4mm}</style><div class="sheet">${card.repeat(6)}${CUTS}</div>`; };
 
 // Phone pairs, after tool/flyer_phones.py: narrow phones, each tile a section and its one line.
-// The lines are the share cards' own; AlfaCat's keep to stocks, BullDozer's count is left out.
+// The lines are those of the live share cards (azenha.ai/<app> og image, read 20.12.2026);
+// AlfaCat's keep to stocks. Re-read the cards before a reprint: the counts on them move.
 const I = {
   wave: '<path d="M3 9c3-3 6 3 9 0s6 3 9 0M3 15c3-3 6 3 9 0s6 3 9 0"/>',
   bus: '<rect x="5" y="3" width="14" height="15" rx="3"/><path d="M5 11h14M8 21v-3M16 21v-3"/>',
