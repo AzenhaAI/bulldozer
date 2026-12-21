@@ -1,0 +1,356 @@
+{
+ "snapshot": "2026-12-21T06:57:02+00:00",
+ "weeks": [
+  "2026-W44",
+  "2026-W45",
+  "2026-W46",
+  "2026-W47",
+  "2026-W48",
+  "2026-W49",
+  "2026-W50",
+  "2026-W51"
+ ],
+ "sources": [
+  {
+   "source": "(direct) / (none)",
+   "sessions": 4122,
+   "engaged": 185,
+   "engaged_rate": 0.04,
+   "engagement_sec": 5149
+  },
+  {
+   "source": "chatgpt.com / ai-assistant",
+   "sessions": 165,
+   "engaged": 111,
+   "engaged_rate": 0.67,
+   "engagement_sec": 5699
+  },
+  {
+   "source": "instagram / social",
+   "sessions": 42,
+   "engaged": 17,
+   "engaged_rate": 0.4,
+   "engagement_sec": 1969
+  },
+  {
+   "source": "facebook / social",
+   "sessions": 36,
+   "engaged": 14,
+   "engaged_rate": 0.39,
+   "engagement_sec": 88
+  },
+  {
+   "source": "(not set)",
+   "sessions": 7,
+   "engaged": 0,
+   "engaged_rate": 0.0,
+   "engagement_sec": 98
+  },
+  {
+   "source": "m.facebook.com / referral",
+   "sessions": 6,
+   "engaged": 0,
+   "engaged_rate": 0.0,
+   "engagement_sec": 0
+  },
+  {
+   "source": "google / organic",
+   "sessions": 5,
+   "engaged": 2,
+   "engaged_rate": 0.4,
+   "engagement_sec": 59
+  },
+  {
+   "source": "x / social",
+   "sessions": 4,
+   "engaged": 0,
+   "engaged_rate": 0.0,
+   "engagement_sec": 2
+  },
+  {
+   "source": "facebook.com / referral",
+   "sessions": 3,
+   "engaged": 1,
+   "engaged_rate": 0.33,
+   "engagement_sec": 7
+  },
+  {
+   "source": "linkedin / social",
+   "sessions": 2,
+   "engaged": 1,
+   "engaged_rate": 0.5,
+   "engagement_sec": 1
+  },
+  {
+   "source": "shpara.com / referral",
+   "sessions": 2,
+   "engaged": 0,
+   "engaged_rate": 0.0,
+   "engagement_sec": 2
+  },
+  {
+   "source": "t.co / referral",
+   "sessions": 2,
+   "engaged": 0,
+   "engaged_rate": 0.0,
+   "engagement_sec": 0
+  },
+  {
+   "source": "video / qr",
+   "sessions": 2,
+   "engaged": 2,
+   "engaged_rate": 1.0,
+   "engagement_sec": 0
+  },
+  {
+   "source": "bing / organic",
+   "sessions": 1,
+   "engaged": 0,
+   "engaged_rate": 0.0,
+   "engagement_sec": 2
+  },
+  {
+   "source": "bluesky / social",
+   "sessions": 1,
+   "engaged": 1,
+   "engaged_rate": 1.0,
+   "engagement_sec": 71
+  },
+  {
+   "source": "instagram / qr",
+   "sessions": 1,
+   "engaged": 1,
+   "engaged_rate": 1.0,
+   "engagement_sec": 7
+  },
+  {
+   "source": "threads / social",
+   "sessions": 1,
+   "engaged": 0,
+   "engaged_rate": 0.0,
+   "engagement_sec": 0
+  },
+  {
+   "source": "yandex.kz / referral",
+   "sessions": 1,
+   "engaged": 1,
+   "engaged_rate": 1.0,
+   "engagement_sec": 20
+  }
+ ],
+ "countries": [
+  {
+   "country": "Singapore",
+   "sessions": 3161,
+   "engaged": 56,
+   "engaged_rate": 0.02
+  },
+  {
+   "country": "United States",
+   "sessions": 447,
+   "engaged": 44,
+   "engaged_rate": 0.1
+  },
+  {
+   "country": "Portugal",
+   "sessions": 131,
+   "engaged": 75,
+   "engaged_rate": 0.57
+  },
+  {
+   "country": "China",
+   "sessions": 97,
+   "engaged": 12,
+   "engaged_rate": 0.12
+  },
+  {
+   "country": "(not set)",
+   "sessions": 45,
+   "engaged": 8,
+   "engaged_rate": 0.18
+  },
+  {
+   "country": "Brazil",
+   "sessions": 44,
+   "engaged": 5,
+   "engaged_rate": 0.11
+  },
+  {
+   "country": "Germany",
+   "sessions": 41,
+   "engaged": 20,
+   "engaged_rate": 0.49
+  },
+  {
+   "country": "Colombia",
+   "sessions": 40,
+   "engaged": 3,
+   "engaged_rate": 0.07
+  },
+  {
+   "country": "Vietnam",
+   "sessions": 39,
+   "engaged": 1,
+   "engaged_rate": 0.03
+  },
+  {
+   "country": "Poland",
+   "sessions": 27,
+   "engaged": 16,
+   "engaged_rate": 0.59
+  },
+  {
+   "country": "Venezuela",
+   "sessions": 22,
+   "engaged": 2,
+   "engaged_rate": 0.09
+  },
+  {
+   "country": "Ecuador",
+   "sessions": 20,
+   "engaged": 0,
+   "engaged_rate": 0.0
+  }
+ ],
+ "browsers": [
+  {
+   "browser": "Chrome / Windows",
+   "sessions": 3840,
+   "engaged": 97,
+   "engaged_rate": 0.03
+  },
+  {
+   "browser": "Safari / iOS",
+   "sessions": 204,
+   "engaged": 89,
+   "engaged_rate": 0.44
+  },
+  {
+   "browser": "Chrome / Android",
+   "sessions": 92,
+   "engaged": 43,
+   "engaged_rate": 0.47
+  },
+  {
+   "browser": "Chrome / Linux",
+   "sessions": 89,
+   "engaged": 31,
+   "engaged_rate": 0.35
+  },
+  {
+   "browser": "Chrome / Macintosh",
+   "sessions": 58,
+   "engaged": 22,
+   "engaged_rate": 0.38
+  },
+  {
+   "browser": "Chrome / iOS",
+   "sessions": 29,
+   "engaged": 15,
+   "engaged_rate": 0.52
+  },
+  {
+   "browser": "Safari / Macintosh",
+   "sessions": 22,
+   "engaged": 13,
+   "engaged_rate": 0.59
+  },
+  {
+   "browser": "(not set) / (not set)",
+   "sessions": 13,
+   "engaged": 0,
+   "engaged_rate": 0.0
+  }
+ ],
+ "retention_since": "2025-11-16",
+ "retention": {
+  "alfacat": {
+   "installs": 42,
+   "d1": 0,
+   "d7": 0,
+   "d1_rate": 0.0,
+   "d7_rate": 0.0
+  },
+  "ativa": {
+   "installs": 63,
+   "d1": 15,
+   "d7": 4,
+   "d1_rate": 0.238,
+   "d7_rate": 0.063
+  },
+  "bulldozer": {
+   "installs": 35,
+   "d1": 2,
+   "d7": 0,
+   "d1_rate": 0.057,
+   "d7_rate": 0.0
+  },
+  "papagaio": {
+   "installs": 156,
+   "d1": 9,
+   "d7": 0,
+   "d1_rate": 0.058,
+   "d7_rate": 0.0
+  }
+ },
+ "ios_download_sources_4w": {
+  "ativa": {
+   "Unavailable": 1,
+   "App Store search": 31,
+   "App referrer": 6,
+   "Web referrer": 11
+  },
+  "papagaio": {
+   "App Store search": 38,
+   "App referrer": 8,
+   "App Store browse": 4,
+   "Web referrer": 2
+  },
+  "bulldozer": {
+   "App Store search": 2,
+   "App referrer": 2
+  }
+ },
+ "landing_top": [
+  [
+   "/alfacat/compare",
+   2319
+  ],
+  [
+   "/bulldozer/geo",
+   246
+  ],
+  [
+   "/",
+   185
+  ],
+  [
+   "/ativa/webcams",
+   87
+  ],
+  [
+   "/ativa",
+   63
+  ],
+  [
+   "/bulldozer",
+   19
+  ],
+  [
+   "/bulldozer/dataset/maddison-gdp-per-capita",
+   18
+  ],
+  [
+   "/bulldozer/dataset/hofstede-masculinity",
+   16
+  ],
+  [
+   "/bulldozer/dataset/hofstede-uncertainty-avoidance",
+   16
+  ],
+  [
+   "/papagaio/translate",
+   16
+  ]
+ ]
+}
