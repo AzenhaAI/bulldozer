@@ -9,7 +9,7 @@
     "url": "https://www.cbr.ru/hd_base/infl/",
     "source": "Bank of Russia",
     "license": "Bank of Russia website User Agreement — quoting requires a link to cbr.ru (https://www.cbr.ru/eng/user_agreement/)",
-    "parsedAt": "2026-12-15",
+    "parsedAt": "2026-12-21",
     "kind": "macro"
   },
   "data": [
@@ -1117,6 +1117,13 @@
       "group": "Europe",
       "period": "2026-10",
       "value": 6.87,
+      "iso": "RUS"
+    },
+    {
+      "entity": "Russia",
+      "group": "Europe",
+      "period": "2026-11",
+      "value": 7.29,
       "iso": "RUS"
     }
   ]

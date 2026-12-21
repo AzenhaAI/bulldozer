@@ -9,7 +9,7 @@
     "url": "https://www.cbr.ru/eng/statistics/macro_itm/dkfs/",
     "source": "Bank of Russia",
     "license": "Bank of Russia website User Agreement — quoting requires a link to cbr.ru (https://www.cbr.ru/eng/user_agreement/)",
-    "parsedAt": "2026-12-15",
+    "parsedAt": "2026-12-21",
     "kind": "macro"
   },
   "data": [
@@ -2103,7 +2103,14 @@
       "entity": "Russia",
       "group": "Europe",
       "period": "2026-11",
-      "value": 12.2,
+      "value": 12.1,
+      "iso": "RUS"
+    },
+    {
+      "entity": "Russia",
+      "group": "Europe",
+      "period": "2026-12",
+      "value": 11.9,
       "iso": "RUS"
     }
   ]

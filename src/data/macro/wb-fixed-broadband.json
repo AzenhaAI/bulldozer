@@ -9,7 +9,7 @@
     "source": "World Bank Open Data (World Development Indicators)",
     "license": "CC BY 4.0",
     "topic": "connectivity",
-    "parsedAt": "2026-12-15",
+    "parsedAt": "2026-12-21",
     "kind": "macro"
   },
   "data": [
@@ -210,6 +210,13 @@
       "iso": "ALB"
     },
     {
+      "entity": "Albania",
+      "group": "Europe",
+      "period": "2025",
+      "value": 26.45,
+      "iso": "ALB"
+    },
+    {
       "entity": "Algeria",
       "group": "Africa",
       "period": "2010",
@@ -312,6 +319,13 @@
       "group": "Africa",
       "period": "2024",
       "value": 13.32,
+      "iso": "DZA"
+    },
+    {
+      "entity": "Algeria",
+      "group": "Africa",
+      "period": "2025",
+      "value": 14.51,
       "iso": "DZA"
     },
     {
@@ -420,6 +434,13 @@
       "iso": "AND"
     },
     {
+      "entity": "Andorra",
+      "group": "Europe",
+      "period": "2025",
+      "value": 53.25,
+      "iso": "AND"
+    },
+    {
       "entity": "Angola",
       "group": "Africa",
       "period": "2010",
@@ -522,6 +543,13 @@
       "group": "Africa",
       "period": "2024",
       "value": 0.36,
+      "iso": "AGO"
+    },
+    {
+      "entity": "Angola",
+      "group": "Africa",
+      "period": "2025",
+      "value": 0.38,
       "iso": "AGO"
     },
     {
@@ -714,6 +742,13 @@
       "iso": "ARG"
     },
     {
+      "entity": "Argentina",
+      "group": "Americas",
+      "period": "2025",
+      "value": 28.33,
+      "iso": "ARG"
+    },
+    {
       "entity": "Armenia",
       "group": "Europe",
       "period": "2010",
@@ -816,6 +851,13 @@
       "group": "Europe",
       "period": "2024",
       "value": 20.31,
+      "iso": "ARM"
+    },
+    {
+      "entity": "Armenia",
+      "group": "Europe",
+      "period": "2025",
+      "value": 21.17,
       "iso": "ARM"
     },
     {
@@ -976,7 +1018,14 @@
       "entity": "Australia",
       "group": "Asia",
       "period": "2024",
-      "value": 36.48,
+      "value": 37.84,
+      "iso": "AUS"
+    },
+    {
+      "entity": "Australia",
+      "group": "Asia",
+      "period": "2025",
+      "value": 37.99,
       "iso": "AUS"
     },
     {
@@ -1085,6 +1134,13 @@
       "iso": "AUT"
     },
     {
+      "entity": "Austria",
+      "group": "Europe",
+      "period": "2025",
+      "value": 30.36,
+      "iso": "AUT"
+    },
+    {
       "entity": "Azerbaijan",
       "group": "Europe",
       "period": "2010",
@@ -1187,6 +1243,13 @@
       "group": "Europe",
       "period": "2024",
       "value": 21.75,
+      "iso": "AZE"
+    },
+    {
+      "entity": "Azerbaijan",
+      "group": "Europe",
+      "period": "2025",
+      "value": 22.14,
       "iso": "AZE"
     },
     {
@@ -1396,7 +1459,14 @@
       "entity": "Bahrain",
       "group": "Asia",
       "period": "2024",
-      "value": 16.99,
+      "value": 11.34,
+      "iso": "BHR"
+    },
+    {
+      "entity": "Bahrain",
+      "group": "Asia",
+      "period": "2025",
+      "value": 11.44,
       "iso": "BHR"
     },
     {
@@ -1502,6 +1572,13 @@
       "group": "Asia",
       "period": "2024",
       "value": 8.09,
+      "iso": "BGD"
+    },
+    {
+      "entity": "Bangladesh",
+      "group": "Asia",
+      "period": "2025",
+      "value": 8.32,
       "iso": "BGD"
     },
     {
@@ -1701,6 +1778,13 @@
       "iso": "BLR"
     },
     {
+      "entity": "Belarus",
+      "group": "Europe",
+      "period": "2025",
+      "value": 38.04,
+      "iso": "BLR"
+    },
+    {
       "entity": "Belgium",
       "group": "Europe",
       "period": "2010",
@@ -1803,6 +1887,13 @@
       "group": "Europe",
       "period": "2024",
       "value": 44.23,
+      "iso": "BEL"
+    },
+    {
+      "entity": "Belgium",
+      "group": "Europe",
+      "period": "2025",
+      "value": 44.68,
       "iso": "BEL"
     },
     {
@@ -1999,6 +2090,13 @@
       "group": "Africa",
       "period": "2024",
       "value": 0.28,
+      "iso": "BEN"
+    },
+    {
+      "entity": "Benin",
+      "group": "Africa",
+      "period": "2025",
+      "value": 0.71,
       "iso": "BEN"
     },
     {
@@ -2394,6 +2492,13 @@
       "iso": "BIH"
     },
     {
+      "entity": "Bosnia and Herzegovina",
+      "group": "Europe",
+      "period": "2025",
+      "value": 30.28,
+      "iso": "BIH"
+    },
+    {
       "entity": "Botswana",
       "group": "Africa",
       "period": "2010",
@@ -2499,6 +2604,13 @@
       "iso": "BWA"
     },
     {
+      "entity": "Botswana",
+      "group": "Africa",
+      "period": "2025",
+      "value": 8.21,
+      "iso": "BWA"
+    },
+    {
       "entity": "Brazil",
       "group": "Americas",
       "period": "2010",
@@ -2600,7 +2712,14 @@
       "entity": "Brazil",
       "group": "Americas",
       "period": "2024",
-      "value": 24.08,
+      "value": 24.18,
+      "iso": "BRA"
+    },
+    {
+      "entity": "Brazil",
+      "group": "Americas",
+      "period": "2025",
+      "value": 25.47,
       "iso": "BRA"
     },
     {
@@ -2814,6 +2933,13 @@
       "iso": "BRN"
     },
     {
+      "entity": "Brunei",
+      "group": "Asia",
+      "period": "2025",
+      "value": 22.15,
+      "iso": "BRN"
+    },
+    {
       "entity": "Bulgaria",
       "group": "Europe",
       "period": "2010",
@@ -2909,6 +3035,13 @@
       "group": "Europe",
       "period": "2023",
       "value": 37.02,
+      "iso": "BGR"
+    },
+    {
+      "entity": "Bulgaria",
+      "group": "Europe",
+      "period": "2025",
+      "value": 41.28,
       "iso": "BGR"
     },
     {
@@ -3017,6 +3150,13 @@
       "iso": "BFA"
     },
     {
+      "entity": "Burkina Faso",
+      "group": "Africa",
+      "period": "2025",
+      "value": 1.23,
+      "iso": "BFA"
+    },
+    {
       "entity": "Burundi",
       "group": "Africa",
       "period": "2010",
@@ -3112,6 +3252,20 @@
       "group": "Africa",
       "period": "2023",
       "value": 0.02,
+      "iso": "BDI"
+    },
+    {
+      "entity": "Burundi",
+      "group": "Africa",
+      "period": "2024",
+      "value": 0.02,
+      "iso": "BDI"
+    },
+    {
+      "entity": "Burundi",
+      "group": "Africa",
+      "period": "2025",
+      "value": 0.05,
       "iso": "BDI"
     },
     {
@@ -3217,6 +3371,13 @@
       "group": "Asia",
       "period": "2024",
       "value": 4.15,
+      "iso": "KHM"
+    },
+    {
+      "entity": "Cambodia",
+      "group": "Asia",
+      "period": "2025",
+      "value": 4.7,
       "iso": "KHM"
     },
     {
@@ -3412,7 +3573,14 @@
       "entity": "Canada",
       "group": "Americas",
       "period": "2024",
-      "value": 42.52,
+      "value": 42.69,
+      "iso": "CAN"
+    },
+    {
+      "entity": "Canada",
+      "group": "Americas",
+      "period": "2025",
+      "value": 44.17,
       "iso": "CAN"
     },
     {
@@ -3518,6 +3686,13 @@
       "group": "Africa",
       "period": "2024",
       "value": 8.31,
+      "iso": "CPV"
+    },
+    {
+      "entity": "Cape Verde",
+      "group": "Africa",
+      "period": "2025",
+      "value": 9.36,
       "iso": "CPV"
     },
     {
@@ -3878,6 +4053,13 @@
       "iso": "CHL"
     },
     {
+      "entity": "Chile",
+      "group": "Americas",
+      "period": "2025",
+      "value": 24.15,
+      "iso": "CHL"
+    },
+    {
       "entity": "China",
       "group": "Asia",
       "period": "2010",
@@ -3983,6 +4165,13 @@
       "iso": "CHN"
     },
     {
+      "entity": "China",
+      "group": "Asia",
+      "period": "2025",
+      "value": 48.78,
+      "iso": "CHN"
+    },
+    {
       "entity": "Colombia",
       "group": "Americas",
       "period": "2010",
@@ -4085,6 +4274,13 @@
       "group": "Americas",
       "period": "2024",
       "value": 17.22,
+      "iso": "COL"
+    },
+    {
+      "entity": "Colombia",
+      "group": "Americas",
+      "period": "2025",
+      "value": 19.17,
       "iso": "COL"
     },
     {
@@ -4277,6 +4473,13 @@
       "iso": "COD"
     },
     {
+      "entity": "Congo, Dem. Rep.",
+      "group": "Africa",
+      "period": "2025",
+      "value": 0.06,
+      "iso": "COD"
+    },
+    {
       "entity": "Congo, Rep.",
       "group": "Africa",
       "period": "2010",
@@ -4438,6 +4641,13 @@
       "iso": "CRI"
     },
     {
+      "entity": "Costa Rica",
+      "group": "Americas",
+      "period": "2025",
+      "value": 25.78,
+      "iso": "CRI"
+    },
+    {
       "entity": "Cote d'Ivoire",
       "group": "Africa",
       "period": "2012",
@@ -4525,7 +4735,14 @@
       "entity": "Cote d'Ivoire",
       "group": "Africa",
       "period": "2024",
-      "value": 1.6,
+      "value": 1.61,
+      "iso": "CIV"
+    },
+    {
+      "entity": "Cote d'Ivoire",
+      "group": "Africa",
+      "period": "2025",
+      "value": 2.31,
       "iso": "CIV"
     },
     {
@@ -4634,6 +4851,13 @@
       "iso": "HRV"
     },
     {
+      "entity": "Croatia",
+      "group": "Europe",
+      "period": "2025",
+      "value": 30.79,
+      "iso": "HRV"
+    },
+    {
       "entity": "Cuba",
       "group": "Americas",
       "period": "2010",
@@ -4736,6 +4960,13 @@
       "group": "Americas",
       "period": "2024",
       "value": 3.08,
+      "iso": "CUB"
+    },
+    {
+      "entity": "Cuba",
+      "group": "Americas",
+      "period": "2025",
+      "value": 3.3,
       "iso": "CUB"
     },
     {
@@ -5036,7 +5267,14 @@
       "entity": "Czech Republic",
       "group": "Europe",
       "period": "2024",
-      "value": 38.87,
+      "value": 38.89,
+      "iso": "CZE"
+    },
+    {
+      "entity": "Czech Republic",
+      "group": "Europe",
+      "period": "2025",
+      "value": 40.23,
       "iso": "CZE"
     },
     {
@@ -5141,7 +5379,14 @@
       "entity": "Denmark",
       "group": "Europe",
       "period": "2024",
-      "value": 43.39,
+      "value": 42.6,
+      "iso": "DNK"
+    },
+    {
+      "entity": "Denmark",
+      "group": "Europe",
+      "period": "2025",
+      "value": 40.14,
       "iso": "DNK"
     },
     {
@@ -5439,6 +5684,13 @@
       "iso": "DOM"
     },
     {
+      "entity": "Dominican Republic",
+      "group": "Americas",
+      "period": "2025",
+      "value": 11.54,
+      "iso": "DOM"
+    },
+    {
       "entity": "Ecuador",
       "group": "Americas",
       "period": "2010",
@@ -5541,6 +5793,13 @@
       "group": "Americas",
       "period": "2024",
       "value": 17.25,
+      "iso": "ECU"
+    },
+    {
+      "entity": "Ecuador",
+      "group": "Americas",
+      "period": "2025",
+      "value": 18.62,
       "iso": "ECU"
     },
     {
@@ -5649,6 +5908,13 @@
       "iso": "EGY"
     },
     {
+      "entity": "Egypt",
+      "group": "Africa",
+      "period": "2025",
+      "value": 12.51,
+      "iso": "EGY"
+    },
+    {
       "entity": "El Salvador",
       "group": "Americas",
       "period": "2010",
@@ -5751,6 +6017,13 @@
       "group": "Americas",
       "period": "2024",
       "value": 12.46,
+      "iso": "SLV"
+    },
+    {
+      "entity": "El Salvador",
+      "group": "Americas",
+      "period": "2025",
+      "value": 13.24,
       "iso": "SLV"
     },
     {
@@ -6034,6 +6307,13 @@
       "iso": "EST"
     },
     {
+      "entity": "Estonia",
+      "group": "Europe",
+      "period": "2025",
+      "value": 35.63,
+      "iso": "EST"
+    },
+    {
       "entity": "Eswatini",
       "group": "Africa",
       "period": "2010",
@@ -6135,7 +6415,14 @@
       "entity": "Eswatini",
       "group": "Africa",
       "period": "2024",
-      "value": 2.51,
+      "value": 2.73,
+      "iso": "SWZ"
+    },
+    {
+      "entity": "Eswatini",
+      "group": "Africa",
+      "period": "2025",
+      "value": 2.84,
       "iso": "SWZ"
     },
     {
@@ -6234,6 +6521,13 @@
       "group": "Africa",
       "period": "2024",
       "value": 0.59,
+      "iso": "ETH"
+    },
+    {
+      "entity": "Ethiopia",
+      "group": "Africa",
+      "period": "2025",
+      "value": 0.64,
       "iso": "ETH"
     },
     {
@@ -6538,6 +6832,13 @@
       "iso": "FIN"
     },
     {
+      "entity": "Finland",
+      "group": "Europe",
+      "period": "2025",
+      "value": 37.86,
+      "iso": "FIN"
+    },
+    {
       "entity": "France",
       "group": "Europe",
       "period": "2010",
@@ -6639,7 +6940,14 @@
       "entity": "France",
       "group": "Europe",
       "period": "2024",
-      "value": 48.93,
+      "value": 48.92,
+      "iso": "FRA"
+    },
+    {
+      "entity": "France",
+      "group": "Europe",
+      "period": "2025",
+      "value": 49.45,
       "iso": "FRA"
     },
     {
@@ -7056,6 +7364,13 @@
       "iso": "GEO"
     },
     {
+      "entity": "Georgia",
+      "group": "Europe",
+      "period": "2025",
+      "value": 31.76,
+      "iso": "GEO"
+    },
+    {
       "entity": "Germany",
       "group": "Europe",
       "period": "2010",
@@ -7161,6 +7476,13 @@
       "iso": "DEU"
     },
     {
+      "entity": "Germany",
+      "group": "Europe",
+      "period": "2025",
+      "value": 46.13,
+      "iso": "DEU"
+    },
+    {
       "entity": "Ghana",
       "group": "Africa",
       "period": "2010",
@@ -7263,6 +7585,13 @@
       "group": "Africa",
       "period": "2024",
       "value": 0.66,
+      "iso": "GHA"
+    },
+    {
+      "entity": "Ghana",
+      "group": "Africa",
+      "period": "2025",
+      "value": 0.81,
       "iso": "GHA"
     },
     {
@@ -7452,6 +7781,13 @@
       "group": "Europe",
       "period": "2024",
       "value": 44.68,
+      "iso": "GRC"
+    },
+    {
+      "entity": "Greece",
+      "group": "Europe",
+      "period": "2025",
+      "value": 44.59,
       "iso": "GRC"
     },
     {
@@ -7770,6 +8106,13 @@
       "iso": "GTM"
     },
     {
+      "entity": "Guatemala",
+      "group": "Americas",
+      "period": "2025",
+      "value": 5.69,
+      "iso": "GTM"
+    },
+    {
       "entity": "Guinea",
       "group": "Africa",
       "period": "2010",
@@ -7963,6 +8306,13 @@
       "group": "Africa",
       "period": "2024",
       "value": 0.39,
+      "iso": "GNB"
+    },
+    {
+      "entity": "Guinea-Bissau",
+      "group": "Africa",
+      "period": "2025",
+      "value": 0.4,
       "iso": "GNB"
     },
     {
@@ -8232,6 +8582,13 @@
       "iso": "HND"
     },
     {
+      "entity": "Honduras",
+      "group": "Americas",
+      "period": "2025",
+      "value": 5.07,
+      "iso": "HND"
+    },
+    {
       "entity": "Hong Kong, China",
       "group": "Asia",
       "period": "2010",
@@ -8334,6 +8691,13 @@
       "group": "Asia",
       "period": "2024",
       "value": 40.27,
+      "iso": "HKG"
+    },
+    {
+      "entity": "Hong Kong, China",
+      "group": "Asia",
+      "period": "2025",
+      "value": 41.43,
       "iso": "HKG"
     },
     {
@@ -8442,6 +8806,13 @@
       "iso": "HUN"
     },
     {
+      "entity": "Hungary",
+      "group": "Europe",
+      "period": "2025",
+      "value": 38.26,
+      "iso": "HUN"
+    },
+    {
       "entity": "Iceland",
       "group": "Europe",
       "period": "2010",
@@ -8544,6 +8915,13 @@
       "group": "Europe",
       "period": "2024",
       "value": 37.52,
+      "iso": "ISL"
+    },
+    {
+      "entity": "Iceland",
+      "group": "Europe",
+      "period": "2025",
+      "value": 38.61,
       "iso": "ISL"
     },
     {
@@ -8652,6 +9030,13 @@
       "iso": "IND"
     },
     {
+      "entity": "India",
+      "group": "Asia",
+      "period": "2025",
+      "value": 4.1,
+      "iso": "IND"
+    },
+    {
       "entity": "Indonesia",
       "group": "Asia",
       "period": "2010",
@@ -8754,6 +9139,13 @@
       "group": "Asia",
       "period": "2024",
       "value": 4.92,
+      "iso": "IDN"
+    },
+    {
+      "entity": "Indonesia",
+      "group": "Asia",
+      "period": "2025",
+      "value": 6.72,
       "iso": "IDN"
     },
     {
@@ -8925,6 +9317,13 @@
       "iso": "IRQ"
     },
     {
+      "entity": "Iraq",
+      "group": "Asia",
+      "period": "2025",
+      "value": 16.46,
+      "iso": "IRQ"
+    },
+    {
       "entity": "Ireland",
       "group": "Europe",
       "period": "2010",
@@ -9030,6 +9429,13 @@
       "iso": "IRL"
     },
     {
+      "entity": "Ireland",
+      "group": "Europe",
+      "period": "2025",
+      "value": 33.25,
+      "iso": "IRL"
+    },
+    {
       "entity": "Israel",
       "group": "Asia",
       "period": "2010",
@@ -9131,7 +9537,14 @@
       "entity": "Israel",
       "group": "Asia",
       "period": "2024",
-      "value": 29.18,
+      "value": 29.19,
+      "iso": "ISR"
+    },
+    {
+      "entity": "Israel",
+      "group": "Asia",
+      "period": "2025",
+      "value": 31.2,
       "iso": "ISR"
     },
     {
@@ -9240,6 +9653,13 @@
       "iso": "ITA"
     },
     {
+      "entity": "Italy",
+      "group": "Europe",
+      "period": "2025",
+      "value": 32.77,
+      "iso": "ITA"
+    },
+    {
       "entity": "Jamaica",
       "group": "Americas",
       "period": "2010",
@@ -9342,6 +9762,13 @@
       "group": "Americas",
       "period": "2024",
       "value": 15.98,
+      "iso": "JAM"
+    },
+    {
+      "entity": "Jamaica",
+      "group": "Americas",
+      "period": "2025",
+      "value": 15.97,
       "iso": "JAM"
     },
     {
@@ -9548,6 +9975,13 @@
       "iso": "JOR"
     },
     {
+      "entity": "Jordan",
+      "group": "Asia",
+      "period": "2025",
+      "value": 7.19,
+      "iso": "JOR"
+    },
+    {
       "entity": "Kazakhstan",
       "group": "Asia",
       "period": "2010",
@@ -9653,6 +10087,13 @@
       "iso": "KAZ"
     },
     {
+      "entity": "Kazakhstan",
+      "group": "Asia",
+      "period": "2025",
+      "value": 15.95,
+      "iso": "KAZ"
+    },
+    {
       "entity": "Kenya",
       "group": "Africa",
       "period": "2010",
@@ -9754,7 +10195,14 @@
       "entity": "Kenya",
       "group": "Africa",
       "period": "2024",
-      "value": 3.04,
+      "value": 3.01,
+      "iso": "KEN"
+    },
+    {
+      "entity": "Kenya",
+      "group": "Africa",
+      "period": "2025",
+      "value": 4.21,
       "iso": "KEN"
     },
     {
@@ -9961,6 +10409,20 @@
       "iso": "KWT"
     },
     {
+      "entity": "Kuwait",
+      "group": "Asia",
+      "period": "2024",
+      "value": 0.93,
+      "iso": "KWT"
+    },
+    {
+      "entity": "Kuwait",
+      "group": "Asia",
+      "period": "2025",
+      "value": 0.85,
+      "iso": "KWT"
+    },
+    {
       "entity": "Kyrgyz Republic",
       "group": "Asia",
       "period": "2010",
@@ -10062,7 +10524,14 @@
       "entity": "Kyrgyz Republic",
       "group": "Asia",
       "period": "2024",
-      "value": 7.8,
+      "value": 7.34,
+      "iso": "KGZ"
+    },
+    {
+      "entity": "Kyrgyz Republic",
+      "group": "Asia",
+      "period": "2025",
+      "value": 8.09,
       "iso": "KGZ"
     },
     {
@@ -10265,7 +10734,14 @@
       "entity": "Latvia",
       "group": "Europe",
       "period": "2024",
-      "value": 25.75,
+      "value": 25.76,
+      "iso": "LVA"
+    },
+    {
+      "entity": "Latvia",
+      "group": "Europe",
+      "period": "2025",
+      "value": 25.99,
       "iso": "LVA"
     },
     {
@@ -10495,29 +10971,36 @@
     {
       "entity": "Liberia",
       "group": "Africa",
-      "period": "2019",
-      "value": 0.22,
-      "iso": "LBR"
-    },
-    {
-      "entity": "Liberia",
-      "group": "Africa",
-      "period": "2020",
-      "value": 0.25,
-      "iso": "LBR"
-    },
-    {
-      "entity": "Liberia",
-      "group": "Africa",
       "period": "2021",
-      "value": 0.25,
+      "value": 0.04,
       "iso": "LBR"
     },
     {
       "entity": "Liberia",
       "group": "Africa",
       "period": "2022",
-      "value": 0.27,
+      "value": 0.02,
+      "iso": "LBR"
+    },
+    {
+      "entity": "Liberia",
+      "group": "Africa",
+      "period": "2023",
+      "value": 0.06,
+      "iso": "LBR"
+    },
+    {
+      "entity": "Liberia",
+      "group": "Africa",
+      "period": "2024",
+      "value": 0.03,
+      "iso": "LBR"
+    },
+    {
+      "entity": "Liberia",
+      "group": "Africa",
+      "period": "2025",
+      "value": 0.02,
       "iso": "LBR"
     },
     {
@@ -10602,6 +11085,20 @@
       "group": "Africa",
       "period": "2022",
       "value": 4.52,
+      "iso": "LBY"
+    },
+    {
+      "entity": "Libya",
+      "group": "Africa",
+      "period": "2024",
+      "value": 0,
+      "iso": "LBY"
+    },
+    {
+      "entity": "Libya",
+      "group": "Africa",
+      "period": "2025",
+      "value": 17.9,
       "iso": "LBY"
     },
     {
@@ -10710,6 +11207,13 @@
       "iso": "LIE"
     },
     {
+      "entity": "Liechtenstein",
+      "group": "Europe",
+      "period": "2025",
+      "value": 50.51,
+      "iso": "LIE"
+    },
+    {
       "entity": "Lithuania",
       "group": "Europe",
       "period": "2010",
@@ -10812,6 +11316,13 @@
       "group": "Europe",
       "period": "2024",
       "value": 27.85,
+      "iso": "LTU"
+    },
+    {
+      "entity": "Lithuania",
+      "group": "Europe",
+      "period": "2025",
+      "value": 27.9,
       "iso": "LTU"
     },
     {
@@ -10920,6 +11431,13 @@
       "iso": "LUX"
     },
     {
+      "entity": "Luxembourg",
+      "group": "Europe",
+      "period": "2025",
+      "value": 41.06,
+      "iso": "LUX"
+    },
+    {
       "entity": "Macao, China",
       "group": "Asia",
       "period": "2010",
@@ -11022,6 +11540,13 @@
       "group": "Asia",
       "period": "2024",
       "value": 29.86,
+      "iso": "MAC"
+    },
+    {
+      "entity": "Macao, China",
+      "group": "Asia",
+      "period": "2025",
+      "value": 30.26,
       "iso": "MAC"
     },
     {
@@ -11228,6 +11753,13 @@
       "iso": "MWI"
     },
     {
+      "entity": "Malawi",
+      "group": "Africa",
+      "period": "2025",
+      "value": 0.11,
+      "iso": "MWI"
+    },
+    {
       "entity": "Malaysia",
       "group": "Asia",
       "period": "2010",
@@ -11333,6 +11865,13 @@
       "iso": "MYS"
     },
     {
+      "entity": "Malaysia",
+      "group": "Asia",
+      "period": "2025",
+      "value": 14.01,
+      "iso": "MYS"
+    },
+    {
       "entity": "Maldives",
       "group": "Asia",
       "period": "2010",
@@ -11435,6 +11974,13 @@
       "group": "Asia",
       "period": "2024",
       "value": 19.65,
+      "iso": "MDV"
+    },
+    {
+      "entity": "Maldives",
+      "group": "Asia",
+      "period": "2025",
+      "value": 20.31,
       "iso": "MDV"
     },
     {
@@ -11627,6 +12173,13 @@
       "iso": "MLT"
     },
     {
+      "entity": "Malta",
+      "group": "Europe",
+      "period": "2025",
+      "value": 44.83,
+      "iso": "MLT"
+    },
+    {
       "entity": "Marshall Islands",
       "group": "Asia",
       "period": "2013",
@@ -11802,6 +12355,13 @@
       "iso": "MRT"
     },
     {
+      "entity": "Mauritania",
+      "group": "Africa",
+      "period": "2025",
+      "value": 1.54,
+      "iso": "MRT"
+    },
+    {
       "entity": "Mauritius",
       "group": "Africa",
       "period": "2010",
@@ -11907,6 +12467,13 @@
       "iso": "MUS"
     },
     {
+      "entity": "Mauritius",
+      "group": "Africa",
+      "period": "2025",
+      "value": 28.07,
+      "iso": "MUS"
+    },
+    {
       "entity": "Mexico",
       "group": "Americas",
       "period": "2010",
@@ -12008,7 +12575,14 @@
       "entity": "Mexico",
       "group": "Americas",
       "period": "2024",
-      "value": 21.74,
+      "value": 22.16,
+      "iso": "MEX"
+    },
+    {
+      "entity": "Mexico",
+      "group": "Americas",
+      "period": "2025",
+      "value": 22.21,
       "iso": "MEX"
     },
     {
@@ -12187,6 +12761,13 @@
       "iso": "MDA"
     },
     {
+      "entity": "Moldova",
+      "group": "Europe",
+      "period": "2025",
+      "value": 32.11,
+      "iso": "MDA"
+    },
+    {
       "entity": "Monaco",
       "group": "Europe",
       "period": "2010",
@@ -12289,6 +12870,13 @@
       "group": "Europe",
       "period": "2024",
       "value": 55.68,
+      "iso": "MCO"
+    },
+    {
+      "entity": "Monaco",
+      "group": "Europe",
+      "period": "2025",
+      "value": 56.97,
       "iso": "MCO"
     },
     {
@@ -12397,6 +12985,13 @@
       "iso": "MNG"
     },
     {
+      "entity": "Mongolia",
+      "group": "Asia",
+      "period": "2025",
+      "value": 17.33,
+      "iso": "MNG"
+    },
+    {
       "entity": "Montenegro",
       "group": "Europe",
       "period": "2010",
@@ -12502,6 +13097,13 @@
       "iso": "MNE"
     },
     {
+      "entity": "Montenegro",
+      "group": "Europe",
+      "period": "2025",
+      "value": 33.24,
+      "iso": "MNE"
+    },
+    {
       "entity": "Morocco",
       "group": "Africa",
       "period": "2010",
@@ -12603,7 +13205,14 @@
       "entity": "Morocco",
       "group": "Africa",
       "period": "2024",
-      "value": 7.3,
+      "value": 7.42,
+      "iso": "MAR"
+    },
+    {
+      "entity": "Morocco",
+      "group": "Africa",
+      "period": "2025",
+      "value": 7.78,
       "iso": "MAR"
     },
     {
@@ -12712,6 +13321,13 @@
       "iso": "MOZ"
     },
     {
+      "entity": "Mozambique",
+      "group": "Africa",
+      "period": "2025",
+      "value": 0.14,
+      "iso": "MOZ"
+    },
+    {
       "entity": "Myanmar",
       "group": "Asia",
       "period": "2010",
@@ -12792,6 +13408,13 @@
       "entity": "Myanmar",
       "group": "Asia",
       "period": "2024",
+      "value": 2.87,
+      "iso": "MMR"
+    },
+    {
+      "entity": "Myanmar",
+      "group": "Asia",
+      "period": "2025",
       "value": 2.87,
       "iso": "MMR"
     },
@@ -12898,6 +13521,13 @@
       "group": "Africa",
       "period": "2024",
       "value": 2.83,
+      "iso": "NAM"
+    },
+    {
+      "entity": "Namibia",
+      "group": "Africa",
+      "period": "2025",
+      "value": 3.11,
       "iso": "NAM"
     },
     {
@@ -13020,6 +13650,13 @@
       "iso": "NPL"
     },
     {
+      "entity": "Nepal",
+      "group": "Asia",
+      "period": "2025",
+      "value": 11.49,
+      "iso": "NPL"
+    },
+    {
       "entity": "Netherlands",
       "group": "Europe",
       "period": "2010",
@@ -13122,6 +13759,13 @@
       "group": "Europe",
       "period": "2024",
       "value": 42.98,
+      "iso": "NLD"
+    },
+    {
+      "entity": "Netherlands",
+      "group": "Europe",
+      "period": "2025",
+      "value": 42.67,
       "iso": "NLD"
     },
     {
@@ -13300,6 +13944,13 @@
       "iso": "NZL"
     },
     {
+      "entity": "New Zealand",
+      "group": "Asia",
+      "period": "2025",
+      "value": 38.31,
+      "iso": "NZL"
+    },
+    {
       "entity": "Nicaragua",
       "group": "Americas",
       "period": "2010",
@@ -13402,6 +14053,13 @@
       "group": "Americas",
       "period": "2024",
       "value": 5.78,
+      "iso": "NIC"
+    },
+    {
+      "entity": "Nicaragua",
+      "group": "Americas",
+      "period": "2025",
+      "value": 7.09,
       "iso": "NIC"
     },
     {
@@ -13587,6 +14245,13 @@
       "iso": "NGA"
     },
     {
+      "entity": "Nigeria",
+      "group": "Africa",
+      "period": "2025",
+      "value": 0.19,
+      "iso": "NGA"
+    },
+    {
       "entity": "North Macedonia",
       "group": "Europe",
       "period": "2010",
@@ -13692,6 +14357,13 @@
       "iso": "MKD"
     },
     {
+      "entity": "North Macedonia",
+      "group": "Europe",
+      "period": "2025",
+      "value": 30.34,
+      "iso": "MKD"
+    },
+    {
       "entity": "Norway",
       "group": "Europe",
       "period": "2010",
@@ -13794,6 +14466,13 @@
       "group": "Europe",
       "period": "2024",
       "value": 45.16,
+      "iso": "NOR"
+    },
+    {
+      "entity": "Norway",
+      "group": "Europe",
+      "period": "2025",
+      "value": 46.75,
       "iso": "NOR"
     },
     {
@@ -14007,6 +14686,13 @@
       "iso": "PAK"
     },
     {
+      "entity": "Pakistan",
+      "group": "Asia",
+      "period": "2025",
+      "value": 1.68,
+      "iso": "PAK"
+    },
+    {
       "entity": "Palau",
       "group": "Asia",
       "period": "2010",
@@ -14150,7 +14836,7 @@
       "entity": "Palestine",
       "group": "Asia",
       "period": "2023",
-      "value": 8.37,
+      "value": 8.66,
       "iso": "PSE"
     },
     {
@@ -14158,6 +14844,13 @@
       "group": "Asia",
       "period": "2024",
       "value": 8.16,
+      "iso": "PSE"
+    },
+    {
+      "entity": "Palestine",
+      "group": "Asia",
+      "period": "2025",
+      "value": 8.19,
       "iso": "PSE"
     },
     {
@@ -14256,6 +14949,20 @@
       "group": "Americas",
       "period": "2023",
       "value": 18.13,
+      "iso": "PAN"
+    },
+    {
+      "entity": "Panama",
+      "group": "Americas",
+      "period": "2024",
+      "value": 16.87,
+      "iso": "PAN"
+    },
+    {
+      "entity": "Panama",
+      "group": "Americas",
+      "period": "2025",
+      "value": 17.14,
       "iso": "PAN"
     },
     {
@@ -14455,6 +15162,20 @@
       "iso": "PRY"
     },
     {
+      "entity": "Paraguay",
+      "group": "Americas",
+      "period": "2024",
+      "value": 12.73,
+      "iso": "PRY"
+    },
+    {
+      "entity": "Paraguay",
+      "group": "Americas",
+      "period": "2025",
+      "value": 14.16,
+      "iso": "PRY"
+    },
+    {
       "entity": "Peru",
       "group": "Americas",
       "period": "2010",
@@ -14556,7 +15277,14 @@
       "entity": "Peru",
       "group": "Americas",
       "period": "2024",
-      "value": 11.68,
+      "value": 11.66,
+      "iso": "PER"
+    },
+    {
+      "entity": "Peru",
+      "group": "Americas",
+      "period": "2025",
+      "value": 12.53,
       "iso": "PER"
     },
     {
@@ -14655,6 +15383,13 @@
       "group": "Asia",
       "period": "2024",
       "value": 7.14,
+      "iso": "PHL"
+    },
+    {
+      "entity": "Philippines",
+      "group": "Asia",
+      "period": "2025",
+      "value": 8.06,
       "iso": "PHL"
     },
     {
@@ -14763,6 +15498,13 @@
       "iso": "POL"
     },
     {
+      "entity": "Poland",
+      "group": "Europe",
+      "period": "2025",
+      "value": 26.59,
+      "iso": "POL"
+    },
+    {
       "entity": "Portugal",
       "group": "Europe",
       "period": "2010",
@@ -14868,6 +15610,13 @@
       "iso": "PRT"
     },
     {
+      "entity": "Portugal",
+      "group": "Europe",
+      "period": "2025",
+      "value": 46.26,
+      "iso": "PRT"
+    },
+    {
       "entity": "Puerto Rico",
       "group": "Americas",
       "period": "2010",
@@ -14969,7 +15718,14 @@
       "entity": "Puerto Rico",
       "group": "Americas",
       "period": "2024",
-      "value": 27.99,
+      "value": 28.01,
+      "iso": "PRI"
+    },
+    {
+      "entity": "Puerto Rico",
+      "group": "Americas",
+      "period": "2025",
+      "value": 27.69,
       "iso": "PRI"
     },
     {
@@ -15078,6 +15834,13 @@
       "iso": "QAT"
     },
     {
+      "entity": "Qatar",
+      "group": "Asia",
+      "period": "2025",
+      "value": 12.07,
+      "iso": "QAT"
+    },
+    {
       "entity": "Romania",
       "group": "Europe",
       "period": "2010",
@@ -15180,6 +15943,13 @@
       "group": "Europe",
       "period": "2024",
       "value": 35.8,
+      "iso": "ROU"
+    },
+    {
+      "entity": "Romania",
+      "group": "Europe",
+      "period": "2025",
+      "value": 37.12,
       "iso": "ROU"
     },
     {
@@ -15288,6 +16058,13 @@
       "iso": "RUS"
     },
     {
+      "entity": "Russia",
+      "group": "Europe",
+      "period": "2025",
+      "value": 26.83,
+      "iso": "RUS"
+    },
+    {
       "entity": "Rwanda",
       "group": "Africa",
       "period": "2010",
@@ -15390,6 +16167,13 @@
       "group": "Africa",
       "period": "2024",
       "value": 0.6,
+      "iso": "RWA"
+    },
+    {
+      "entity": "Rwanda",
+      "group": "Africa",
+      "period": "2025",
+      "value": 0.59,
       "iso": "RWA"
     },
     {
@@ -15568,6 +16352,20 @@
       "iso": "SMR"
     },
     {
+      "entity": "San Marino",
+      "group": "Europe",
+      "period": "2024",
+      "value": 37.87,
+      "iso": "SMR"
+    },
+    {
+      "entity": "San Marino",
+      "group": "Europe",
+      "period": "2025",
+      "value": 38.44,
+      "iso": "SMR"
+    },
+    {
       "entity": "Sao Tome and Principe",
       "group": "Africa",
       "period": "2010",
@@ -15673,6 +16471,13 @@
       "iso": "STP"
     },
     {
+      "entity": "Sao Tome and Principe",
+      "group": "Africa",
+      "period": "2025",
+      "value": 3.79,
+      "iso": "STP"
+    },
+    {
       "entity": "Saudi Arabia",
       "group": "Asia",
       "period": "2010",
@@ -15761,6 +16566,13 @@
       "group": "Asia",
       "period": "2024",
       "value": 44.07,
+      "iso": "SAU"
+    },
+    {
+      "entity": "Saudi Arabia",
+      "group": "Asia",
+      "period": "2025",
+      "value": 44.26,
       "iso": "SAU"
     },
     {
@@ -16079,6 +16891,13 @@
       "iso": "SYC"
     },
     {
+      "entity": "Seychelles",
+      "group": "Africa",
+      "period": "2025",
+      "value": 33.2,
+      "iso": "SYC"
+    },
+    {
       "entity": "Sierra Leone",
       "group": "Africa",
       "period": "2019",
@@ -16201,7 +17020,14 @@
       "entity": "Singapore",
       "group": "Asia",
       "period": "2024",
-      "value": 27.81,
+      "value": 27.16,
+      "iso": "SGP"
+    },
+    {
+      "entity": "Singapore",
+      "group": "Asia",
+      "period": "2025",
+      "value": 27.45,
       "iso": "SGP"
     },
     {
@@ -16310,6 +17136,13 @@
       "iso": "SVK"
     },
     {
+      "entity": "Slovak Republic",
+      "group": "Europe",
+      "period": "2025",
+      "value": 36.73,
+      "iso": "SVK"
+    },
+    {
       "entity": "Slovenia",
       "group": "Europe",
       "period": "2010",
@@ -16412,6 +17245,13 @@
       "group": "Europe",
       "period": "2024",
       "value": 34.23,
+      "iso": "SVN"
+    },
+    {
+      "entity": "Slovenia",
+      "group": "Europe",
+      "period": "2025",
+      "value": 34.74,
       "iso": "SVN"
     },
     {
@@ -16583,6 +17423,20 @@
       "iso": "SOM"
     },
     {
+      "entity": "Somalia",
+      "group": "Africa",
+      "period": "2024",
+      "value": 0.7,
+      "iso": "SOM"
+    },
+    {
+      "entity": "Somalia",
+      "group": "Africa",
+      "period": "2025",
+      "value": 0.68,
+      "iso": "SOM"
+    },
+    {
       "entity": "South Africa",
       "group": "Africa",
       "period": "2010",
@@ -16685,6 +17539,13 @@
       "group": "Africa",
       "period": "2024",
       "value": 5.35,
+      "iso": "ZAF"
+    },
+    {
+      "entity": "South Africa",
+      "group": "Africa",
+      "period": "2025",
+      "value": 5.43,
       "iso": "ZAF"
     },
     {
@@ -16793,6 +17654,13 @@
       "iso": "KOR"
     },
     {
+      "entity": "South Korea",
+      "group": "Asia",
+      "period": "2025",
+      "value": 48.84,
+      "iso": "KOR"
+    },
+    {
       "entity": "South Sudan",
       "group": "Africa",
       "period": "2010",
@@ -16880,6 +17748,20 @@
       "entity": "South Sudan",
       "group": "Africa",
       "period": "2023",
+      "value": 0,
+      "iso": "SSD"
+    },
+    {
+      "entity": "South Sudan",
+      "group": "Africa",
+      "period": "2024",
+      "value": 0,
+      "iso": "SSD"
+    },
+    {
+      "entity": "South Sudan",
+      "group": "Africa",
+      "period": "2025",
       "value": 0,
       "iso": "SSD"
     },
@@ -16985,7 +17867,14 @@
       "entity": "Spain",
       "group": "Europe",
       "period": "2024",
-      "value": 39.23,
+      "value": 39.69,
+      "iso": "ESP"
+    },
+    {
+      "entity": "Spain",
+      "group": "Europe",
+      "period": "2025",
+      "value": 41,
       "iso": "ESP"
     },
     {
@@ -17091,6 +17980,13 @@
       "group": "Asia",
       "period": "2024",
       "value": 8.47,
+      "iso": "LKA"
+    },
+    {
+      "entity": "Sri Lanka",
+      "group": "Asia",
+      "period": "2025",
+      "value": 9.64,
       "iso": "LKA"
     },
     {
@@ -17381,6 +18277,13 @@
       "iso": "VCT"
     },
     {
+      "entity": "St. Vincent and the Grenadines",
+      "group": "Americas",
+      "period": "2025",
+      "value": 31.59,
+      "iso": "VCT"
+    },
+    {
       "entity": "Sudan",
       "group": "Africa",
       "period": "2010",
@@ -17577,6 +18480,13 @@
       "iso": "SUR"
     },
     {
+      "entity": "Suriname",
+      "group": "Americas",
+      "period": "2025",
+      "value": 27.54,
+      "iso": "SUR"
+    },
+    {
       "entity": "Sweden",
       "group": "Europe",
       "period": "2010",
@@ -17682,6 +18592,13 @@
       "iso": "SWE"
     },
     {
+      "entity": "Sweden",
+      "group": "Europe",
+      "period": "2025",
+      "value": 40.28,
+      "iso": "SWE"
+    },
+    {
       "entity": "Switzerland",
       "group": "Europe",
       "period": "2010",
@@ -17783,7 +18700,14 @@
       "entity": "Switzerland",
       "group": "Europe",
       "period": "2024",
-      "value": 47.02,
+      "value": 46.72,
+      "iso": "CHE"
+    },
+    {
+      "entity": "Switzerland",
+      "group": "Europe",
+      "period": "2025",
+      "value": 46.69,
       "iso": "CHE"
     },
     {
@@ -17882,6 +18806,20 @@
       "group": "Asia",
       "period": "2023",
       "value": 6.86,
+      "iso": "SYR"
+    },
+    {
+      "entity": "Syria",
+      "group": "Asia",
+      "period": "2024",
+      "value": 7.61,
+      "iso": "SYR"
+    },
+    {
+      "entity": "Syria",
+      "group": "Asia",
+      "period": "2025",
+      "value": 7.26,
       "iso": "SYR"
     },
     {
@@ -18020,48 +18958,6 @@
     {
       "entity": "Tanzania",
       "group": "Africa",
-      "period": "2016",
-      "value": 0.59,
-      "iso": "TZA"
-    },
-    {
-      "entity": "Tanzania",
-      "group": "Africa",
-      "period": "2017",
-      "value": 1.37,
-      "iso": "TZA"
-    },
-    {
-      "entity": "Tanzania",
-      "group": "Africa",
-      "period": "2018",
-      "value": 1.5,
-      "iso": "TZA"
-    },
-    {
-      "entity": "Tanzania",
-      "group": "Africa",
-      "period": "2019",
-      "value": 1.76,
-      "iso": "TZA"
-    },
-    {
-      "entity": "Tanzania",
-      "group": "Africa",
-      "period": "2020",
-      "value": 1.86,
-      "iso": "TZA"
-    },
-    {
-      "entity": "Tanzania",
-      "group": "Africa",
-      "period": "2021",
-      "value": 1.98,
-      "iso": "TZA"
-    },
-    {
-      "entity": "Tanzania",
-      "group": "Africa",
       "period": "2022",
       "value": 0.11,
       "iso": "TZA"
@@ -18078,6 +18974,13 @@
       "group": "Africa",
       "period": "2024",
       "value": 0.25,
+      "iso": "TZA"
+    },
+    {
+      "entity": "Tanzania",
+      "group": "Africa",
+      "period": "2025",
+      "value": 0.59,
       "iso": "TZA"
     },
     {
@@ -18182,7 +19085,14 @@
       "entity": "Thailand",
       "group": "Asia",
       "period": "2024",
-      "value": 14.89,
+      "value": 15.01,
+      "iso": "THA"
+    },
+    {
+      "entity": "Thailand",
+      "group": "Asia",
+      "period": "2025",
+      "value": 14.57,
       "iso": "THA"
     },
     {
@@ -18280,112 +19190,126 @@
       "entity": "Timor-Leste",
       "group": "Asia",
       "period": "2024",
-      "value": 0.01,
+      "value": 0.09,
+      "iso": "TLS"
+    },
+    {
+      "entity": "Timor-Leste",
+      "group": "Asia",
+      "period": "2025",
+      "value": 0.05,
       "iso": "TLS"
     },
     {
       "entity": "Togo",
       "group": "Africa",
       "period": "2010",
-      "value": 0.4,
+      "value": 0.44,
       "iso": "TGO"
     },
     {
       "entity": "Togo",
       "group": "Africa",
       "period": "2011",
-      "value": 0.49,
+      "value": 0.53,
       "iso": "TGO"
     },
     {
       "entity": "Togo",
       "group": "Africa",
       "period": "2012",
-      "value": 0.58,
-      "iso": "TGO"
-    },
-    {
-      "entity": "Togo",
-      "group": "Africa",
-      "period": "2013",
-      "value": 0.09,
-      "iso": "TGO"
-    },
-    {
-      "entity": "Togo",
-      "group": "Africa",
-      "period": "2014",
-      "value": 0.17,
-      "iso": "TGO"
-    },
-    {
-      "entity": "Togo",
-      "group": "Africa",
-      "period": "2015",
-      "value": 0.86,
-      "iso": "TGO"
-    },
-    {
-      "entity": "Togo",
-      "group": "Africa",
-      "period": "2016",
-      "value": 0.62,
-      "iso": "TGO"
-    },
-    {
-      "entity": "Togo",
-      "group": "Africa",
-      "period": "2017",
       "value": 0.63,
       "iso": "TGO"
     },
     {
       "entity": "Togo",
       "group": "Africa",
+      "period": "2013",
+      "value": 0.1,
+      "iso": "TGO"
+    },
+    {
+      "entity": "Togo",
+      "group": "Africa",
+      "period": "2014",
+      "value": 0.18,
+      "iso": "TGO"
+    },
+    {
+      "entity": "Togo",
+      "group": "Africa",
+      "period": "2015",
+      "value": 0.94,
+      "iso": "TGO"
+    },
+    {
+      "entity": "Togo",
+      "group": "Africa",
+      "period": "2016",
+      "value": 0.68,
+      "iso": "TGO"
+    },
+    {
+      "entity": "Togo",
+      "group": "Africa",
+      "period": "2017",
+      "value": 0.7,
+      "iso": "TGO"
+    },
+    {
+      "entity": "Togo",
+      "group": "Africa",
       "period": "2018",
-      "value": 0.32,
+      "value": 0.35,
       "iso": "TGO"
     },
     {
       "entity": "Togo",
       "group": "Africa",
       "period": "2019",
-      "value": 0.38,
+      "value": 0.42,
       "iso": "TGO"
     },
     {
       "entity": "Togo",
       "group": "Africa",
       "period": "2020",
-      "value": 0.61,
+      "value": 0.68,
       "iso": "TGO"
     },
     {
       "entity": "Togo",
       "group": "Africa",
       "period": "2021",
-      "value": 0.75,
+      "value": 0.85,
       "iso": "TGO"
     },
     {
       "entity": "Togo",
       "group": "Africa",
       "period": "2022",
-      "value": 1.04,
+      "value": 1.18,
       "iso": "TGO"
     },
     {
       "entity": "Togo",
       "group": "Africa",
       "period": "2023",
-      "value": 1.23,
+      "value": 1.41,
       "iso": "TGO"
     },
     {
       "entity": "Togo",
       "group": "Africa",
       "period": "2024",
-      "value": 1.42,
+      "value": 1.62,
+      "iso": "TGO"
+    },
+    {
+      "entity": "Togo",
+      "group": "Africa",
+      "period": "2025",
+      "value": 1.81,
       "iso": "TGO"
     },
     {
@@ -18585,6 +19509,13 @@
       "iso": "TTO"
     },
     {
+      "entity": "Trinidad and Tobago",
+      "group": "Americas",
+      "period": "2025",
+      "value": 27.83,
+      "iso": "TTO"
+    },
+    {
       "entity": "Tunisia",
       "group": "Africa",
       "period": "2010",
@@ -18686,7 +19617,14 @@
       "entity": "Tunisia",
       "group": "Africa",
       "period": "2024",
-      "value": 14.97,
+      "value": 14.98,
+      "iso": "TUN"
+    },
+    {
+      "entity": "Tunisia",
+      "group": "Africa",
+      "period": "2025",
+      "value": 15.98,
       "iso": "TUN"
     },
     {
@@ -18792,6 +19730,13 @@
       "group": "Europe",
       "period": "2024",
       "value": 23.43,
+      "iso": "TUR"
+    },
+    {
+      "entity": "Turkey",
+      "group": "Europe",
+      "period": "2025",
+      "value": 23.92,
       "iso": "TUR"
     },
     {
@@ -19061,6 +20006,13 @@
       "iso": "ARE"
     },
     {
+      "entity": "UAE",
+      "group": "Asia",
+      "period": "2025",
+      "value": 43.07,
+      "iso": "ARE"
+    },
+    {
       "entity": "Uganda",
       "group": "Africa",
       "period": "2010",
@@ -19152,11 +20104,11 @@
       "iso": "UGA"
     },
     {
-      "entity": "UK",
-      "group": "Europe",
-      "period": "2010",
-      "value": 30.4,
-      "iso": "GBR"
+      "entity": "Uganda",
+      "group": "Africa",
+      "period": "2025",
+      "value": 0.31,
+      "iso": "UGA"
     },
     {
       "entity": "UK",
@@ -19362,6 +20314,13 @@
       "iso": "UKR"
     },
     {
+      "entity": "Ukraine",
+      "group": "Europe",
+      "period": "2025",
+      "value": 22.31,
+      "iso": "UKR"
+    },
+    {
       "entity": "Uruguay",
       "group": "Americas",
       "period": "2010",
@@ -19464,6 +20423,13 @@
       "group": "Americas",
       "period": "2024",
       "value": 33.04,
+      "iso": "URY"
+    },
+    {
+      "entity": "Uruguay",
+      "group": "Americas",
+      "period": "2025",
+      "value": 34.36,
       "iso": "URY"
     },
     {
@@ -19572,6 +20538,13 @@
       "iso": "USA"
     },
     {
+      "entity": "USA",
+      "group": "Americas",
+      "period": "2025",
+      "value": 39.11,
+      "iso": "USA"
+    },
+    {
       "entity": "Uzbekistan",
       "group": "Asia",
       "period": "2010",
@@ -19674,6 +20647,13 @@
       "group": "Asia",
       "period": "2024",
       "value": 34.74,
+      "iso": "UZB"
+    },
+    {
+      "entity": "Uzbekistan",
+      "group": "Asia",
+      "period": "2025",
+      "value": 36.87,
       "iso": "UZB"
     },
     {
@@ -19873,6 +20853,13 @@
       "iso": "VEN"
     },
     {
+      "entity": "Venezuela",
+      "group": "Americas",
+      "period": "2025",
+      "value": 14.97,
+      "iso": "VEN"
+    },
+    {
       "entity": "Vietnam",
       "group": "Asia",
       "period": "2010",
@@ -19975,6 +20962,13 @@
       "group": "Asia",
       "period": "2024",
       "value": 23.71,
+      "iso": "VNM"
+    },
+    {
+      "entity": "Vietnam",
+      "group": "Asia",
+      "period": "2025",
+      "value": 24.36,
       "iso": "VNM"
     },
     {
@@ -20209,6 +21203,13 @@
       "iso": "ZMB"
     },
     {
+      "entity": "Zambia",
+      "group": "Africa",
+      "period": "2025",
+      "value": 0.68,
+      "iso": "ZMB"
+    },
+    {
       "entity": "Zimbabwe",
       "group": "Africa",
       "period": "2010",
@@ -20311,6 +21312,13 @@
       "group": "Africa",
       "period": "2024",
       "value": 1.94,
+      "iso": "ZWE"
+    },
+    {
+      "entity": "Zimbabwe",
+      "group": "Africa",
+      "period": "2025",
+      "value": 2.3,
       "iso": "ZWE"
     }
   ]
