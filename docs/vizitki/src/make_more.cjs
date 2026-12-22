@@ -118,11 +118,11 @@ const printCards = (a, A) => { const ac = A.ph.link; const card = `<div class="c
 // 105 x 99 mm cell: the fan of three store screenshots on a tinted band, the name large,
 // the four strongest lines of the share card, a 25 mm code that opens the store directly.
 const TOP = { ativa: [0, 1, 2, 3], papagaio: [0, 1, 2, 5], bulldozer: [0, 1, 2, 5], alfacat: [0, 3, 4, 5] };
-const fanCard = (a) => { const A = APPS[a], P = A.ph; const pts = TOP[a].map((i) => `<li><span><b>${A.points[i][0]}</b> — ${A.points[i][1]}</span></li>`).join('');
+const fanCard = (a, qr = 'fan') => { const A = APPS[a], P = A.ph; const pts = TOP[a].map((i) => `<li><span><b>${A.points[i][0]}</b> — ${A.points[i][1]}</span></li>`).join('');
   return `<div class="cell"><div class="card k-${a}"><div class="band"><i class="fan"></i></div>
   <div class="body"><div class="lft"><div class="top">${icon(a, 9.5, 'mm')}<div class="nm">${A.a}${A.sp}<span style="color:${P.link}">${A.b}</span></div></div>
     <div class="tg">${A.tag}</div><ul>${pts}</ul><div class="bd">${badges('6.4mm', '1.8mm', false)}</div></div>
-    <div class="rgt"><div class="qr">${qrSvg(a, 'fan')}</div><div class="scan">Scan to install</div><div class="free">${A.free}</div></div></div>
+    <div class="rgt"><div class="qr">${qrSvg(a, qr)}</div><div class="scan">Scan to install</div><div class="free">${A.free}</div></div></div>
   <div class="bot"><b style="color:${P.link}">azenha.ai/${a}</b><span class="st">${wheel(13, '#16382A').replace('width="13" height="13"', 'style="width:3.2mm;height:3.2mm"')}Azenha.AI</span></div></div></div>`; };
 // the part of the style that follows the app's colours, scoped to its cards
 const fanCss = (a) => { const A = APPS[a], P = A.ph, k = `.k-${a}`; return `
@@ -143,7 +143,12 @@ li::before{content:"";flex:none;width:1.5mm;height:1.5mm;border-radius:50%;trans
 .qr{width:24mm;height:24mm;background:#fff;padding:1.4mm;border-radius:1.6mm;border:.15mm solid #dfe5e2}.scan{font-weight:700;font-size:7.4pt}.free{font-size:5.6pt;opacity:.8;text-align:center;white-space:nowrap}
 .bot{display:flex;justify-content:space-between;align-items:center;padding:2.2mm 4.5mm 3mm;font-size:9.4pt}.bot b{font-weight:800}.st{display:flex;align-items:center;gap:1.2mm;font-weight:700;font-size:7.6pt;color:#16382A}
 ${[...new Set(cells)].map(fanCss).join('')}</style>
-<div class="sheet">${cells.map(fanCard).join('')}${CUTS}</div>`;
+<div class="sheet">${cells.map((a) => fanCard(a)).join('')}${CUTS}</div>`;
+
+// one fan card as a square picture for social posts: 400 css px, no frame and no cut lines, shot at 5.4x = 2160 px
+const social = (a) => fanSheet([a]).replace(/<div class="sheet">[\s\S]*$/, '').replace('</style>', `
+html,body{width:400px;height:400px}.cell{padding:0;width:400px;height:400px}.card{border:0}.band{height:43mm}.fan{left:0;top:3.5mm;width:400px;height:90mm}
+.body{padding:4mm 5.5mm 0}ul{gap:.9mm;margin-top:2.2mm}li{font-size:6.7pt}.bot{padding:2.6mm 5.5mm 4mm}</style>`) + fanCard(a, 'social');
 
 // Phone pairs, after tool/flyer_phones.py: narrow phones, each tile a section and its one line.
 // The lines are those of the live share cards (azenha.ai/<app> og image, read 20.12.2026);
@@ -215,6 +220,9 @@ while(!fits()&&s>6){s-=.25;n.forEach(function(b){b.style.fontSize=s+'px'})}})();
     await shot(square(a, A), 1080, 1080, out('cards', `${a}-square-1080x1080.png`));
     await shot(footer(a, A), 1080, 300, out('endcards', `${a}-footer-desc-1080x300.png`));
   }
+  const sp = await (await b.newContext({ viewport: { width: 400, height: 400 }, deviceScaleFactor: 5.4 })).newPage();
+  for (const a of Object.keys(APPS)) { await sp.setContent(social(a)); await sp.evaluate(() => document.fonts.ready); await sp.screenshot({ path: out('cards', `${a}-social-2160x2160.png`) }); }
+  if (process.argv[2] === 'social') return b.close();
   // print: PDF for the printer, PNG (A4 at 288 dpi) to look at and to check the codes
   const pp = await (await b.newContext({ viewport: { width: 794, height: 1123 }, deviceScaleFactor: 3 })).newPage();
   const sheet = async (html, base) => { await pp.setContent(html); await pp.evaluate(() => document.fonts.ready);

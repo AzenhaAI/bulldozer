@@ -11,6 +11,7 @@
 | `cards/` | `<app>-wide-3000x1000.png` | 3000×1000 | большая визитка без пустого левого края |
 | `cards/` | `<app>-story-1080x1920.png` | 1080×1920 | вертикальная визитка с описанием для Stories (сверху 250 px и снизу 300 px свободны) |
 | `cards/` | `<app>-square-1080x1080.png` | 1080×1080 | квадрат для Instagram и Telegram |
+| `cards/` | `<app>-social-2160x2160.png` | 2160×2160 | раздатка с веером одной картинкой для постов в соцсетях, без линий реза (`node make_more.cjs social`: только картинки, без печатных листов) |
 | `endcards/` | `<app>-endcard-9x16.png` | 1080×1920 | последние 2–3 с Shorts, Reels, TikTok |
 | `endcards/` | `<app>-endcard-16x9.png` | 1920×1080 | последние 5–10 с длинных роликов YouTube |
 | `endcards/` | `<app>-footer-1080x300.png` | 1080×300 | полоса внизу постов, каруселей, пинов (без описания) |
@@ -32,7 +33,7 @@
 ## QR
 - Визитки: `https://azenha.ai/qr/<app>?s=card_banner` и `?s=card_strip`.
 - Концовки и полосы 1080×300: `https://azenha.ai/qr/<app>` без метки.
-- Новые форматы: `?s=card_wide`, `card_story`, `card_square`, `card_footer`; печать: визитки `?s=print`, телефончики `?s=flyer`, раздатки с веером `?s=flyer_fan`.
+- Новые форматы: `?s=card_wide`, `card_story`, `card_square`, `card_footer`, `card_social`; печать: визитки `?s=print`, телефончики `?s=flyer`, раздатки с веером `?s=flyer_fan`.
 - Редирект (проверено 20.12.2026): iPhone → App Store, Android → Google Play, компьютер → страница приложения на сайте. `s=` попадает в utm и campaign token App Store.
 
 ## Как пересобрать

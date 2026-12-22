@@ -3,7 +3,7 @@ border=0, level M, same as the first set. s= tags the source in the store report
 import qrcode, qrcode.image.svg, os
 H = os.path.dirname(os.path.abspath(__file__))
 TAGS = {'wide': 'card_wide', 'story': 'card_story', 'square': 'card_square', 'footer': 'card_footer',
-        'print': 'print', 'flyer': 'flyer', 'fan': 'flyer_fan'}
+        'print': 'print', 'flyer': 'flyer', 'fan': 'flyer_fan', 'social': 'card_social'}
 for app in ('ativa', 'papagaio', 'bulldozer', 'alfacat'):
     for name, tag in TAGS.items():
         q = qrcode.QRCode(error_correction=qrcode.constants.ERROR_CORRECT_M, border=0, box_size=10)
