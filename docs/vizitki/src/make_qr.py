@@ -5,7 +5,7 @@ H = os.path.dirname(os.path.abspath(__file__))
 TAGS = {'wide': 'card_wide', 'story': 'card_story', 'square': 'card_square', 'footer': 'card_footer',
         'print': 'print', 'flyer': 'flyer', 'fan': 'flyer_fan', 'social': 'card_social'}
 for app in ('ativa', 'papagaio', 'bulldozer', 'alfacat'):
-    for name, tag in TAGS.items():
+    for name, tag in {**TAGS, **({'poster': 'card_poster'} if app == 'ativa' else {})}.items():
         q = qrcode.QRCode(error_correction=qrcode.constants.ERROR_CORRECT_M, border=0, box_size=10)
         q.add_data(f'https://azenha.ai/qr/{app}?s={tag}'); q.make(fit=True)
         q.make_image(image_factory=qrcode.image.svg.SvgPathImage).save(os.path.join(H, 'qr', f'{app}_{name}.svg'))

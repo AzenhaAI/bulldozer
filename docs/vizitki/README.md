@@ -12,6 +12,7 @@
 | `cards/` | `<app>-story-1080x1920.png` | 1080×1920 | вертикальная визитка с описанием для Stories (сверху 250 px и снизу 300 px свободны) |
 | `cards/` | `<app>-square-1080x1080.png` | 1080×1080 | квадрат для Instagram и Telegram |
 | `cards/` | `<app>-social-2160x2160.png` | 2160×2160 | раздатка с веером одной картинкой для постов в соцсетях, без линий реза (`node make_more.cjs social`: только картинки, без печатных листов) |
+| `cards/` | `ativa-poster-2800x2000.png` | 2800×2000 | готовая картинка «44 trails» (`src/posters/ativa-trails.webp`, 1400×1000) с QR `?s=card_poster` и значками сторов поверх (`node make_poster.cjs`) |
 | `endcards/` | `<app>-endcard-9x16.png` | 1080×1920 | последние 2–3 с Shorts, Reels, TikTok |
 | `endcards/` | `<app>-endcard-16x9.png` | 1920×1080 | последние 5–10 с длинных роликов YouTube |
 | `endcards/` | `<app>-footer-1080x300.png` | 1080×300 | полоса внизу постов, каруселей, пинов (без описания) |
