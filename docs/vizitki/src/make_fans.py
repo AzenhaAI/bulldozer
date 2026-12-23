@@ -2,12 +2,13 @@
 Light theme throughout (owner, 20.12.2026). Madeira Ativa: its App Store screenshots (framed
 posters, so the screen is cut out of the frame). PapaGaio, BullDozer Stats, AlfaCat: the store
 shows only dark screens, so shots/ holds the light theme of the web apps at azenha.ai/<app>,
-taken at 393 x 852 with a drawn status bar on top."""
+taken at 393 x 852 with a drawn status bar on top.
+The screens are picked to sell the app without reading: a map, a chart, a ranking (owner, 23.12.2026)."""
 import os
 from PIL import Image, ImageDraw, ImageFilter
 H = os.path.dirname(os.path.abspath(__file__))
-SHOTS = {'ativa': ['1-events', '2-home', '3-busroute'], 'papagaio': ['1-dictionary', '2-coach', '3-verbs'],
-         'bulldozer': ['1-polls', '2-home', '3-stats'], 'alfacat': ['1-markets', '2-ask', '3-ticker']}
+SHOTS = {'ativa': ['1-events', '2-home', '3-profile'], 'papagaio': ['1-coach', '2-phrasebook', '3-practice'],
+         'bulldozer': ['1-top20', '2-map', '3-bubbles'], 'alfacat': ['1-markets', '2-aapl', '3-asml']}
 PW = 440
 
 def phone(im, pw):
@@ -40,3 +41,12 @@ for app, names in SHOTS.items():
         canvas.alpha_composite(shadow(c), (x - 44, y - 44 + 14)); canvas.alpha_composite(c, (x, y))
     canvas = canvas.crop(canvas.getbbox()); canvas.save(os.path.join(H, 'fans', app + '.png'))
     print(app, canvas.size)
+
+    # fans/<app>-row.png: the same three phones nearly upright in a row, for the v2 hand-out,
+    # where two thirds of each screen must show above the fold of the band
+    P2 = 300; cards = [phone(f, int(P2 * (1.1 if i == 1 else 1.0))) for i, f in enumerate(frames)]
+    W, Hh = int(P2 * 4.2), int(P2 * 3.2); canvas = Image.new('RGBA', (W, Hh), (0, 0, 0, 0))
+    for i, (ang, dx, dy) in ((0, (5, -int(P2 * 1.2), 46)), (2, (-5, int(P2 * 1.2), 46)), (1, (0, 0, 0))):
+        c = cards[i].rotate(ang, expand=True, resample=Image.BICUBIC); x = W // 2 + dx - c.width // 2; y = 60 + dy
+        canvas.alpha_composite(shadow(c), (x - 44, y - 44 + 12)); canvas.alpha_composite(c, (x, y))
+    canvas = canvas.crop(canvas.getbbox()); canvas.save(os.path.join(H, 'fans', app + '-row.png')); print(app, 'row', canvas.size)

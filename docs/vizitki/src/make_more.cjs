@@ -3,9 +3,11 @@
 //   ../cards/<app>-story-1080x1920.png    vertical card for Stories
 //   ../cards/<app>-square-1080x1080.png   square for Instagram and Telegram
 //   ../endcards/<app>-footer-desc-1080x300.png   the 1080x300 band with the description
-//   ../print/<app>-a4-6-cards.pdf/.png    A4, six hand-out cards (2 x 3), cut on the dashed lines
+//   ../print/<app>-a4-6-cards.pdf/.png    A4, six hand-out cards (2 x 3), cut by the crop marks
 //   ../print/<app>-a4-6-fan-cards.pdf/.png   A4, six hand-outs with the fan of store screenshots
 //   ../print/<pair>-a4-6-phone-pairs.pdf/.png    A4, six pairs of phones (2 x 3)
+//   ../print/<app>-a4-4-flyers.pdf/.png  A4, four v2 hand-outs 97 x 97 mm; azenha-… is the studio card
+//   ../print/<pair>-a4-6-phone-pairs-fold.pdf/.png   the phone pairs with fold ticks
 //
 //   python3 make_qr.py && node make_more.cjs      (playwright, font Inter)
 //
@@ -97,8 +99,11 @@ html,body{width:210mm;height:297mm;background:#fff;overflow:hidden}body{font-fam
 /* the grid is drawn at 90% in the middle of the page: 10.5 mm at the sides and 14.85 mm at top and bottom stay clear of the
    printer's unprintable zone and are trimmed off along the outer lines, so all six pieces come out the same, 94.5 x 89.1 mm */
 .sheet{position:relative;width:210mm;height:297mm;transform:scale(.9);transform-origin:50% 50%;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr 1fr}
-.cut{position:absolute;border:0 dashed #9fb0aa}.cut.v{top:-20mm;bottom:-20mm;border-left-width:.28mm}.cut.h{left:-20mm;right:-20mm;border-top-width:.28mm}`;
-const CUTS = [0, 105, 210].map((x) => `<i class="cut v" style="left:${x}mm"></i>`).join('') + [0, 99, 198, 297].map((y) => `<i class="cut h" style="top:${y}mm"></i>`).join('');
+.cut{position:absolute;border:0 dashed #9fb0aa}.cut{border-style:solid;border-color:#55625d}.cut.v{height:10mm;border-left-width:.25mm}.cut.h{width:7mm;border-top-width:.25mm}`;
+// short crop marks in the margins only: nothing is left on a card when the cut is a little off
+const marks = (xs, ys, W, H) => xs.map((x) => `<i class="cut v" style="left:${x}mm;top:-13.5mm"></i><i class="cut v" style="left:${x}mm;top:${H + 3.5}mm"></i>`).join('')
+  + ys.map((y) => `<i class="cut h" style="top:${y}mm;left:-9.5mm"></i><i class="cut h" style="top:${y}mm;left:${W + 2.5}mm"></i>`).join('');
+const CUTS = marks([0, 105, 210], [0, 99, 198, 297], 210, 297);
 
 // Six cards on A4: light ground to spare the ink, 6 mm clear of every cut.
 const printCards = (a, A) => { const ac = A.ph.link; const card = `<div class="cell"><div class="card">
@@ -150,6 +155,44 @@ const social = (a) => fanSheet([a]).replace(/<div class="sheet">[\s\S]*$/, '').r
 html,body{width:400px;height:400px}.cell{padding:0;width:400px;height:400px}.card{border:0}.band{height:43mm}.fan{left:0;top:3.5mm;width:400px;height:90mm}
 .body{padding:4mm 5.5mm 0}ul{gap:.9mm;margin-top:2.2mm}li{font-size:6.7pt}.bot{padding:2.6mm 5.5mm 4mm}</style>`) + fanCard(a, 'social');
 
+// ---- v2 hand-out, 97 x 97 mm, four on A4 ------------------------------------
+// After the print review of 23.12.2026: half the text, one strong line, three points, a 25 mm code,
+// FREE · NO ADS in a pill, screens that sell without reading. CH=hotel|cafe|event picks the channel tag.
+const CH = process.env.CH || ''; const QR2 = CH ? 'v2_' + CH : 'v2';
+const V2 = { ativa: 'Everything you need to explore Madeira.', papagaio: 'Learn Portuguese the way Portugal speaks it.',
+  bulldozer: 'Compare countries. Discover the world through data.', alfacat: 'Understand your stocks. Track your portfolio.' };
+const ST = { ativa: 'trails, events, the island', papagaio: 'European Portuguese', bulldozer: 'the world in numbers', alfacat: 'stocks and portfolio' };
+const STUDIO = { link: '#16382A', accent: '#C9A227', stripe: '#C9A227', ink: '#16382A' };
+const v2Card = (a) => { const st = a === 'azenha', A = APPS[a], P = st ? STUDIO : A.ph;
+  const pts = st ? Object.entries(APPS).map(([k, B]) => `<li><i style="background:${B.ph.accent}"></i><span><b>${full(B)}</b> — ${ST[k]}</span></li>`).join('')
+    : SHORT[a].slice(0, 3).map(([i, v]) => `<li><i style="background:${P.accent}"></i><span><b>${A.points[i][0]}</b> — ${v}</span></li>`).join('');
+  const band = st ? `<div class="band st">${Object.keys(APPS).map((k) => icon(k, 17, 'mm', 'box-shadow:0 1mm 3mm rgba(0,0,0,.35);')).join('')}</div>`
+    : `<div class="band" style="background:radial-gradient(120% 140% at 50% 110%,#fff 0%,${P.screen} 45%,color-mix(in srgb,${P.accent} 26%,#fff) 100%)"><i class="fan" style="background-image:url(data:image/png;base64,${b64('fans/' + a + '-row.png')})"></i></div>`;
+  const head = st ? `${wheel(13, '#16382A').replace('width="13" height="13"', 'style="width:9.5mm;height:9.5mm;flex:none"')}<div class="nm">Azenha.AI</div>`
+    : `${icon(a, 9.5, 'mm')}<div class="nm${full(A).length > 11 ? ' long' : ''}">${A.a}${A.sp}<span style="color:${P.link}">${A.b}</span></div>`;
+  return `<div class="cell"><div class="card${st ? ' studio' : ''}" style="color:${P.ink}">${band}<div class="stripe" style="background:${P.stripe}"></div>
+  <div class="pill" style="background:${P.link}">${(st ? 'Free · no ads' : A.free).toUpperCase()}</div>
+  <div class="body"><div class="lft"><div class="top">${head}</div>
+    <div class="sl">${st ? 'Four free apps, made on Madeira.' : V2[a]}</div><ul>${pts}</ul></div>
+    <div class="rgt"><div class="qr">${qrSvg(a, QR2)}</div><div class="scan">Scan to download</div></div></div>
+  <div class="bot">${badges('6.6mm', '1.6mm', false)}<div class="end"><b style="color:${P.link}">azenha.ai/${st ? 'apps' : a}</b>${st ? '' : `<span>${wheel(13, '#16382A').replace('width="13" height="13"', 'style="width:3mm;height:3mm"')}Azenha.AI</span>`}</div></div></div></div>`; };
+const G2 = { x: 8, y: 51.5, s: 97 };
+const v2Sheet = (cells) => `${PRINT.replace('transform:scale(.9);transform-origin:50% 50%;', `left:${G2.x}mm;top:${G2.y}mm;`).replace('.sheet{position:relative;width:210mm;height:297mm;', `.sheet{position:relative;width:${2 * G2.s}mm;height:${2 * G2.s}mm;`).replace('grid-template-rows:1fr 1fr 1fr', 'grid-template-rows:1fr 1fr')}
+.cut.h{width:5mm}.cell{padding:2.5mm;min-width:0;min-height:0}.card{position:relative;width:100%;height:100%;background:#fdfcf8;border:.15mm solid #c3ccc7;overflow:hidden;display:flex;flex-direction:column}
+.band{position:relative;height:36mm;flex:none;overflow:hidden}.band.st{background:#16382A;display:flex;align-items:center;justify-content:center;gap:4mm}
+.fan{position:absolute;left:3mm;right:3mm;top:2.6mm;height:80mm;background:top center/100% auto no-repeat}.stripe{height:1.1mm;flex:none}
+.pill{position:absolute;left:4.5mm;top:33.1mm;color:#fff;font-weight:800;font-size:7.4pt;letter-spacing:.07em;padding:1.2mm 2.6mm;border-radius:5mm;box-shadow:0 0 0 .7mm #fdfcf8;white-space:nowrap}
+.body{flex:1;display:flex;gap:3mm;padding:5.2mm 4.5mm 0;min-height:0}.lft{flex:1;min-width:0}
+.top{display:flex;align-items:center;gap:2.6mm}.nm{font-weight:800;font-size:19pt;letter-spacing:-.02em;white-space:nowrap;line-height:1}.nm.long{font-size:15.5pt}
+.sl{font-weight:700;font-size:10.4pt;line-height:1.16;margin-top:2.4mm;text-wrap:balance;letter-spacing:-.01em}
+ul{list-style:none;display:grid;gap:1.1mm;margin-top:2.6mm}li{display:flex;gap:1.6mm;align-items:center;font-size:7.8pt;line-height:1.15;white-space:nowrap}
+li i{flex:none;width:1.7mm;height:1.7mm;border-radius:50%}li b{font-weight:700}.studio li{font-size:7.4pt}.studio ul{gap:.7mm;margin-top:2mm}.studio .sl{white-space:nowrap;font-size:9.6pt}
+.rgt{flex:none;width:25mm;display:flex;flex-direction:column;align-items:center;gap:1.3mm}
+.qr{width:25mm;height:25mm;background:#fff;padding:1.3mm;border-radius:1.6mm;border:.15mm solid #dfe5e2}.scan{font-weight:800;font-size:8pt;white-space:nowrap}
+.bot{display:flex;justify-content:space-between;align-items:center;padding:2mm 4.5mm 3.4mm}.end{display:flex;flex-direction:column;align-items:flex-end;gap:.8mm;font-size:9.6pt}.end b{font-weight:800}
+.end span{display:flex;align-items:center;gap:1.1mm;font-weight:700;font-size:7.4pt;color:#16382A}</style>
+<div class="sheet">${cells.map(v2Card).join('')}${marks([0, G2.s, 2 * G2.s], [0, G2.s, 2 * G2.s], 2 * G2.s, 2 * G2.s).replace(/left:-9\.5mm/g, 'left:-6.5mm')}</div>`;
+
 // Phone pairs, after tool/flyer_phones.py: narrow phones, each tile a section and its one line.
 // The lines are those of the live share cards (azenha.ai/<app> og image, read 20.12.2026);
 // AlfaCat's keep to stocks. Re-read the cards before a reprint: the counts on them move.
@@ -176,33 +219,40 @@ const I = {
   pie: '<circle cx="12" cy="12" r="9"/><path d="M12 3v9l7 5"/>',
 };
 const STATUS = '<svg viewBox="0 0 34 12"><g fill="currentColor"><rect x="0" y="8" width="2.4" height="3.5" rx=".6"/><rect x="3.6" y="5.6" width="2.4" height="5.9" rx=".6"/><rect x="7.2" y="3.2" width="2.4" height="8.3" rx=".6"/><rect x="10.8" y=".8" width="2.4" height="10.7" rx=".6"/></g><rect x="18" y="1.3" width="13" height="9" rx="2.2" fill="none" stroke="currentColor" stroke-width="1"/><rect x="19.6" y="2.9" width="9" height="5.8" rx="1.1" fill="currentColor"/></svg>';
+// four sections a phone, each with a line short enough to stay on one row at 6.4 pt
+const SHORT = { ativa: [[0, '44 trails, open or closed'], [1, 'door to door by the clock'], [2, 'races, festas, what’s on'], [3, 'weather, sea, webcams']],
+  papagaio: [[0, '110,000+ words'], [1, 'native voice, real examples'], [4, 'Portugal’s Portuguese'], [5, 'practise conversations']],
+  bulldozer: [[0, '290+ indicators by country'], [1, 'a map for any indicator'], [2, 'values, trust, happiness'], [4, 'answers from the data']],
+  alfacat: [[0, 'daily gainers and losers'], [2, 'stocks filtered and ranked'], [3, 'any metric or ticker'], [5, 'holdings and P/L']] };
 const phone = (a) => { const A = APPS[a], P = A.ph;
-  const tiles = A.points.map(([k, v], i) => `<div class="tile"><span class="ic" style="background:${P.accent}"><svg viewBox="0 0 24 24">${I[A.icons[i]]}</svg></span><p><b>${k}</b>${v}</p></div>`).join('');
+  const tiles = SHORT[a].map(([i, v]) => [A.points[i][0], v, i]).map(([k, v, i]) => `<div class="tile"><span class="ic" style="background:${P.accent}"><svg viewBox="0 0 24 24">${I[A.icons[i]]}</svg></span><p><b>${k}</b>${v}</p></div>`).join('');
   return `<div class="phone" style="background:${P.grad};--stripe:${P.stripe}"><div class="screen" style="background:${P.screen};color:${P.ink}">
     <div class="hero" style="background:${P.grad}"><span class="island"></span><div class="status"><span>09:41</span>${STATUS}</div>
       <div class="bar">${icon(a, 5.4, 'mm', 'box-shadow:0 0 0 .4mm #fff,0 .6mm 1.4mm rgba(0,0,0,.35);')}<b><span>${full(A)}</span></b></div><h1>${A.tag}</h1></div>
     <div class="body"><div class="tiles">${tiles}</div>
-      <p class="cta">Get <b style="color:${P.link}">${full(A)}</b> free</p>
-      <div class="foot"><div class="qr">${qrSvg(a, 'flyer')}</div><div class="stores">${badge('a', '5.3mm')}${badge('g', '5.3mm')}</div></div>
+      <p class="cta"><b style="color:${P.link}">FREE · NO ADS</b>Scan to download</p>
+      <div class="foot"><div class="qr">${qrSvg(a, 'flyer')}</div><div class="stores">${badge('a', '4.6mm')}${badge('g', '4.6mm')}</div></div>
       <p class="meta"><b style="color:${P.link}">azenha.ai/${a}</b></p><span class="home"></span></div></div></div>`; };
-const phonePairs = (a1, a2) => { const cell = `<div class="cell"><div class="pair">${phone(a1)}${phone(a2)}</div><p class="studio">${wheel(13, '#16382A').replace('width="13" height="13"', 'style="width:2.6mm;height:2.6mm"')}<b>Azenha.AI</b></p></div>`;
+// fold: the pair folds between the phones to 47 x 89 mm; ticks show the fold and Azenha.AI moves off it, under the right phone
+const phonePairs = (a1, a2, fold) => { const cell = `<div class="cell${fold ? ' fold' : ''}"><div class="pair">${phone(a1)}${phone(a2)}</div><p class="studio">${wheel(13, '#16382A').replace('width="13" height="13"', 'style="width:2.6mm;height:2.6mm"')}<b>Azenha.AI</b></p></div>`;
   return `${PRINT}
-.cell{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1mm}.pair{display:flex;justify-content:center;gap:5mm}
+.cell{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.2mm}.pair{display:flex;justify-content:center;gap:5mm}
+.fold .studio{align-self:flex-end;margin-right:14.5mm}.fold::before,.fold::after{content:"";position:absolute;left:50%;height:2mm;border-left:.2mm dotted #55625d}.fold::before{top:.6mm}.fold::after{bottom:.6mm}
 .studio{display:flex;align-items:center;gap:1mm;font-size:6pt;font-weight:700;letter-spacing:.04em}
-.phone{position:relative;width:43mm;height:92.5mm;--r:5.5mm;--bz:1.2mm;border-radius:var(--r);padding:var(--bz)}
+.phone{position:relative;width:43mm;height:88mm;--r:5.5mm;--bz:1.2mm;border-radius:var(--r);padding:var(--bz)}
 .screen{width:100%;height:100%;border-radius:calc(var(--r) - var(--bz));overflow:hidden;display:flex;flex-direction:column;position:relative}
 .hero{color:#fff;display:flex;flex-direction:column;padding:1.2mm 2.2mm 1.8mm;gap:1.1mm;border-bottom:.7mm solid var(--stripe)}
 .island{position:absolute;left:50%;top:1.1mm;width:7mm;height:1.9mm;margin-left:-3.5mm;background:#111816;border-radius:3mm}
 .status{display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:4pt;height:2.2mm;padding:0 1mm}.status svg{height:1.4mm;width:auto}
 .bar{display:flex;align-items:center;gap:1.4mm}.bar b{font-weight:800;letter-spacing:-.01em;flex:1;min-width:0;overflow:hidden;white-space:nowrap;font-size:9.4pt}
 .bar b span{text-decoration:underline;text-decoration-color:var(--stripe);text-decoration-thickness:.16em;text-underline-offset:.14em;text-decoration-skip-ink:none}
-h1{font-size:6.6pt;line-height:1.12;font-weight:700;letter-spacing:-.01em;text-wrap:balance;min-height:2.2em}
+h1{font-size:6.6pt;line-height:1.12;font-weight:700;letter-spacing:-.01em;text-wrap:balance}
 .body{flex:1;display:flex;flex-direction:column;align-items:center;padding:1.5mm 2.2mm 1mm;gap:1.2mm}
-.tiles{display:grid;gap:.75mm;width:100%}.tile{display:flex;align-items:center;gap:1mm;background:#fff;border:.15mm solid #e2e6e3;border-radius:1.2mm;padding:.55mm .8mm}
-.tile .ic{flex:none;display:grid;place-items:center;width:3.6mm;height:3.6mm;border-radius:.9mm}.tile .ic svg{width:2.6mm;height:2.6mm;fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-.tile p{font-size:4.5pt;line-height:1.15;min-width:0}.tile p b{display:block;font-size:5.6pt;font-weight:700}
-.cta{margin-top:auto;font-weight:600;font-size:6.2pt;text-align:center;white-space:nowrap}.cta b{font-weight:800}
-.foot{display:flex;align-items:center;gap:1.4mm}.qr{width:15.6mm;height:15.6mm;background:#fff;padding:1mm;border-radius:1mm;box-shadow:0 0 0 .15mm #dfe5e2;flex:none}
+.tiles{display:grid;gap:.8mm;width:100%}.tile{display:flex;align-items:center;gap:1.3mm;background:#fff;border:.15mm solid #e2e6e3;border-radius:1.3mm;padding:.55mm 1mm}
+.tile .ic{flex:none;display:grid;place-items:center;width:4.8mm;height:4.8mm;border-radius:1.1mm}.tile .ic svg{width:3.4mm;height:3.4mm;fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.tile p{font-size:6.2pt;line-height:1.15;min-width:0;white-space:nowrap}.tile p b{display:block;font-size:8pt;font-weight:700}
+.cta{margin-top:auto;font-weight:600;font-size:6.4pt;text-align:center;white-space:nowrap;line-height:1.2}.cta b{display:block;font-weight:800;font-size:9pt;letter-spacing:.03em}
+.foot{display:flex;align-items:center;gap:1.2mm}.qr{width:19.5mm;height:19.5mm;background:#fff;padding:1mm;border-radius:1mm;box-shadow:0 0 0 .15mm #dfe5e2;flex:none}
 .stores{display:flex;flex-direction:column;gap:1.6mm}.meta{font-size:6.4pt;font-weight:700}
 .home{width:10mm;height:.6mm;border-radius:1mm;background:#1d2421;opacity:.65;flex:none}</style>
 <div class="sheet">${cell.repeat(6)}${CUTS}</div>
@@ -214,22 +264,27 @@ while(!fits()&&s>6){s-=.25;n.forEach(function(b){b.style.fontSize=s+'px'})}})();
   const b = await chromium.launch(); const p = await b.newPage();
   const shot = async (html, w, h, file) => { await p.setViewportSize({ width: w, height: h }); await p.setContent(html); await p.evaluate(() => document.fonts.ready); await p.screenshot({ path: file }); };
   fs.mkdirSync(out('print', ''), { recursive: true });
-  for (const [a, A] of Object.entries(APPS)) {
+  const NEW = process.argv[2] === 'new';   // only the v2 hand-outs and the phone sheets
+  if (!NEW) for (const [a, A] of Object.entries(APPS)) {
     await shot(wide(a, A), 3000, 1000, out('cards', `${a}-wide-3000x1000.png`));
     await shot(story(a, A), 1080, 1920, out('cards', `${a}-story-1080x1920.png`));
     await shot(square(a, A), 1080, 1080, out('cards', `${a}-square-1080x1080.png`));
     await shot(footer(a, A), 1080, 300, out('endcards', `${a}-footer-desc-1080x300.png`));
   }
   const sp = await (await b.newContext({ viewport: { width: 400, height: 400 }, deviceScaleFactor: 5.4 })).newPage();
-  for (const a of Object.keys(APPS)) { await sp.setContent(social(a)); await sp.evaluate(() => document.fonts.ready); await sp.screenshot({ path: out('cards', `${a}-social-2160x2160.png`) }); }
+  if (!NEW) for (const a of Object.keys(APPS)) { await sp.setContent(social(a)); await sp.evaluate(() => document.fonts.ready); await sp.screenshot({ path: out('cards', `${a}-social-2160x2160.png`) }); }
   if (process.argv[2] === 'social') return b.close();
   // print: PDF for the printer, PNG (A4 at 288 dpi) to look at and to check the codes
   const pp = await (await b.newContext({ viewport: { width: 794, height: 1123 }, deviceScaleFactor: 3 })).newPage();
   const sheet = async (html, base) => { await pp.setContent(html); await pp.evaluate(() => document.fonts.ready);
     await pp.pdf({ path: out('print', base + '.pdf'), preferCSSPageSize: true, printBackground: true }); await pp.screenshot({ path: out('print', base + '.png') }); };
-  for (const [a, A] of Object.entries(APPS)) { await sheet(printCards(a, A), `${a}-a4-6-cards`); await sheet(fanSheet(Array(6).fill(a)), `${a}-a4-6-fan-cards`); }
+  if (!NEW) for (const [a, A] of Object.entries(APPS)) { await sheet(printCards(a, A), `${a}-a4-6-cards`); await sheet(fanSheet(Array(6).fill(a)), `${a}-a4-6-fan-cards`); }
   // two apps on one sheet: the first in the left column, the second in the right
-  for (const [l, r] of [['ativa', 'papagaio'], ['bulldozer', 'alfacat']]) await sheet(fanSheet([l, r, l, r, l, r]), `${l}-${r}-a4-6-fan-cards`);
+  if (!NEW) for (const [l, r] of [['ativa', 'papagaio'], ['bulldozer', 'alfacat']]) await sheet(fanSheet([l, r, l, r, l, r]), `${l}-${r}-a4-6-fan-cards`);
+  const sfx = CH ? '-' + CH : '';
+  for (const a of [...Object.keys(APPS), 'azenha']) await sheet(v2Sheet(Array(4).fill(a)), `${a}-a4-4-flyers${sfx}`);
+  for (const [l, r] of [['ativa', 'papagaio'], ['bulldozer', 'alfacat']]) await sheet(v2Sheet([l, r, l, r]), `${l}-${r}-a4-4-flyers${sfx}`);
+  for (const [l, r] of [['ativa', 'papagaio'], ['bulldozer', 'alfacat']]) await sheet(phonePairs(l, r, true), `${l}-${r}-a4-6-phone-pairs-fold`);
   await sheet(phonePairs('ativa', 'papagaio'), 'ativa-papagaio-a4-6-phone-pairs');
   await sheet(phonePairs('bulldozer', 'alfacat'), 'bulldozer-alfacat-a4-6-phone-pairs');
   await b.close();
