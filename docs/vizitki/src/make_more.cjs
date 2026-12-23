@@ -6,7 +6,7 @@
 //   ../print/<app>-a4-6-cards.pdf/.png    A4, six hand-out cards (2 x 3), cut by the crop marks
 //   ../print/<app>-a4-6-fan-cards.pdf/.png   A4, six hand-outs with the fan of store screenshots
 //   ../print/<pair>-a4-6-phone-pairs.pdf/.png    A4, six pairs of phones (2 x 3)
-//   ../print/<app>-a4-6-flyers.pdf/.png  A4, six v2 hand-outs 94 x 94 mm; azenha-… is the studio card
+//   ../print/<app>-a4-6-flyers.pdf/.png  A4, six v2 hand-outs 93 x 87 mm; azenha-… is the studio card
 //   ../print/<pair>-a4-6-phone-pairs-fold.pdf/.png   the phone pairs with fold ticks
 //
 //   python3 make_qr.py && node make_more.cjs      (playwright, font Inter)
@@ -96,14 +96,17 @@ const footer = (a, A) => { const [bg, ink, ac, sub] = A.own; return `<style>html
 // ---- print -----------------------------------------------------------------
 const PRINT = `<style>@page{size:A4 portrait;margin:0}*{box-sizing:border-box;margin:0;padding:0}
 html,body{width:210mm;height:297mm;background:#fff;overflow:hidden}body{font-family:Inter;color:#16382A;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-/* the grid is drawn at 90% in the middle of the page: 10.5 mm at the sides and 14.85 mm at top and bottom stay clear of the
-   printer's unprintable zone and are trimmed off along the outer lines, so all six pieces come out the same, 94.5 x 89.1 mm */
-.sheet{position:relative;width:210mm;height:297mm;transform:scale(.9);transform-origin:50% 50%;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr 1fr}
-.cut{position:absolute;border:0 dashed #9fb0aa}.cut{border-style:solid;border-color:#55625d}.cut.v{height:10mm;border-left-width:.25mm}.cut.h{width:7mm;border-top-width:.25mm}`;
-// short crop marks in the margins only: nothing is left on a card when the cut is a little off
-const marks = (xs, ys, W, H) => xs.map((x) => `<i class="cut v" style="left:${x}mm;top:-13.5mm"></i><i class="cut v" style="left:${x}mm;top:${H + 3.5}mm"></i>`).join('')
-  + ys.map((y) => `<i class="cut h" style="top:${y}mm;left:-9.5mm"></i><i class="cut h" style="top:${y}mm;left:${W + 2.5}mm"></i>`).join('');
-const CUTS = marks([0, 105, 210], [0, 99, 198, 297], 210, 297);
+/* Six equal cells fill the whole page, 105 x 99 mm each, and every design sits in the middle of its cell, at least 6 mm
+   from the paper edge (clear of the unprintable zone). Three cuts and nothing to trim: one down the middle, two across.
+   All six pieces come out the same size when the sheet is printed at 100% (Actual size). */
+.sheet{position:relative;width:210mm;height:297mm;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr 1fr}
+.cut{position:absolute;border:0 solid #6d7a75}.cut.v{height:4.5mm;border-left-width:.2mm}.cut.h{width:4.5mm;border-top-width:.2mm}
+/* a design drawn at w x h mm and shown smaller, from the top left corner of the 6 mm padding */
+.cell{padding:6mm;min-width:0;min-height:0;overflow:hidden}`;
+const fit = (w, h, k) => `.card{width:${w}mm;height:${h}mm;transform:scale(${k});transform-origin:0 0}`;
+// cut marks: ticks at the paper edge and a small cross where the cuts meet, all in the white between the designs
+const CUTS = ['top:.8mm', 'top:291.7mm', 'top:96.75mm', 'top:195.75mm'].map((t) => `<i class="cut v" style="left:105mm;${t}"></i>`).join('')
+  + [99, 198].map((y) => ['left:.8mm', 'left:204.7mm', 'left:102.75mm'].map((l) => `<i class="cut h" style="top:${y}mm;${l}"></i>`).join('')).join('');
 
 // Six cards on A4: light ground to spare the ink, 6 mm clear of every cut.
 const printCards = (a, A) => { const ac = A.ph.link; const card = `<div class="cell"><div class="card">
@@ -112,7 +115,7 @@ const printCards = (a, A) => { const ac = A.ph.link; const card = `<div class="c
   <div class="bot"><b style="color:${ac}">azenha.ai/${a}</b><span class="st">${wheel(13, '#16382A').replace('width="13" height="13"', 'style="width:3.6mm;height:3.6mm"')}Azenha.AI</span></div>
   <i class="stripe" style="background:${A.ph.stripe}"></i></div></div>`;
   return `${PRINT}
-.cell{padding:4mm}.card{position:relative;width:100%;height:100%;background:#faf8f2;border:.15mm solid #cfd6d2;border-radius:3mm;overflow:hidden;padding:6mm 6.5mm 6.6mm;display:flex;flex-direction:column;justify-content:space-between}
+.card{position:relative;width:100%;height:100%;background:#faf8f2;border:.15mm solid #cfd6d2;border-radius:3mm;overflow:hidden;padding:6mm 6.5mm 6.6mm;display:flex;flex-direction:column;justify-content:space-between}
 .top{display:flex;align-items:center;gap:4mm}.nm{font-weight:800;font-size:${full(A).length > 13 ? 17 : 20}pt;line-height:1.1;letter-spacing:-.02em;white-space:nowrap}.tg{font-size:9.4pt;line-height:1.25;margin-top:1mm;color:#3d5148;text-wrap:balance}
 .mid{display:flex;align-items:center;gap:6mm}.qr{width:34mm;height:34mm;background:#fff;padding:2.4mm;border-radius:2mm;border:.15mm solid #dfe5e2;flex:none}
 .rt{display:flex;flex-direction:column;gap:2.4mm}.get{font-weight:700;font-size:11pt}
@@ -136,7 +139,7 @@ ${k} .fan{background:url(data:image/png;base64,${b64('fans/' + a + '.png')}) top
 ${k} .nm{font-size:${full(A).length > 13 ? 15.5 : 18}pt}${k} .tg{font-size:${A.tag.length > 36 ? 7 : 8.6}pt}${k} li::before{background:${P.accent}}`; };
 // cells: six app keys, row by row (left, right, left, right, ...)
 const fanSheet = (cells) => `${PRINT}
-.cell{padding:3mm;min-width:0;min-height:0;overflow:hidden}.card{position:relative;width:100%;height:100%;background:#fdfcf8;border:.15mm solid #c3ccc7;overflow:hidden;display:flex;flex-direction:column}
+${fit(99, 93, 0.94)}.card{position:relative;background:#fdfcf8;border:.15mm solid #c3ccc7;overflow:hidden;display:flex;flex-direction:column}
 .band{position:relative;height:36mm;flex:none;overflow:hidden}
 .fan{position:absolute;left:-1.5mm;top:3mm;width:98mm;height:80mm}
 .body{flex:1;display:flex;gap:3mm;padding:3mm 4.5mm 0}.lft{flex:1;min-width:0;display:flex;flex-direction:column}
@@ -152,10 +155,10 @@ ${[...new Set(cells)].map(fanCss).join('')}</style>
 
 // one fan card as a square picture for social posts: 400 css px, no frame and no cut lines, shot at 5.4x = 2160 px
 const social = (a) => fanSheet([a]).replace(/<div class="sheet">[\s\S]*$/, '').replace('</style>', `
-html,body{width:400px;height:400px}.cell{padding:0;width:400px;height:400px}.card{border:0}.band{height:43mm}.fan{left:0;top:3.5mm;width:400px;height:90mm}
+html,body{width:400px;height:400px}.cell{padding:0;width:400px;height:400px}.card{border:0;width:100%;height:100%;transform:none}.band{height:43mm}.fan{left:0;top:3.5mm;width:400px;height:90mm}
 .body{padding:4mm 5.5mm 0}ul{gap:.9mm;margin-top:2.2mm}li{font-size:6.7pt}.bot{padding:2.6mm 5.5mm 4mm}</style>`) + fanCard(a, 'social');
 
-// ---- v2 hand-out, drawn 97 x 97 mm, printed 94 x 94 mm, six on A4 ------------------------------------
+// ---- v2 hand-out, 93 x 87 mm, six on A4 ------------------------------------
 // After the print review of 23.12.2026: half the text, one strong line, three points, a 25 mm code,
 // FREE · NO ADS in a pill, screens that sell without reading. CH=hotel|cafe|event picks the channel tag.
 const CH = process.env.CH || ''; const QR2 = CH ? 'v2_' + CH : 'v2';
@@ -176,10 +179,9 @@ const v2Card = (a) => { const st = a === 'azenha', A = APPS[a], P = st ? STUDIO 
     <div class="sl">${st ? 'Four free apps, made on Madeira.' : V2[a]}</div><ul>${pts}</ul></div>
     <div class="rgt"><div class="qr">${qrSvg(a, QR2)}</div><div class="scan">Scan to download</div></div></div>
   <div class="bot">${badges('6.6mm', '1.6mm', false)}<div class="end"><b style="color:${P.link}">azenha.ai/${st ? 'apps' : a}</b>${st ? '' : `<span>${wheel(13, '#16382A').replace('width="13" height="13"', 'style="width:3mm;height:3mm"')}Azenha.AI</span>`}</div></div></div></div>`; };
-// three rows of two on A4: the 97 mm design is drawn at 94/97, so 7.5 mm stays free at top and bottom and 11 mm at the sides
-const G2 = { x: 11, y: 7.5, s: 97, k: 94 / 97 };
-const v2Sheet = (cells) => `${PRINT.replace('transform:scale(.9);transform-origin:50% 50%;', `left:${G2.x}mm;top:${G2.y}mm;transform:scale(${G2.k});transform-origin:0 0;`).replace('.sheet{position:relative;width:210mm;height:297mm;', `.sheet{position:relative;width:${2 * G2.s}mm;height:${3 * G2.s}mm;`)}
-.cut.h{width:6mm}.cut.v{height:5mm}.cell{padding:2.5mm;min-width:0;min-height:0}.card{position:relative;width:100%;height:100%;background:#fdfcf8;border:.15mm solid #c3ccc7;overflow:hidden;display:flex;flex-direction:column}
+// drawn 98.4 x 92 mm and shown at 94.5%: 93 x 87 mm in the middle of the 105 x 99 mm cell
+const v2Sheet = (cells) => `${PRINT}
+${fit(98.4, 92, 0.945)}.card{position:relative;background:#fdfcf8;border:.15mm solid #c3ccc7;overflow:hidden;display:flex;flex-direction:column}
 .band{position:relative;height:36mm;flex:none;overflow:hidden}.band.st{background:#16382A;display:flex;align-items:center;justify-content:center;gap:4mm}
 .fan{position:absolute;left:3mm;right:3mm;top:2.6mm;height:80mm;background:top center/100% auto no-repeat}.stripe{height:1.1mm;flex:none}
 .pill{position:absolute;left:4.5mm;top:33.1mm;color:#fff;font-weight:800;font-size:7.4pt;letter-spacing:.07em;padding:1.2mm 2.6mm;border-radius:5mm;box-shadow:0 0 0 .7mm #fdfcf8;white-space:nowrap}
@@ -192,7 +194,7 @@ li i{flex:none;width:1.7mm;height:1.7mm;border-radius:50%}li b{font-weight:700}.
 .qr{width:25mm;height:25mm;background:#fff;padding:1.3mm;border-radius:1.6mm;border:.15mm solid #dfe5e2}.scan{font-weight:800;font-size:8pt;white-space:nowrap}
 .bot{display:flex;justify-content:space-between;align-items:center;padding:2mm 4.5mm 3.4mm}.end{display:flex;flex-direction:column;align-items:flex-end;gap:.8mm;font-size:9.6pt}.end b{font-weight:800}
 .end span{display:flex;align-items:center;gap:1.1mm;font-weight:700;font-size:7.4pt;color:#16382A}</style>
-<div class="sheet">${cells.map(v2Card).join('')}${marks([0, G2.s, 2 * G2.s], [0, G2.s, 2 * G2.s, 3 * G2.s], 2 * G2.s, 3 * G2.s).replace(/left:-9\.5mm/g, 'left:-8.5mm').replace(/top:-13\.5mm/g, 'top:-6.3mm').replace(`top:${3 * G2.s + 3.5}mm`, `top:${3 * G2.s + 1.3}mm`).replace(`top:${3 * G2.s + 3.5}mm`, `top:${3 * G2.s + 1.3}mm`).replace(`top:${3 * G2.s + 3.5}mm`, `top:${3 * G2.s + 1.3}mm`)}</div>`;
+<div class="sheet">${cells.map(v2Card).join('')}${CUTS}</div>`;
 
 // Phone pairs, after tool/flyer_phones.py: narrow phones, each tile a section and its one line.
 // The lines are those of the live share cards (azenha.ai/<app> og image, read 20.12.2026);
@@ -235,10 +237,10 @@ const phone = (a) => { const A = APPS[a], P = A.ph;
       <div class="foot"><div class="qr">${qrSvg(a, 'flyer')}</div><div class="stores">${badge('a', '4.6mm')}${badge('g', '4.6mm')}</div></div>
       <p class="meta"><b style="color:${P.link}">azenha.ai/${a}</b></p><span class="home"></span></div></div></div>`; };
 // fold: the pair folds between the phones to 47 x 89 mm; ticks show the fold and Azenha.AI moves off it, under the right phone
-const phonePairs = (a1, a2, fold) => { const cell = `<div class="cell${fold ? ' fold' : ''}"><div class="pair">${phone(a1)}${phone(a2)}</div><p class="studio">${wheel(13, '#16382A').replace('width="13" height="13"', 'style="width:2.6mm;height:2.6mm"')}<b>Azenha.AI</b></p></div>`;
+const phonePairs = (a1, a2, fold) => { const cell = `<div class="cell${fold ? ' fold' : ''}"><div class="in"><div class="pair">${phone(a1)}${phone(a2)}</div><p class="studio">${wheel(13, '#16382A').replace('width="13" height="13"', 'style="width:2.6mm;height:2.6mm"')}<b>Azenha.AI</b></p></div></div>`;
   return `${PRINT}
-.cell{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.2mm}.pair{display:flex;justify-content:center;gap:5mm}
-.fold .studio{align-self:flex-end;margin-right:14.5mm}.fold::before,.fold::after{content:"";position:absolute;left:50%;height:2mm;border-left:.2mm dotted #55625d}.fold::before{top:.6mm}.fold::after{bottom:.6mm}
+.cell{position:relative;padding:0;display:flex;align-items:center;justify-content:center}.in{display:flex;flex-direction:column;align-items:center;gap:1.2mm;transform:scale(.94)}.pair{display:flex;justify-content:center;gap:5mm}
+.fold .studio{align-self:flex-end;margin-right:14.5mm}.fold::before,.fold::after{content:"";position:absolute;left:50%;height:2mm;border-left:.2mm dotted #55625d}.fold::before{top:3.4mm}.fold::after{bottom:3.4mm}
 .studio{display:flex;align-items:center;gap:1mm;font-size:6pt;font-weight:700;letter-spacing:.04em}
 .phone{position:relative;width:43mm;height:88mm;--r:5.5mm;--bz:1.2mm;border-radius:var(--r);padding:var(--bz)}
 .screen{width:100%;height:100%;border-radius:calc(var(--r) - var(--bz));overflow:hidden;display:flex;flex-direction:column;position:relative}
