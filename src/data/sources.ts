@@ -44,6 +44,8 @@ export const sources: Source[] = [
     description: 'Open internet measurement platform behind the speed test in Google Search; all data CC0. We aggregated its daily per-country NDT statistics into yearly download and upload speeds, 2020–2023.' },
   { name: 'APNIC Labs — IPv6 measurement', url: 'https://stats.labs.apnic.net/ipv6', status: 'live', category: 'Macro & economics', match: 'APNIC Labs',
     description: 'Ad-based measurement of how many internet users can reach sites over IPv6, millions of tests a day. We pooled the daily per-country series into yearly shares since 2014.' },
+  { name: 'GitHub Innovation Graph', url: 'https://innovationgraph.github.com/', status: 'live', category: 'Macro & economics', match: 'GitHub Innovation Graph',
+    description: 'GitHub’s own quarterly count of developer accounts by country since 2020, released into the public domain (CC0). We take each year-end count and set it against population.' },
   { name: 'Majestic Million', url: 'https://majestic.com/reports/majestic-million', status: 'live', category: 'Macro & economics', match: 'Majestic Million',
     description: 'The million websites with the most linking networks, published daily under CC BY 3.0. We count how many sit on each country’s own domain.' },
   { name: 'The Economist — Big Mac Index', url: 'https://github.com/TheEconomist/big-mac-data', status: 'live', category: 'Macro & economics', match: 'Big Mac',

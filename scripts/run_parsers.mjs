@@ -25,6 +25,9 @@ const PARSERS = [
   'parse_risk.mjs', 'parse_owid.mjs', 'parse_maddison.mjs', 'parse_eurostat.mjs',
   'parse_findex.mjs', 'parse_bigmac.mjs', 'parse_cpi.mjs', 'parse_pisa.mjs', 'parse_cbr.mjs',
   'parse_qog_originals.mjs', 'merge_cpi_latest.mjs', 'parse_vdem_media.mjs', 'parse_fiw.mjs', 'parse_unhcr.mjs', 'parse_eu_cities.mjs',
+  // Read from their producers' open endpoints since Dec 2026 (were hand-made
+  // extracts on one laptop, so the weekly run could not refresh them).
+  'parse_oecd_taxwedge.mjs', 'parse_pwt.mjs', 'parse_bis.mjs', 'parse_github.mjs',
   'parse_wb_digital.mjs', 'parse_wb_homicide.mjs', 'parse_apnic.mjs', 'parse_mlab.mjs', 'parse_majestic.mjs',
   'parse_who.mjs', 'parse_who_ghe.mjs', 'parse_cses.mjs', 'parse_afrobarometer.mjs', 'parse_iea.mjs', 'parse_lapop.mjs', 'parse_pew.mjs', 'parse_gesis_aggregates.mjs',
   // SEC EDGAR earnings releases: fetches only filings not yet in

@@ -6,6 +6,7 @@
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { ROOT, gapminderRows, REGION_4 } from './datasets.mjs';
+import { WB_REGION_FIX } from './regions.mjs';
 
 export async function countryLookup() {
   const a3a2 = JSON.parse(await readFile(join(ROOT, 'src', 'data', 'iso-alpha2.json'), 'utf8'));
@@ -56,4 +57,41 @@ export async function pool(items, n, fn) {
     while (i < items.length) { const k = i++; out[k] = await fn(items[k], k); }
   }));
   return out;
+}
+
+/** iso3 → {entity, group} in the World Bank region taxonomy the macro series
+ *  use ("Europe & Central Asia", "Americas", ...), read from the datasets
+ *  already in the repo, so a parser needs no second network call to place a
+ *  country. Names come from country-names.json. */
+// In no World Bank or IMF series we carry, so placed by hand.
+const MORE_REGIONS = { SYR: 'Middle East & North Africa', PRK: 'East Asia & Pacific', CUB: 'Americas', VEN: 'Americas', ERI: 'Sub-Saharan Africa', TWN: 'East Asia & Pacific' };
+const WB_GROUPS = new Set(['Americas', 'East Asia & Pacific', 'Europe & Central Asia', 'Middle East & North Africa', 'South Asia', 'Sub-Saharan Africa']);
+export async function repoRegions() {
+  const { readdir } = await import('node:fs/promises');
+  const dir = join(ROOT, 'src', 'data', 'macro');
+  const names = JSON.parse(await readFile(join(ROOT, 'src', 'data', 'country-names.json'), 'utf8'));
+  const group = new Map();
+  for (const f of (await readdir(dir)).filter((x) => /^(wb|imf|qog)-.*\.json$/.test(x)).sort()) {
+    for (const r of JSON.parse(await readFile(join(dir, f), 'utf8')).data ?? []) {
+      if (r.iso && WB_GROUPS.has(r.group) && !group.has(r.iso)) group.set(r.iso, r.group);
+    }
+  }
+  return {
+    has: (iso) => group.has(iso),
+    describe: (iso) => ({ entity: names[iso]?.common || iso, group: group.get(iso) || WB_REGION_FIX[iso] || MORE_REGIONS[iso] || 'Other' }),
+  };
+}
+
+/** fetch → Buffer with retries (binary downloads: zip, xlsx). */
+export async function fetchBuffer(url, tries = 4) {
+  for (let i = 1; ; i++) {
+    try {
+      const res = await fetch(url);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return Buffer.from(await res.arrayBuffer());
+    } catch (e) {
+      if (i >= tries) throw new Error(`${url}: ${e.message}`);
+      await new Promise((r) => setTimeout(r, 2000 * i));
+    }
+  }
 }

@@ -978,7 +978,7 @@ const statistics: GuideEntry[] = [
     licence: 'CC BY 4.0.',
     url: 'https://www.rug.nl/ggdc/productivity/pwt/',
     sourceUrl: ['https://www.rug.nl/ggdc/productivity/pwt/'],
-    inBullDozer: { used: true, match: ['Penn World Table'], prefixes: ['pwt'], licenceId: 'pwt', note: 'we use version 10.01' },
+    inBullDozer: { used: true, match: ['Penn World Table'], prefixes: ['pwt'], licenceId: 'pwt', note: 'we use version 11.0' },
   },
   {
     id: 'maddison', name: 'Maddison Project Database', acronym: 'MPD',

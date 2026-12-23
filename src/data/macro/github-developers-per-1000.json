@@ -1,0 +1,9342 @@
+{
+  "meta": {
+    "title": "GitHub Developers per 1,000 People",
+    "valueLabel": "GitHub developer accounts per 1,000 people",
+    "unit": "per 1,000 people",
+    "summary": "Developer accounts on GitHub, the largest code-hosting platform, for every 1,000 residents, 2020–2026. An account is placed where it is most often seen from, by IP address, on the last day of the quarter; bots and spam accounts are left out. It counts accounts, not people or professional programmers: students, hobbyists and second accounts are in, and anyone working only on other platforms is out, so countries where developers use domestic code hosts (China most of all) read low, and places that much VPN and cloud traffic passes through (Hong Kong, Singapore, the Seychelles) read far above what their own residents could account for. A year is its year-end count; 2026 stands at Q2.",
+    "method": "Developers in the year's last published quarter (GitHub Innovation Graph) divided by the IMF World Economic Outlook population of the same year, times 1,000.",
+    "changeMode": "pct",
+    "topic": "connectivity",
+    "source": "GitHub Innovation Graph",
+    "license": "CC0 1.0",
+    "url": "https://innovationgraph.github.com/",
+    "parsedAt": "2026-12-23",
+    "kind": "macro"
+  },
+  "data": [
+    {
+      "entity": "Afghanistan",
+      "group": "Asia",
+      "period": "2020",
+      "iso": "AFG",
+      "value": 0.2
+    },
+    {
+      "entity": "Afghanistan",
+      "group": "Asia",
+      "period": "2021",
+      "iso": "AFG",
+      "value": 0.3
+    },
+    {
+      "entity": "Afghanistan",
+      "group": "Asia",
+      "period": "2022",
+      "iso": "AFG",
+      "value": 0.5
+    },
+    {
+      "entity": "Afghanistan",
+      "group": "Asia",
+      "period": "2023",
+      "iso": "AFG",
+      "value": 0.6
+    },
+    {
+      "entity": "Afghanistan",
+      "group": "Asia",
+      "period": "2024",
+      "iso": "AFG",
+      "value": 0.8
+    },
+    {
+      "entity": "Afghanistan",
+      "group": "Asia",
+      "period": "2025",
+      "iso": "AFG",
+      "value": 1.2
+    },
+    {
+      "entity": "Albania",
+      "group": "Europe",
+      "period": "2020",
+      "iso": "ALB",
+      "value": 14.8
+    },
+    {
+      "entity": "Albania",
+      "group": "Europe",
+      "period": "2021",
+      "iso": "ALB",
+      "value": 18.7
+    },
+    {
+      "entity": "Albania",
+      "group": "Europe",
+      "period": "2022",
+      "iso": "ALB",
+      "value": 23.1
+    },
+    {
+      "entity": "Albania",
+      "group": "Europe",
+      "period": "2023",
+      "iso": "ALB",
+      "value": 27.1
+    },
+    {
+      "entity": "Albania",
+      "group": "Europe",
+      "period": "2024",
+      "iso": "ALB",
+      "value": 32
+    },
+    {
+      "entity": "Albania",
+      "group": "Europe",
+      "period": "2025",
+      "iso": "ALB",
+      "value": 40.3
+    },
+    {
+      "entity": "Albania",
+      "group": "Europe",
+      "period": "2026",
+      "iso": "ALB",
+      "value": 47.4
+    },
+    {
+      "entity": "Algeria",
+      "group": "Africa",
+      "period": "2020",
+      "iso": "DZA",
+      "value": 2.8
+    },
+    {
+      "entity": "Algeria",
+      "group": "Africa",
+      "period": "2021",
+      "iso": "DZA",
+      "value": 3.8
+    },
+    {
+      "entity": "Algeria",
+      "group": "Africa",
+      "period": "2022",
+      "iso": "DZA",
+      "value": 4.8
+    },
+    {
+      "entity": "Algeria",
+      "group": "Africa",
+      "period": "2023",
+      "iso": "DZA",
+      "value": 6.3
+    },
+    {
+      "entity": "Algeria",
+      "group": "Africa",
+      "period": "2024",
+      "iso": "DZA",
+      "value": 7.8
+    },
+    {
+      "entity": "Algeria",
+      "group": "Africa",
+      "period": "2025",
+      "iso": "DZA",
+      "value": 11.2
+    },
+    {
+      "entity": "Algeria",
+      "group": "Africa",
+      "period": "2026",
+      "iso": "DZA",
+      "value": 13.6
+    },
+    {
+      "entity": "Andorra",
+      "group": "Europe",
+      "period": "2020",
+      "iso": "AND",
+      "value": 17.8
+    },
+    {
+      "entity": "Andorra",
+      "group": "Europe",
+      "period": "2021",
+      "iso": "AND",
+      "value": 23.7
+    },
+    {
+      "entity": "Andorra",
+      "group": "Europe",
+      "period": "2022",
+      "iso": "AND",
+      "value": 32.1
+    },
+    {
+      "entity": "Andorra",
+      "group": "Europe",
+      "period": "2023",
+      "iso": "AND",
+      "value": 42.9
+    },
+    {
+      "entity": "Andorra",
+      "group": "Europe",
+      "period": "2024",
+      "iso": "AND",
+      "value": 54.3
+    },
+    {
+      "entity": "Andorra",
+      "group": "Europe",
+      "period": "2025",
+      "iso": "AND",
+      "value": 74.1
+    },
+    {
+      "entity": "Andorra",
+      "group": "Europe",
+      "period": "2026",
+      "iso": "AND",
+      "value": 92.6
+    },
+    {
+      "entity": "Angola",
+      "group": "Africa",
+      "period": "2020",
+      "iso": "AGO",
+      "value": 0.3
+    },
+    {
+      "entity": "Angola",
+      "group": "Africa",
+      "period": "2021",
+      "iso": "AGO",
+      "value": 0.4
+    },
+    {
+      "entity": "Angola",
+      "group": "Africa",
+      "period": "2022",
+      "iso": "AGO",
+      "value": 0.6
+    },
+    {
+      "entity": "Angola",
+      "group": "Africa",
+      "period": "2023",
+      "iso": "AGO",
+      "value": 0.8
+    },
+    {
+      "entity": "Angola",
+      "group": "Africa",
+      "period": "2024",
+      "iso": "AGO",
+      "value": 1.1
+    },
+    {
+      "entity": "Angola",
+      "group": "Africa",
+      "period": "2025",
+      "iso": "AGO",
+      "value": 1.8
+    },
+    {
+      "entity": "Angola",
+      "group": "Africa",
+      "period": "2026",
+      "iso": "AGO",
+      "value": 2.3
+    },
+    {
+      "entity": "Antigua and Barbuda",
+      "group": "Americas",
+      "period": "2020",
+      "iso": "ATG",
+      "value": 6.8
+    },
+    {
+      "entity": "Antigua and Barbuda",
+      "group": "Americas",
+      "period": "2021",
+      "iso": "ATG",
+      "value": 8.9
+    },
+    {
+      "entity": "Antigua and Barbuda",
+      "group": "Americas",
+      "period": "2022",
+      "iso": "ATG",
+      "value": 12.4
+    },
+    {
+      "entity": "Antigua and Barbuda",
+      "group": "Americas",
+      "period": "2023",
+      "iso": "ATG",
+      "value": 14.5
+    },
+    {
+      "entity": "Antigua and Barbuda",
+      "group": "Americas",
+      "period": "2024",
+      "iso": "ATG",
+      "value": 17.7
+    },
+    {
+      "entity": "Antigua and Barbuda",
+      "group": "Americas",
+      "period": "2025",
+      "iso": "ATG",
+      "value": 22.4
+    },
+    {
+      "entity": "Antigua and Barbuda",
+      "group": "Americas",
+      "period": "2026",
+      "iso": "ATG",
+      "value": 26.7
+    },
+    {
+      "entity": "Argentina",
+      "group": "Americas",
+      "period": "2020",
+      "iso": "ARG",
+      "value": 8.5
+    },
+    {
+      "entity": "Argentina",
+      "group": "Americas",
+      "period": "2021",
+      "iso": "ARG",
+      "value": 11.5
+    },
+    {
+      "entity": "Argentina",
+      "group": "Americas",
+      "period": "2022",
+      "iso": "ARG",
+      "value": 16
+    },
+    {
+      "entity": "Argentina",
+      "group": "Americas",
+      "period": "2023",
+      "iso": "ARG",
+      "value": 20.8
+    },
+    {
+      "entity": "Argentina",
+      "group": "Americas",
+      "period": "2024",
+      "iso": "ARG",
+      "value": 24.9
+    },
+    {
+      "entity": "Argentina",
+      "group": "Americas",
+      "period": "2025",
+      "iso": "ARG",
+      "value": 31.3
+    },
+    {
+      "entity": "Argentina",
+      "group": "Americas",
+      "period": "2026",
+      "iso": "ARG",
+      "value": 36.7
+    },
+    {
+      "entity": "Armenia",
+      "group": "Europe",
+      "period": "2020",
+      "iso": "ARM",
+      "value": 13.3
+    },
+    {
+      "entity": "Armenia",
+      "group": "Europe",
+      "period": "2021",
+      "iso": "ARM",
+      "value": 17.6
+    },
+    {
+      "entity": "Armenia",
+      "group": "Europe",
+      "period": "2022",
+      "iso": "ARM",
+      "value": 25.4
+    },
+    {
+      "entity": "Armenia",
+      "group": "Europe",
+      "period": "2023",
+      "iso": "ARM",
+      "value": 30.8
+    },
+    {
+      "entity": "Armenia",
+      "group": "Europe",
+      "period": "2024",
+      "iso": "ARM",
+      "value": 35.2
+    },
+    {
+      "entity": "Armenia",
+      "group": "Europe",
+      "period": "2025",
+      "iso": "ARM",
+      "value": 42.7
+    },
+    {
+      "entity": "Armenia",
+      "group": "Europe",
+      "period": "2026",
+      "iso": "ARM",
+      "value": 49
+    },
+    {
+      "entity": "Aruba",
+      "group": "Americas",
+      "period": "2020",
+      "iso": "ABW",
+      "value": 12
+    },
+    {
+      "entity": "Aruba",
+      "group": "Americas",
+      "period": "2021",
+      "iso": "ABW",
+      "value": 15.2
+    },
+    {
+      "entity": "Aruba",
+      "group": "Americas",
+      "period": "2022",
+      "iso": "ABW",
+      "value": 18
+    },
+    {
+      "entity": "Aruba",
+      "group": "Americas",
+      "period": "2023",
+      "iso": "ABW",
+      "value": 21.6
+    },
+    {
+      "entity": "Aruba",
+      "group": "Americas",
+      "period": "2024",
+      "iso": "ABW",
+      "value": 25.9
+    },
+    {
+      "entity": "Aruba",
+      "group": "Americas",
+      "period": "2025",
+      "iso": "ABW",
+      "value": 32.8
+    },
+    {
+      "entity": "Aruba",
+      "group": "Americas",
+      "period": "2026",
+      "iso": "ABW",
+      "value": 39.4
+    },
+    {
+      "entity": "Australia",
+      "group": "Asia",
+      "period": "2020",
+      "iso": "AUS",
+      "value": 32.1
+    },
+    {
+      "entity": "Australia",
+      "group": "Asia",
+      "period": "2021",
+      "iso": "AUS",
+      "value": 39.1
+    },
+    {
+      "entity": "Australia",
+      "group": "Asia",
+      "period": "2022",
+      "iso": "AUS",
+      "value": 46.8
+    },
+    {
+      "entity": "Australia",
+      "group": "Asia",
+      "period": "2023",
+      "iso": "AUS",
+      "value": 55.6
+    },
+    {
+      "entity": "Australia",
+      "group": "Asia",
+      "period": "2024",
+      "iso": "AUS",
+      "value": 65.2
+    },
+    {
+      "entity": "Australia",
+      "group": "Asia",
+      "period": "2025",
+      "iso": "AUS",
+      "value": 80
+    },
+    {
+      "entity": "Australia",
+      "group": "Asia",
+      "period": "2026",
+      "iso": "AUS",
+      "value": 91.6
+    },
+    {
+      "entity": "Austria",
+      "group": "Europe",
+      "period": "2020",
+      "iso": "AUT",
+      "value": 20.4
+    },
+    {
+      "entity": "Austria",
+      "group": "Europe",
+      "period": "2021",
+      "iso": "AUT",
+      "value": 25.4
+    },
+    {
+      "entity": "Austria",
+      "group": "Europe",
+      "period": "2022",
+      "iso": "AUT",
+      "value": 31.6
+    },
+    {
+      "entity": "Austria",
+      "group": "Europe",
+      "period": "2023",
+      "iso": "AUT",
+      "value": 38.5
+    },
+    {
+      "entity": "Austria",
+      "group": "Europe",
+      "period": "2024",
+      "iso": "AUT",
+      "value": 46.8
+    },
+    {
+      "entity": "Austria",
+      "group": "Europe",
+      "period": "2025",
+      "iso": "AUT",
+      "value": 61
+    },
+    {
+      "entity": "Austria",
+      "group": "Europe",
+      "period": "2026",
+      "iso": "AUT",
+      "value": 72.1
+    },
+    {
+      "entity": "Azerbaijan",
+      "group": "Europe",
+      "period": "2020",
+      "iso": "AZE",
+      "value": 3.8
+    },
+    {
+      "entity": "Azerbaijan",
+      "group": "Europe",
+      "period": "2021",
+      "iso": "AZE",
+      "value": 5.4
+    },
+    {
+      "entity": "Azerbaijan",
+      "group": "Europe",
+      "period": "2022",
+      "iso": "AZE",
+      "value": 7.7
+    },
+    {
+      "entity": "Azerbaijan",
+      "group": "Europe",
+      "period": "2023",
+      "iso": "AZE",
+      "value": 10.2
+    },
+    {
+      "entity": "Azerbaijan",
+      "group": "Europe",
+      "period": "2024",
+      "iso": "AZE",
+      "value": 12.4
+    },
+    {
+      "entity": "Azerbaijan",
+      "group": "Europe",
+      "period": "2025",
+      "iso": "AZE",
+      "value": 17
+    },
+    {
+      "entity": "Azerbaijan",
+      "group": "Europe",
+      "period": "2026",
+      "iso": "AZE",
+      "value": 20.4
+    },
+    {
+      "entity": "Bahamas",
+      "group": "Americas",
+      "period": "2020",
+      "iso": "BHS",
+      "value": 9.4
+    },
+    {
+      "entity": "Bahamas",
+      "group": "Americas",
+      "period": "2021",
+      "iso": "BHS",
+      "value": 12.4
+    },
+    {
+      "entity": "Bahamas",
+      "group": "Americas",
+      "period": "2022",
+      "iso": "BHS",
+      "value": 15.4
+    },
+    {
+      "entity": "Bahamas",
+      "group": "Americas",
+      "period": "2023",
+      "iso": "BHS",
+      "value": 17.8
+    },
+    {
+      "entity": "Bahamas",
+      "group": "Americas",
+      "period": "2024",
+      "iso": "BHS",
+      "value": 20.8
+    },
+    {
+      "entity": "Bahamas",
+      "group": "Americas",
+      "period": "2025",
+      "iso": "BHS",
+      "value": 25
+    },
+    {
+      "entity": "Bahamas",
+      "group": "Americas",
+      "period": "2026",
+      "iso": "BHS",
+      "value": 29.5
+    },
+    {
+      "entity": "Bahrain",
+      "group": "Asia",
+      "period": "2020",
+      "iso": "BHR",
+      "value": 9.2
+    },
+    {
+      "entity": "Bahrain",
+      "group": "Asia",
+      "period": "2021",
+      "iso": "BHR",
+      "value": 12.7
+    },
+    {
+      "entity": "Bahrain",
+      "group": "Asia",
+      "period": "2022",
+      "iso": "BHR",
+      "value": 16.4
+    },
+    {
+      "entity": "Bahrain",
+      "group": "Asia",
+      "period": "2023",
+      "iso": "BHR",
+      "value": 21.1
+    },
+    {
+      "entity": "Bahrain",
+      "group": "Asia",
+      "period": "2024",
+      "iso": "BHR",
+      "value": 25.8
+    },
+    {
+      "entity": "Bahrain",
+      "group": "Asia",
+      "period": "2025",
+      "iso": "BHR",
+      "value": 35.8
+    },
+    {
+      "entity": "Bahrain",
+      "group": "Asia",
+      "period": "2026",
+      "iso": "BHR",
+      "value": 41.8
+    },
+    {
+      "entity": "Bangladesh",
+      "group": "Asia",
+      "period": "2020",
+      "iso": "BGD",
+      "value": 1.9
+    },
+    {
+      "entity": "Bangladesh",
+      "group": "Asia",
+      "period": "2021",
+      "iso": "BGD",
+      "value": 2.8
+    },
+    {
+      "entity": "Bangladesh",
+      "group": "Asia",
+      "period": "2022",
+      "iso": "BGD",
+      "value": 3.7
+    },
+    {
+      "entity": "Bangladesh",
+      "group": "Asia",
+      "period": "2023",
+      "iso": "BGD",
+      "value": 6.3
+    },
+    {
+      "entity": "Bangladesh",
+      "group": "Asia",
+      "period": "2024",
+      "iso": "BGD",
+      "value": 7.7
+    },
+    {
+      "entity": "Bangladesh",
+      "group": "Asia",
+      "period": "2025",
+      "iso": "BGD",
+      "value": 10.1
+    },
+    {
+      "entity": "Bangladesh",
+      "group": "Asia",
+      "period": "2026",
+      "iso": "BGD",
+      "value": 11.6
+    },
+    {
+      "entity": "Barbados",
+      "group": "Americas",
+      "period": "2020",
+      "iso": "BRB",
+      "value": 13.8
+    },
+    {
+      "entity": "Barbados",
+      "group": "Americas",
+      "period": "2021",
+      "iso": "BRB",
+      "value": 17.2
+    },
+    {
+      "entity": "Barbados",
+      "group": "Americas",
+      "period": "2022",
+      "iso": "BRB",
+      "value": 20.8
+    },
+    {
+      "entity": "Barbados",
+      "group": "Americas",
+      "period": "2023",
+      "iso": "BRB",
+      "value": 24
+    },
+    {
+      "entity": "Barbados",
+      "group": "Americas",
+      "period": "2024",
+      "iso": "BRB",
+      "value": 28.3
+    },
+    {
+      "entity": "Barbados",
+      "group": "Americas",
+      "period": "2025",
+      "iso": "BRB",
+      "value": 34.2
+    },
+    {
+      "entity": "Barbados",
+      "group": "Americas",
+      "period": "2026",
+      "iso": "BRB",
+      "value": 40.2
+    },
+    {
+      "entity": "Belarus",
+      "group": "Europe",
+      "period": "2020",
+      "iso": "BLR",
+      "value": 19.3
+    },
+    {
+      "entity": "Belarus",
+      "group": "Europe",
+      "period": "2021",
+      "iso": "BLR",
+      "value": 24.8
+    },
+    {
+      "entity": "Belarus",
+      "group": "Europe",
+      "period": "2022",
+      "iso": "BLR",
+      "value": 29.6
+    },
+    {
+      "entity": "Belarus",
+      "group": "Europe",
+      "period": "2023",
+      "iso": "BLR",
+      "value": 33.4
+    },
+    {
+      "entity": "Belarus",
+      "group": "Europe",
+      "period": "2024",
+      "iso": "BLR",
+      "value": 37.4
+    },
+    {
+      "entity": "Belarus",
+      "group": "Europe",
+      "period": "2025",
+      "iso": "BLR",
+      "value": 43
+    },
+    {
+      "entity": "Belarus",
+      "group": "Europe",
+      "period": "2026",
+      "iso": "BLR",
+      "value": 47
+    },
+    {
+      "entity": "Belgium",
+      "group": "Europe",
+      "period": "2020",
+      "iso": "BEL",
+      "value": 23
+    },
+    {
+      "entity": "Belgium",
+      "group": "Europe",
+      "period": "2021",
+      "iso": "BEL",
+      "value": 28.2
+    },
+    {
+      "entity": "Belgium",
+      "group": "Europe",
+      "period": "2022",
+      "iso": "BEL",
+      "value": 34.2
+    },
+    {
+      "entity": "Belgium",
+      "group": "Europe",
+      "period": "2023",
+      "iso": "BEL",
+      "value": 40.6
+    },
+    {
+      "entity": "Belgium",
+      "group": "Europe",
+      "period": "2024",
+      "iso": "BEL",
+      "value": 47.5
+    },
+    {
+      "entity": "Belgium",
+      "group": "Europe",
+      "period": "2025",
+      "iso": "BEL",
+      "value": 58.6
+    },
+    {
+      "entity": "Belgium",
+      "group": "Europe",
+      "period": "2026",
+      "iso": "BEL",
+      "value": 67.6
+    },
+    {
+      "entity": "Belize",
+      "group": "Americas",
+      "period": "2020",
+      "iso": "BLZ",
+      "value": 6.3
+    },
+    {
+      "entity": "Belize",
+      "group": "Americas",
+      "period": "2021",
+      "iso": "BLZ",
+      "value": 8.6
+    },
+    {
+      "entity": "Belize",
+      "group": "Americas",
+      "period": "2022",
+      "iso": "BLZ",
+      "value": 10.9
+    },
+    {
+      "entity": "Belize",
+      "group": "Americas",
+      "period": "2023",
+      "iso": "BLZ",
+      "value": 13.7
+    },
+    {
+      "entity": "Belize",
+      "group": "Americas",
+      "period": "2024",
+      "iso": "BLZ",
+      "value": 16.5
+    },
+    {
+      "entity": "Belize",
+      "group": "Americas",
+      "period": "2025",
+      "iso": "BLZ",
+      "value": 21.3
+    },
+    {
+      "entity": "Belize",
+      "group": "Americas",
+      "period": "2026",
+      "iso": "BLZ",
+      "value": 24.6
+    },
+    {
+      "entity": "Benin",
+      "group": "Africa",
+      "period": "2020",
+      "iso": "BEN",
+      "value": 0.7
+    },
+    {
+      "entity": "Benin",
+      "group": "Africa",
+      "period": "2021",
+      "iso": "BEN",
+      "value": 1.2
+    },
+    {
+      "entity": "Benin",
+      "group": "Africa",
+      "period": "2022",
+      "iso": "BEN",
+      "value": 1.6
+    },
+    {
+      "entity": "Benin",
+      "group": "Africa",
+      "period": "2023",
+      "iso": "BEN",
+      "value": 2.1
+    },
+    {
+      "entity": "Benin",
+      "group": "Africa",
+      "period": "2024",
+      "iso": "BEN",
+      "value": 2.7
+    },
+    {
+      "entity": "Benin",
+      "group": "Africa",
+      "period": "2025",
+      "iso": "BEN",
+      "value": 4
+    },
+    {
+      "entity": "Benin",
+      "group": "Africa",
+      "period": "2026",
+      "iso": "BEN",
+      "value": 5
+    },
+    {
+      "entity": "Bhutan",
+      "group": "Asia",
+      "period": "2020",
+      "iso": "BTN",
+      "value": 3.5
+    },
+    {
+      "entity": "Bhutan",
+      "group": "Asia",
+      "period": "2021",
+      "iso": "BTN",
+      "value": 5.1
+    },
+    {
+      "entity": "Bhutan",
+      "group": "Asia",
+      "period": "2022",
+      "iso": "BTN",
+      "value": 6.8
+    },
+    {
+      "entity": "Bhutan",
+      "group": "Asia",
+      "period": "2023",
+      "iso": "BTN",
+      "value": 9.2
+    },
+    {
+      "entity": "Bhutan",
+      "group": "Asia",
+      "period": "2024",
+      "iso": "BTN",
+      "value": 12.2
+    },
+    {
+      "entity": "Bhutan",
+      "group": "Asia",
+      "period": "2025",
+      "iso": "BTN",
+      "value": 16.8
+    },
+    {
+      "entity": "Bhutan",
+      "group": "Asia",
+      "period": "2026",
+      "iso": "BTN",
+      "value": 20.8
+    },
+    {
+      "entity": "Bolivia",
+      "group": "Americas",
+      "period": "2020",
+      "iso": "BOL",
+      "value": 4.2
+    },
+    {
+      "entity": "Bolivia",
+      "group": "Americas",
+      "period": "2021",
+      "iso": "BOL",
+      "value": 5.4
+    },
+    {
+      "entity": "Bolivia",
+      "group": "Americas",
+      "period": "2022",
+      "iso": "BOL",
+      "value": 7
+    },
+    {
+      "entity": "Bolivia",
+      "group": "Americas",
+      "period": "2023",
+      "iso": "BOL",
+      "value": 9.3
+    },
+    {
+      "entity": "Bolivia",
+      "group": "Americas",
+      "period": "2024",
+      "iso": "BOL",
+      "value": 11.7
+    },
+    {
+      "entity": "Bolivia",
+      "group": "Americas",
+      "period": "2025",
+      "iso": "BOL",
+      "value": 16.3
+    },
+    {
+      "entity": "Bolivia",
+      "group": "Americas",
+      "period": "2026",
+      "iso": "BOL",
+      "value": 19.4
+    },
+    {
+      "entity": "Bosnia and Herzegovina",
+      "group": "Europe",
+      "period": "2020",
+      "iso": "BIH",
+      "value": 10.3
+    },
+    {
+      "entity": "Bosnia and Herzegovina",
+      "group": "Europe",
+      "period": "2021",
+      "iso": "BIH",
+      "value": 13.1
+    },
+    {
+      "entity": "Bosnia and Herzegovina",
+      "group": "Europe",
+      "period": "2022",
+      "iso": "BIH",
+      "value": 16.2
+    },
+    {
+      "entity": "Bosnia and Herzegovina",
+      "group": "Europe",
+      "period": "2023",
+      "iso": "BIH",
+      "value": 19.4
+    },
+    {
+      "entity": "Bosnia and Herzegovina",
+      "group": "Europe",
+      "period": "2024",
+      "iso": "BIH",
+      "value": 22.4
+    },
+    {
+      "entity": "Bosnia and Herzegovina",
+      "group": "Europe",
+      "period": "2025",
+      "iso": "BIH",
+      "value": 27.1
+    },
+    {
+      "entity": "Bosnia and Herzegovina",
+      "group": "Europe",
+      "period": "2026",
+      "iso": "BIH",
+      "value": 30.6
+    },
+    {
+      "entity": "Botswana",
+      "group": "Africa",
+      "period": "2020",
+      "iso": "BWA",
+      "value": 2.5
+    },
+    {
+      "entity": "Botswana",
+      "group": "Africa",
+      "period": "2021",
+      "iso": "BWA",
+      "value": 3.3
+    },
+    {
+      "entity": "Botswana",
+      "group": "Africa",
+      "period": "2022",
+      "iso": "BWA",
+      "value": 4.2
+    },
+    {
+      "entity": "Botswana",
+      "group": "Africa",
+      "period": "2023",
+      "iso": "BWA",
+      "value": 5.4
+    },
+    {
+      "entity": "Botswana",
+      "group": "Africa",
+      "period": "2024",
+      "iso": "BWA",
+      "value": 6.8
+    },
+    {
+      "entity": "Botswana",
+      "group": "Africa",
+      "period": "2025",
+      "iso": "BWA",
+      "value": 10.5
+    },
+    {
+      "entity": "Botswana",
+      "group": "Africa",
+      "period": "2026",
+      "iso": "BWA",
+      "value": 13.2
+    },
+    {
+      "entity": "Brazil",
+      "group": "Americas",
+      "period": "2020",
+      "iso": "BRA",
+      "value": 8.7
+    },
+    {
+      "entity": "Brazil",
+      "group": "Americas",
+      "period": "2021",
+      "iso": "BRA",
+      "value": 12.1
+    },
+    {
+      "entity": "Brazil",
+      "group": "Americas",
+      "period": "2022",
+      "iso": "BRA",
+      "value": 16.6
+    },
+    {
+      "entity": "Brazil",
+      "group": "Americas",
+      "period": "2023",
+      "iso": "BRA",
+      "value": 21.4
+    },
+    {
+      "entity": "Brazil",
+      "group": "Americas",
+      "period": "2024",
+      "iso": "BRA",
+      "value": 27.1
+    },
+    {
+      "entity": "Brazil",
+      "group": "Americas",
+      "period": "2025",
+      "iso": "BRA",
+      "value": 35.9
+    },
+    {
+      "entity": "Brazil",
+      "group": "Americas",
+      "period": "2026",
+      "iso": "BRA",
+      "value": 42.5
+    },
+    {
+      "entity": "Brunei",
+      "group": "Asia",
+      "period": "2020",
+      "iso": "BRN",
+      "value": 11.5
+    },
+    {
+      "entity": "Brunei",
+      "group": "Asia",
+      "period": "2021",
+      "iso": "BRN",
+      "value": 15.5
+    },
+    {
+      "entity": "Brunei",
+      "group": "Asia",
+      "period": "2022",
+      "iso": "BRN",
+      "value": 19.2
+    },
+    {
+      "entity": "Brunei",
+      "group": "Asia",
+      "period": "2023",
+      "iso": "BRN",
+      "value": 23.4
+    },
+    {
+      "entity": "Brunei",
+      "group": "Asia",
+      "period": "2024",
+      "iso": "BRN",
+      "value": 28
+    },
+    {
+      "entity": "Brunei",
+      "group": "Asia",
+      "period": "2025",
+      "iso": "BRN",
+      "value": 35.8
+    },
+    {
+      "entity": "Brunei",
+      "group": "Asia",
+      "period": "2026",
+      "iso": "BRN",
+      "value": 40.7
+    },
+    {
+      "entity": "Bulgaria",
+      "group": "Europe",
+      "period": "2020",
+      "iso": "BGR",
+      "value": 18.2
+    },
+    {
+      "entity": "Bulgaria",
+      "group": "Europe",
+      "period": "2021",
+      "iso": "BGR",
+      "value": 22.6
+    },
+    {
+      "entity": "Bulgaria",
+      "group": "Europe",
+      "period": "2022",
+      "iso": "BGR",
+      "value": 29.6
+    },
+    {
+      "entity": "Bulgaria",
+      "group": "Europe",
+      "period": "2023",
+      "iso": "BGR",
+      "value": 35.9
+    },
+    {
+      "entity": "Bulgaria",
+      "group": "Europe",
+      "period": "2024",
+      "iso": "BGR",
+      "value": 41.6
+    },
+    {
+      "entity": "Bulgaria",
+      "group": "Europe",
+      "period": "2025",
+      "iso": "BGR",
+      "value": 52.5
+    },
+    {
+      "entity": "Bulgaria",
+      "group": "Europe",
+      "period": "2026",
+      "iso": "BGR",
+      "value": 60.3
+    },
+    {
+      "entity": "Burkina Faso",
+      "group": "Africa",
+      "period": "2020",
+      "iso": "BFA",
+      "value": 0.2
+    },
+    {
+      "entity": "Burkina Faso",
+      "group": "Africa",
+      "period": "2021",
+      "iso": "BFA",
+      "value": 0.3
+    },
+    {
+      "entity": "Burkina Faso",
+      "group": "Africa",
+      "period": "2022",
+      "iso": "BFA",
+      "value": 0.4
+    },
+    {
+      "entity": "Burkina Faso",
+      "group": "Africa",
+      "period": "2023",
+      "iso": "BFA",
+      "value": 0.6
+    },
+    {
+      "entity": "Burkina Faso",
+      "group": "Africa",
+      "period": "2024",
+      "iso": "BFA",
+      "value": 0.7
+    },
+    {
+      "entity": "Burkina Faso",
+      "group": "Africa",
+      "period": "2025",
+      "iso": "BFA",
+      "value": 1.2
+    },
+    {
+      "entity": "Burkina Faso",
+      "group": "Africa",
+      "period": "2026",
+      "iso": "BFA",
+      "value": 1.6
+    },
+    {
+      "entity": "Burundi",
+      "group": "Africa",
+      "period": "2020",
+      "iso": "BDI",
+      "value": 0.1
+    },
+    {
+      "entity": "Burundi",
+      "group": "Africa",
+      "period": "2021",
+      "iso": "BDI",
+      "value": 0.2
+    },
+    {
+      "entity": "Burundi",
+      "group": "Africa",
+      "period": "2022",
+      "iso": "BDI",
+      "value": 0.2
+    },
+    {
+      "entity": "Burundi",
+      "group": "Africa",
+      "period": "2023",
+      "iso": "BDI",
+      "value": 0.3
+    },
+    {
+      "entity": "Burundi",
+      "group": "Africa",
+      "period": "2024",
+      "iso": "BDI",
+      "value": 0.4
+    },
+    {
+      "entity": "Burundi",
+      "group": "Africa",
+      "period": "2025",
+      "iso": "BDI",
+      "value": 0.6
+    },
+    {
+      "entity": "Burundi",
+      "group": "Africa",
+      "period": "2026",
+      "iso": "BDI",
+      "value": 0.7
+    },
+    {
+      "entity": "Cambodia",
+      "group": "Asia",
+      "period": "2020",
+      "iso": "KHM",
+      "value": 2.4
+    },
+    {
+      "entity": "Cambodia",
+      "group": "Asia",
+      "period": "2021",
+      "iso": "KHM",
+      "value": 3.1
+    },
+    {
+      "entity": "Cambodia",
+      "group": "Asia",
+      "period": "2022",
+      "iso": "KHM",
+      "value": 4.2
+    },
+    {
+      "entity": "Cambodia",
+      "group": "Asia",
+      "period": "2023",
+      "iso": "KHM",
+      "value": 5.9
+    },
+    {
+      "entity": "Cambodia",
+      "group": "Asia",
+      "period": "2024",
+      "iso": "KHM",
+      "value": 7.6
+    },
+    {
+      "entity": "Cambodia",
+      "group": "Asia",
+      "period": "2025",
+      "iso": "KHM",
+      "value": 11.7
+    },
+    {
+      "entity": "Cambodia",
+      "group": "Asia",
+      "period": "2026",
+      "iso": "KHM",
+      "value": 14.5
+    },
+    {
+      "entity": "Cameroon",
+      "group": "Africa",
+      "period": "2020",
+      "iso": "CMR",
+      "value": 0.9
+    },
+    {
+      "entity": "Cameroon",
+      "group": "Africa",
+      "period": "2021",
+      "iso": "CMR",
+      "value": 1.3
+    },
+    {
+      "entity": "Cameroon",
+      "group": "Africa",
+      "period": "2022",
+      "iso": "CMR",
+      "value": 1.7
+    },
+    {
+      "entity": "Cameroon",
+      "group": "Africa",
+      "period": "2023",
+      "iso": "CMR",
+      "value": 2.2
+    },
+    {
+      "entity": "Cameroon",
+      "group": "Africa",
+      "period": "2024",
+      "iso": "CMR",
+      "value": 2.8
+    },
+    {
+      "entity": "Cameroon",
+      "group": "Africa",
+      "period": "2025",
+      "iso": "CMR",
+      "value": 4.2
+    },
+    {
+      "entity": "Cameroon",
+      "group": "Africa",
+      "period": "2026",
+      "iso": "CMR",
+      "value": 5.1
+    },
+    {
+      "entity": "Canada",
+      "group": "Americas",
+      "period": "2020",
+      "iso": "CAN",
+      "value": 36.4
+    },
+    {
+      "entity": "Canada",
+      "group": "Americas",
+      "period": "2021",
+      "iso": "CAN",
+      "value": 45
+    },
+    {
+      "entity": "Canada",
+      "group": "Americas",
+      "period": "2022",
+      "iso": "CAN",
+      "value": 55
+    },
+    {
+      "entity": "Canada",
+      "group": "Americas",
+      "period": "2023",
+      "iso": "CAN",
+      "value": 65
+    },
+    {
+      "entity": "Canada",
+      "group": "Americas",
+      "period": "2024",
+      "iso": "CAN",
+      "value": 74.5
+    },
+    {
+      "entity": "Canada",
+      "group": "Americas",
+      "period": "2025",
+      "iso": "CAN",
+      "value": 90
+    },
+    {
+      "entity": "Canada",
+      "group": "Americas",
+      "period": "2026",
+      "iso": "CAN",
+      "value": 103
+    },
+    {
+      "entity": "Cape Verde",
+      "group": "Africa",
+      "period": "2020",
+      "iso": "CPV",
+      "value": 3.8
+    },
+    {
+      "entity": "Cape Verde",
+      "group": "Africa",
+      "period": "2021",
+      "iso": "CPV",
+      "value": 5
+    },
+    {
+      "entity": "Cape Verde",
+      "group": "Africa",
+      "period": "2022",
+      "iso": "CPV",
+      "value": 6.3
+    },
+    {
+      "entity": "Cape Verde",
+      "group": "Africa",
+      "period": "2023",
+      "iso": "CPV",
+      "value": 7.8
+    },
+    {
+      "entity": "Cape Verde",
+      "group": "Africa",
+      "period": "2024",
+      "iso": "CPV",
+      "value": 10.5
+    },
+    {
+      "entity": "Cape Verde",
+      "group": "Africa",
+      "period": "2025",
+      "iso": "CPV",
+      "value": 13.3
+    },
+    {
+      "entity": "Cape Verde",
+      "group": "Africa",
+      "period": "2026",
+      "iso": "CPV",
+      "value": 16.1
+    },
+    {
+      "entity": "Central African Republic",
+      "group": "Africa",
+      "period": "2020",
+      "iso": "CAF",
+      "value": 0
+    },
+    {
+      "entity": "Central African Republic",
+      "group": "Africa",
+      "period": "2021",
+      "iso": "CAF",
+      "value": 0
+    },
+    {
+      "entity": "Central African Republic",
+      "group": "Africa",
+      "period": "2022",
+      "iso": "CAF",
+      "value": 0.1
+    },
+    {
+      "entity": "Central African Republic",
+      "group": "Africa",
+      "period": "2023",
+      "iso": "CAF",
+      "value": 0.1
+    },
+    {
+      "entity": "Central African Republic",
+      "group": "Africa",
+      "period": "2024",
+      "iso": "CAF",
+      "value": 0.1
+    },
+    {
+      "entity": "Central African Republic",
+      "group": "Africa",
+      "period": "2025",
+      "iso": "CAF",
+      "value": 0.1
+    },
+    {
+      "entity": "Central African Republic",
+      "group": "Africa",
+      "period": "2026",
+      "iso": "CAF",
+      "value": 0.2
+    },
+    {
+      "entity": "Chad",
+      "group": "Africa",
+      "period": "2020",
+      "iso": "TCD",
+      "value": 0
+    },
+    {
+      "entity": "Chad",
+      "group": "Africa",
+      "period": "2021",
+      "iso": "TCD",
+      "value": 0
+    },
+    {
+      "entity": "Chad",
+      "group": "Africa",
+      "period": "2022",
+      "iso": "TCD",
+      "value": 0.1
+    },
+    {
+      "entity": "Chad",
+      "group": "Africa",
+      "period": "2023",
+      "iso": "TCD",
+      "value": 0.1
+    },
+    {
+      "entity": "Chad",
+      "group": "Africa",
+      "period": "2024",
+      "iso": "TCD",
+      "value": 0.2
+    },
+    {
+      "entity": "Chad",
+      "group": "Africa",
+      "period": "2025",
+      "iso": "TCD",
+      "value": 0.3
+    },
+    {
+      "entity": "Chad",
+      "group": "Africa",
+      "period": "2026",
+      "iso": "TCD",
+      "value": 0.4
+    },
+    {
+      "entity": "Chile",
+      "group": "Americas",
+      "period": "2020",
+      "iso": "CHL",
+      "value": 11.4
+    },
+    {
+      "entity": "Chile",
+      "group": "Americas",
+      "period": "2021",
+      "iso": "CHL",
+      "value": 14.8
+    },
+    {
+      "entity": "Chile",
+      "group": "Americas",
+      "period": "2022",
+      "iso": "CHL",
+      "value": 18.6
+    },
+    {
+      "entity": "Chile",
+      "group": "Americas",
+      "period": "2023",
+      "iso": "CHL",
+      "value": 23.3
+    },
+    {
+      "entity": "Chile",
+      "group": "Americas",
+      "period": "2024",
+      "iso": "CHL",
+      "value": 28.6
+    },
+    {
+      "entity": "Chile",
+      "group": "Americas",
+      "period": "2025",
+      "iso": "CHL",
+      "value": 37.3
+    },
+    {
+      "entity": "Chile",
+      "group": "Americas",
+      "period": "2026",
+      "iso": "CHL",
+      "value": 44.9
+    },
+    {
+      "entity": "China",
+      "group": "Asia",
+      "period": "2020",
+      "iso": "CHN",
+      "value": 4.9
+    },
+    {
+      "entity": "China",
+      "group": "Asia",
+      "period": "2021",
+      "iso": "CHN",
+      "value": 5.5
+    },
+    {
+      "entity": "China",
+      "group": "Asia",
+      "period": "2022",
+      "iso": "CHN",
+      "value": 6.1
+    },
+    {
+      "entity": "China",
+      "group": "Asia",
+      "period": "2023",
+      "iso": "CHN",
+      "value": 6.6
+    },
+    {
+      "entity": "China",
+      "group": "Asia",
+      "period": "2024",
+      "iso": "CHN",
+      "value": 7.2
+    },
+    {
+      "entity": "China",
+      "group": "Asia",
+      "period": "2025",
+      "iso": "CHN",
+      "value": 7.9
+    },
+    {
+      "entity": "China",
+      "group": "Asia",
+      "period": "2026",
+      "iso": "CHN",
+      "value": 8.4
+    },
+    {
+      "entity": "Colombia",
+      "group": "Americas",
+      "period": "2020",
+      "iso": "COL",
+      "value": 7.7
+    },
+    {
+      "entity": "Colombia",
+      "group": "Americas",
+      "period": "2021",
+      "iso": "COL",
+      "value": 10.4
+    },
+    {
+      "entity": "Colombia",
+      "group": "Americas",
+      "period": "2022",
+      "iso": "COL",
+      "value": 13.7
+    },
+    {
+      "entity": "Colombia",
+      "group": "Americas",
+      "period": "2023",
+      "iso": "COL",
+      "value": 17.6
+    },
+    {
+      "entity": "Colombia",
+      "group": "Americas",
+      "period": "2024",
+      "iso": "COL",
+      "value": 21.8
+    },
+    {
+      "entity": "Colombia",
+      "group": "Americas",
+      "period": "2025",
+      "iso": "COL",
+      "value": 29
+    },
+    {
+      "entity": "Colombia",
+      "group": "Americas",
+      "period": "2026",
+      "iso": "COL",
+      "value": 34.4
+    },
+    {
+      "entity": "Comoros",
+      "group": "Africa",
+      "period": "2020",
+      "iso": "COM",
+      "value": 0.2
+    },
+    {
+      "entity": "Comoros",
+      "group": "Africa",
+      "period": "2021",
+      "iso": "COM",
+      "value": 0.3
+    },
+    {
+      "entity": "Comoros",
+      "group": "Africa",
+      "period": "2022",
+      "iso": "COM",
+      "value": 0.5
+    },
+    {
+      "entity": "Comoros",
+      "group": "Africa",
+      "period": "2023",
+      "iso": "COM",
+      "value": 0.6
+    },
+    {
+      "entity": "Comoros",
+      "group": "Africa",
+      "period": "2024",
+      "iso": "COM",
+      "value": 0.7
+    },
+    {
+      "entity": "Comoros",
+      "group": "Africa",
+      "period": "2025",
+      "iso": "COM",
+      "value": 1.2
+    },
+    {
+      "entity": "Comoros",
+      "group": "Africa",
+      "period": "2026",
+      "iso": "COM",
+      "value": 1.5
+    },
+    {
+      "entity": "Congo, Dem. Rep.",
+      "group": "Africa",
+      "period": "2020",
+      "iso": "COD",
+      "value": 0.1
+    },
+    {
+      "entity": "Congo, Dem. Rep.",
+      "group": "Africa",
+      "period": "2021",
+      "iso": "COD",
+      "value": 0.1
+    },
+    {
+      "entity": "Congo, Dem. Rep.",
+      "group": "Africa",
+      "period": "2022",
+      "iso": "COD",
+      "value": 0.2
+    },
+    {
+      "entity": "Congo, Dem. Rep.",
+      "group": "Africa",
+      "period": "2023",
+      "iso": "COD",
+      "value": 0.2
+    },
+    {
+      "entity": "Congo, Dem. Rep.",
+      "group": "Africa",
+      "period": "2024",
+      "iso": "COD",
+      "value": 0.3
+    },
+    {
+      "entity": "Congo, Dem. Rep.",
+      "group": "Africa",
+      "period": "2025",
+      "iso": "COD",
+      "value": 0.5
+    },
+    {
+      "entity": "Congo, Dem. Rep.",
+      "group": "Africa",
+      "period": "2026",
+      "iso": "COD",
+      "value": 0.7
+    },
+    {
+      "entity": "Congo, Rep.",
+      "group": "Africa",
+      "period": "2020",
+      "iso": "COG",
+      "value": 0.2
+    },
+    {
+      "entity": "Congo, Rep.",
+      "group": "Africa",
+      "period": "2021",
+      "iso": "COG",
+      "value": 0.4
+    },
+    {
+      "entity": "Congo, Rep.",
+      "group": "Africa",
+      "period": "2022",
+      "iso": "COG",
+      "value": 0.5
+    },
+    {
+      "entity": "Congo, Rep.",
+      "group": "Africa",
+      "period": "2023",
+      "iso": "COG",
+      "value": 0.8
+    },
+    {
+      "entity": "Congo, Rep.",
+      "group": "Africa",
+      "period": "2024",
+      "iso": "COG",
+      "value": 1.2
+    },
+    {
+      "entity": "Congo, Rep.",
+      "group": "Africa",
+      "period": "2025",
+      "iso": "COG",
+      "value": 2.4
+    },
+    {
+      "entity": "Congo, Rep.",
+      "group": "Africa",
+      "period": "2026",
+      "iso": "COG",
+      "value": 3.3
+    },
+    {
+      "entity": "Costa Rica",
+      "group": "Americas",
+      "period": "2020",
+      "iso": "CRI",
+      "value": 13.1
+    },
+    {
+      "entity": "Costa Rica",
+      "group": "Americas",
+      "period": "2021",
+      "iso": "CRI",
+      "value": 17.1
+    },
+    {
+      "entity": "Costa Rica",
+      "group": "Americas",
+      "period": "2022",
+      "iso": "CRI",
+      "value": 21.4
+    },
+    {
+      "entity": "Costa Rica",
+      "group": "Americas",
+      "period": "2023",
+      "iso": "CRI",
+      "value": 26.4
+    },
+    {
+      "entity": "Costa Rica",
+      "group": "Americas",
+      "period": "2024",
+      "iso": "CRI",
+      "value": 31.5
+    },
+    {
+      "entity": "Costa Rica",
+      "group": "Americas",
+      "period": "2025",
+      "iso": "CRI",
+      "value": 40
+    },
+    {
+      "entity": "Costa Rica",
+      "group": "Americas",
+      "period": "2026",
+      "iso": "CRI",
+      "value": 46.9
+    },
+    {
+      "entity": "Cote d'Ivoire",
+      "group": "Africa",
+      "period": "2020",
+      "iso": "CIV",
+      "value": 0.7
+    },
+    {
+      "entity": "Cote d'Ivoire",
+      "group": "Africa",
+      "period": "2021",
+      "iso": "CIV",
+      "value": 1
+    },
+    {
+      "entity": "Cote d'Ivoire",
+      "group": "Africa",
+      "period": "2022",
+      "iso": "CIV",
+      "value": 1.3
+    },
+    {
+      "entity": "Cote d'Ivoire",
+      "group": "Africa",
+      "period": "2023",
+      "iso": "CIV",
+      "value": 1.6
+    },
+    {
+      "entity": "Cote d'Ivoire",
+      "group": "Africa",
+      "period": "2024",
+      "iso": "CIV",
+      "value": 2.1
+    },
+    {
+      "entity": "Cote d'Ivoire",
+      "group": "Africa",
+      "period": "2025",
+      "iso": "CIV",
+      "value": 3.1
+    },
+    {
+      "entity": "Cote d'Ivoire",
+      "group": "Africa",
+      "period": "2026",
+      "iso": "CIV",
+      "value": 3.8
+    },
+    {
+      "entity": "Croatia",
+      "group": "Europe",
+      "period": "2020",
+      "iso": "HRV",
+      "value": 18.1
+    },
+    {
+      "entity": "Croatia",
+      "group": "Europe",
+      "period": "2021",
+      "iso": "HRV",
+      "value": 22.6
+    },
+    {
+      "entity": "Croatia",
+      "group": "Europe",
+      "period": "2022",
+      "iso": "HRV",
+      "value": 28.1
+    },
+    {
+      "entity": "Croatia",
+      "group": "Europe",
+      "period": "2023",
+      "iso": "HRV",
+      "value": 33.5
+    },
+    {
+      "entity": "Croatia",
+      "group": "Europe",
+      "period": "2024",
+      "iso": "HRV",
+      "value": 38.5
+    },
+    {
+      "entity": "Croatia",
+      "group": "Europe",
+      "period": "2025",
+      "iso": "HRV",
+      "value": 46.4
+    },
+    {
+      "entity": "Croatia",
+      "group": "Europe",
+      "period": "2026",
+      "iso": "HRV",
+      "value": 52.3
+    },
+    {
+      "entity": "Cyprus",
+      "group": "Europe",
+      "period": "2020",
+      "iso": "CYP",
+      "value": 20.4
+    },
+    {
+      "entity": "Cyprus",
+      "group": "Europe",
+      "period": "2021",
+      "iso": "CYP",
+      "value": 28.2
+    },
+    {
+      "entity": "Cyprus",
+      "group": "Europe",
+      "period": "2022",
+      "iso": "CYP",
+      "value": 40.9
+    },
+    {
+      "entity": "Cyprus",
+      "group": "Europe",
+      "period": "2023",
+      "iso": "CYP",
+      "value": 54
+    },
+    {
+      "entity": "Cyprus",
+      "group": "Europe",
+      "period": "2024",
+      "iso": "CYP",
+      "value": 66.1
+    },
+    {
+      "entity": "Cyprus",
+      "group": "Europe",
+      "period": "2025",
+      "iso": "CYP",
+      "value": 88
+    },
+    {
+      "entity": "Cyprus",
+      "group": "Europe",
+      "period": "2026",
+      "iso": "CYP",
+      "value": 109.5
+    },
+    {
+      "entity": "Czech Republic",
+      "group": "Europe",
+      "period": "2020",
+      "iso": "CZE",
+      "value": 17.7
+    },
+    {
+      "entity": "Czech Republic",
+      "group": "Europe",
+      "period": "2021",
+      "iso": "CZE",
+      "value": 22.5
+    },
+    {
+      "entity": "Czech Republic",
+      "group": "Europe",
+      "period": "2022",
+      "iso": "CZE",
+      "value": 27.3
+    },
+    {
+      "entity": "Czech Republic",
+      "group": "Europe",
+      "period": "2023",
+      "iso": "CZE",
+      "value": 33.5
+    },
+    {
+      "entity": "Czech Republic",
+      "group": "Europe",
+      "period": "2024",
+      "iso": "CZE",
+      "value": 39.5
+    },
+    {
+      "entity": "Czech Republic",
+      "group": "Europe",
+      "period": "2025",
+      "iso": "CZE",
+      "value": 51.5
+    },
+    {
+      "entity": "Czech Republic",
+      "group": "Europe",
+      "period": "2026",
+      "iso": "CZE",
+      "value": 60.9
+    },
+    {
+      "entity": "Denmark",
+      "group": "Europe",
+      "period": "2020",
+      "iso": "DNK",
+      "value": 36.3
+    },
+    {
+      "entity": "Denmark",
+      "group": "Europe",
+      "period": "2021",
+      "iso": "DNK",
+      "value": 43.4
+    },
+    {
+      "entity": "Denmark",
+      "group": "Europe",
+      "period": "2022",
+      "iso": "DNK",
+      "value": 51.8
+    },
+    {
+      "entity": "Denmark",
+      "group": "Europe",
+      "period": "2023",
+      "iso": "DNK",
+      "value": 60.4
+    },
+    {
+      "entity": "Denmark",
+      "group": "Europe",
+      "period": "2024",
+      "iso": "DNK",
+      "value": 70.1
+    },
+    {
+      "entity": "Denmark",
+      "group": "Europe",
+      "period": "2025",
+      "iso": "DNK",
+      "value": 85.1
+    },
+    {
+      "entity": "Denmark",
+      "group": "Europe",
+      "period": "2026",
+      "iso": "DNK",
+      "value": 95.9
+    },
+    {
+      "entity": "Djibouti",
+      "group": "Africa",
+      "period": "2020",
+      "iso": "DJI",
+      "value": 1
+    },
+    {
+      "entity": "Djibouti",
+      "group": "Africa",
+      "period": "2021",
+      "iso": "DJI",
+      "value": 1.3
+    },
+    {
+      "entity": "Djibouti",
+      "group": "Africa",
+      "period": "2022",
+      "iso": "DJI",
+      "value": 1.7
+    },
+    {
+      "entity": "Djibouti",
+      "group": "Africa",
+      "period": "2023",
+      "iso": "DJI",
+      "value": 2.4
+    },
+    {
+      "entity": "Djibouti",
+      "group": "Africa",
+      "period": "2024",
+      "iso": "DJI",
+      "value": 3.3
+    },
+    {
+      "entity": "Djibouti",
+      "group": "Africa",
+      "period": "2025",
+      "iso": "DJI",
+      "value": 4.9
+    },
+    {
+      "entity": "Djibouti",
+      "group": "Africa",
+      "period": "2026",
+      "iso": "DJI",
+      "value": 6.1
+    },
+    {
+      "entity": "Dominica",
+      "group": "Americas",
+      "period": "2020",
+      "iso": "DMA",
+      "value": 5.8
+    },
+    {
+      "entity": "Dominica",
+      "group": "Americas",
+      "period": "2021",
+      "iso": "DMA",
+      "value": 9.2
+    },
+    {
+      "entity": "Dominica",
+      "group": "Americas",
+      "period": "2022",
+      "iso": "DMA",
+      "value": 12.1
+    },
+    {
+      "entity": "Dominica",
+      "group": "Americas",
+      "period": "2023",
+      "iso": "DMA",
+      "value": 14.6
+    },
+    {
+      "entity": "Dominica",
+      "group": "Americas",
+      "period": "2024",
+      "iso": "DMA",
+      "value": 17
+    },
+    {
+      "entity": "Dominica",
+      "group": "Americas",
+      "period": "2025",
+      "iso": "DMA",
+      "value": 22.3
+    },
+    {
+      "entity": "Dominica",
+      "group": "Americas",
+      "period": "2026",
+      "iso": "DMA",
+      "value": 25.7
+    },
+    {
+      "entity": "Dominican Republic",
+      "group": "Americas",
+      "period": "2020",
+      "iso": "DOM",
+      "value": 5
+    },
+    {
+      "entity": "Dominican Republic",
+      "group": "Americas",
+      "period": "2021",
+      "iso": "DOM",
+      "value": 6.4
+    },
+    {
+      "entity": "Dominican Republic",
+      "group": "Americas",
+      "period": "2022",
+      "iso": "DOM",
+      "value": 8.2
+    },
+    {
+      "entity": "Dominican Republic",
+      "group": "Americas",
+      "period": "2023",
+      "iso": "DOM",
+      "value": 10.5
+    },
+    {
+      "entity": "Dominican Republic",
+      "group": "Americas",
+      "period": "2024",
+      "iso": "DOM",
+      "value": 12.9
+    },
+    {
+      "entity": "Dominican Republic",
+      "group": "Americas",
+      "period": "2025",
+      "iso": "DOM",
+      "value": 18
+    },
+    {
+      "entity": "Dominican Republic",
+      "group": "Americas",
+      "period": "2026",
+      "iso": "DOM",
+      "value": 22.1
+    },
+    {
+      "entity": "Ecuador",
+      "group": "Americas",
+      "period": "2020",
+      "iso": "ECU",
+      "value": 5.7
+    },
+    {
+      "entity": "Ecuador",
+      "group": "Americas",
+      "period": "2021",
+      "iso": "ECU",
+      "value": 7.5
+    },
+    {
+      "entity": "Ecuador",
+      "group": "Americas",
+      "period": "2022",
+      "iso": "ECU",
+      "value": 9.6
+    },
+    {
+      "entity": "Ecuador",
+      "group": "Americas",
+      "period": "2023",
+      "iso": "ECU",
+      "value": 12.4
+    },
+    {
+      "entity": "Ecuador",
+      "group": "Americas",
+      "period": "2024",
+      "iso": "ECU",
+      "value": 15.4
+    },
+    {
+      "entity": "Ecuador",
+      "group": "Americas",
+      "period": "2025",
+      "iso": "ECU",
+      "value": 21.2
+    },
+    {
+      "entity": "Ecuador",
+      "group": "Americas",
+      "period": "2026",
+      "iso": "ECU",
+      "value": 25.4
+    },
+    {
+      "entity": "Egypt",
+      "group": "Africa",
+      "period": "2020",
+      "iso": "EGY",
+      "value": 3.3
+    },
+    {
+      "entity": "Egypt",
+      "group": "Africa",
+      "period": "2021",
+      "iso": "EGY",
+      "value": 4.5
+    },
+    {
+      "entity": "Egypt",
+      "group": "Africa",
+      "period": "2022",
+      "iso": "EGY",
+      "value": 6.2
+    },
+    {
+      "entity": "Egypt",
+      "group": "Africa",
+      "period": "2023",
+      "iso": "EGY",
+      "value": 8
+    },
+    {
+      "entity": "Egypt",
+      "group": "Africa",
+      "period": "2024",
+      "iso": "EGY",
+      "value": 10
+    },
+    {
+      "entity": "Egypt",
+      "group": "Africa",
+      "period": "2025",
+      "iso": "EGY",
+      "value": 13.9
+    },
+    {
+      "entity": "Egypt",
+      "group": "Africa",
+      "period": "2026",
+      "iso": "EGY",
+      "value": 16.3
+    },
+    {
+      "entity": "El Salvador",
+      "group": "Americas",
+      "period": "2020",
+      "iso": "SLV",
+      "value": 5.5
+    },
+    {
+      "entity": "El Salvador",
+      "group": "Americas",
+      "period": "2021",
+      "iso": "SLV",
+      "value": 7.1
+    },
+    {
+      "entity": "El Salvador",
+      "group": "Americas",
+      "period": "2022",
+      "iso": "SLV",
+      "value": 9.1
+    },
+    {
+      "entity": "El Salvador",
+      "group": "Americas",
+      "period": "2023",
+      "iso": "SLV",
+      "value": 11.8
+    },
+    {
+      "entity": "El Salvador",
+      "group": "Americas",
+      "period": "2024",
+      "iso": "SLV",
+      "value": 14.6
+    },
+    {
+      "entity": "El Salvador",
+      "group": "Americas",
+      "period": "2025",
+      "iso": "SLV",
+      "value": 19.5
+    },
+    {
+      "entity": "El Salvador",
+      "group": "Americas",
+      "period": "2026",
+      "iso": "SLV",
+      "value": 23.4
+    },
+    {
+      "entity": "Equatorial Guinea",
+      "group": "Africa",
+      "period": "2020",
+      "iso": "GNQ",
+      "value": 0.2
+    },
+    {
+      "entity": "Equatorial Guinea",
+      "group": "Africa",
+      "period": "2021",
+      "iso": "GNQ",
+      "value": 0.3
+    },
+    {
+      "entity": "Equatorial Guinea",
+      "group": "Africa",
+      "period": "2022",
+      "iso": "GNQ",
+      "value": 0.4
+    },
+    {
+      "entity": "Equatorial Guinea",
+      "group": "Africa",
+      "period": "2023",
+      "iso": "GNQ",
+      "value": 0.6
+    },
+    {
+      "entity": "Equatorial Guinea",
+      "group": "Africa",
+      "period": "2024",
+      "iso": "GNQ",
+      "value": 0.8
+    },
+    {
+      "entity": "Equatorial Guinea",
+      "group": "Africa",
+      "period": "2025",
+      "iso": "GNQ",
+      "value": 1.2
+    },
+    {
+      "entity": "Equatorial Guinea",
+      "group": "Africa",
+      "period": "2026",
+      "iso": "GNQ",
+      "value": 1.6
+    },
+    {
+      "entity": "Estonia",
+      "group": "Europe",
+      "period": "2020",
+      "iso": "EST",
+      "value": 36.9
+    },
+    {
+      "entity": "Estonia",
+      "group": "Europe",
+      "period": "2021",
+      "iso": "EST",
+      "value": 45.3
+    },
+    {
+      "entity": "Estonia",
+      "group": "Europe",
+      "period": "2022",
+      "iso": "EST",
+      "value": 56.1
+    },
+    {
+      "entity": "Estonia",
+      "group": "Europe",
+      "period": "2023",
+      "iso": "EST",
+      "value": 66.9
+    },
+    {
+      "entity": "Estonia",
+      "group": "Europe",
+      "period": "2024",
+      "iso": "EST",
+      "value": 78.5
+    },
+    {
+      "entity": "Estonia",
+      "group": "Europe",
+      "period": "2025",
+      "iso": "EST",
+      "value": 99.6
+    },
+    {
+      "entity": "Estonia",
+      "group": "Europe",
+      "period": "2026",
+      "iso": "EST",
+      "value": 120.5
+    },
+    {
+      "entity": "Eswatini",
+      "group": "Africa",
+      "period": "2020",
+      "iso": "SWZ",
+      "value": 1.2
+    },
+    {
+      "entity": "Eswatini",
+      "group": "Africa",
+      "period": "2021",
+      "iso": "SWZ",
+      "value": 1.6
+    },
+    {
+      "entity": "Eswatini",
+      "group": "Africa",
+      "period": "2022",
+      "iso": "SWZ",
+      "value": 2.1
+    },
+    {
+      "entity": "Eswatini",
+      "group": "Africa",
+      "period": "2023",
+      "iso": "SWZ",
+      "value": 2.7
+    },
+    {
+      "entity": "Eswatini",
+      "group": "Africa",
+      "period": "2024",
+      "iso": "SWZ",
+      "value": 3.7
+    },
+    {
+      "entity": "Eswatini",
+      "group": "Africa",
+      "period": "2025",
+      "iso": "SWZ",
+      "value": 5.7
+    },
+    {
+      "entity": "Eswatini",
+      "group": "Africa",
+      "period": "2026",
+      "iso": "SWZ",
+      "value": 7.2
+    },
+    {
+      "entity": "Ethiopia",
+      "group": "Africa",
+      "period": "2020",
+      "iso": "ETH",
+      "value": 0.3
+    },
+    {
+      "entity": "Ethiopia",
+      "group": "Africa",
+      "period": "2021",
+      "iso": "ETH",
+      "value": 0.5
+    },
+    {
+      "entity": "Ethiopia",
+      "group": "Africa",
+      "period": "2022",
+      "iso": "ETH",
+      "value": 0.8
+    },
+    {
+      "entity": "Ethiopia",
+      "group": "Africa",
+      "period": "2023",
+      "iso": "ETH",
+      "value": 1
+    },
+    {
+      "entity": "Ethiopia",
+      "group": "Africa",
+      "period": "2024",
+      "iso": "ETH",
+      "value": 1.4
+    },
+    {
+      "entity": "Ethiopia",
+      "group": "Africa",
+      "period": "2025",
+      "iso": "ETH",
+      "value": 2.1
+    },
+    {
+      "entity": "Ethiopia",
+      "group": "Africa",
+      "period": "2026",
+      "iso": "ETH",
+      "value": 2.5
+    },
+    {
+      "entity": "Fiji",
+      "group": "Asia",
+      "period": "2020",
+      "iso": "FJI",
+      "value": 2.7
+    },
+    {
+      "entity": "Fiji",
+      "group": "Asia",
+      "period": "2021",
+      "iso": "FJI",
+      "value": 3.5
+    },
+    {
+      "entity": "Fiji",
+      "group": "Asia",
+      "period": "2022",
+      "iso": "FJI",
+      "value": 4.7
+    },
+    {
+      "entity": "Fiji",
+      "group": "Asia",
+      "period": "2023",
+      "iso": "FJI",
+      "value": 6.1
+    },
+    {
+      "entity": "Fiji",
+      "group": "Asia",
+      "period": "2024",
+      "iso": "FJI",
+      "value": 7.5
+    },
+    {
+      "entity": "Fiji",
+      "group": "Asia",
+      "period": "2025",
+      "iso": "FJI",
+      "value": 10.6
+    },
+    {
+      "entity": "Fiji",
+      "group": "Asia",
+      "period": "2026",
+      "iso": "FJI",
+      "value": 13.1
+    },
+    {
+      "entity": "Finland",
+      "group": "Europe",
+      "period": "2020",
+      "iso": "FIN",
+      "value": 31.3
+    },
+    {
+      "entity": "Finland",
+      "group": "Europe",
+      "period": "2021",
+      "iso": "FIN",
+      "value": 38
+    },
+    {
+      "entity": "Finland",
+      "group": "Europe",
+      "period": "2022",
+      "iso": "FIN",
+      "value": 47.1
+    },
+    {
+      "entity": "Finland",
+      "group": "Europe",
+      "period": "2023",
+      "iso": "FIN",
+      "value": 57.5
+    },
+    {
+      "entity": "Finland",
+      "group": "Europe",
+      "period": "2024",
+      "iso": "FIN",
+      "value": 68.5
+    },
+    {
+      "entity": "Finland",
+      "group": "Europe",
+      "period": "2025",
+      "iso": "FIN",
+      "value": 87.8
+    },
+    {
+      "entity": "Finland",
+      "group": "Europe",
+      "period": "2026",
+      "iso": "FIN",
+      "value": 104.7
+    },
+    {
+      "entity": "France",
+      "group": "Europe",
+      "period": "2020",
+      "iso": "FRA",
+      "value": 19.4
+    },
+    {
+      "entity": "France",
+      "group": "Europe",
+      "period": "2021",
+      "iso": "FRA",
+      "value": 24.1
+    },
+    {
+      "entity": "France",
+      "group": "Europe",
+      "period": "2022",
+      "iso": "FRA",
+      "value": 29.9
+    },
+    {
+      "entity": "France",
+      "group": "Europe",
+      "period": "2023",
+      "iso": "FRA",
+      "value": 36.6
+    },
+    {
+      "entity": "France",
+      "group": "Europe",
+      "period": "2024",
+      "iso": "FRA",
+      "value": 43.4
+    },
+    {
+      "entity": "France",
+      "group": "Europe",
+      "period": "2025",
+      "iso": "FRA",
+      "value": 54.6
+    },
+    {
+      "entity": "France",
+      "group": "Europe",
+      "period": "2026",
+      "iso": "FRA",
+      "value": 63.4
+    },
+    {
+      "entity": "Gabon",
+      "group": "Africa",
+      "period": "2020",
+      "iso": "GAB",
+      "value": 0.9
+    },
+    {
+      "entity": "Gabon",
+      "group": "Africa",
+      "period": "2021",
+      "iso": "GAB",
+      "value": 1.3
+    },
+    {
+      "entity": "Gabon",
+      "group": "Africa",
+      "period": "2022",
+      "iso": "GAB",
+      "value": 1.8
+    },
+    {
+      "entity": "Gabon",
+      "group": "Africa",
+      "period": "2023",
+      "iso": "GAB",
+      "value": 2.5
+    },
+    {
+      "entity": "Gabon",
+      "group": "Africa",
+      "period": "2024",
+      "iso": "GAB",
+      "value": 3.5
+    },
+    {
+      "entity": "Gabon",
+      "group": "Africa",
+      "period": "2025",
+      "iso": "GAB",
+      "value": 6.2
+    },
+    {
+      "entity": "Gabon",
+      "group": "Africa",
+      "period": "2026",
+      "iso": "GAB",
+      "value": 7.1
+    },
+    {
+      "entity": "Gambia",
+      "group": "Africa",
+      "period": "2020",
+      "iso": "GMB",
+      "value": 0.7
+    },
+    {
+      "entity": "Gambia",
+      "group": "Africa",
+      "period": "2021",
+      "iso": "GMB",
+      "value": 0.9
+    },
+    {
+      "entity": "Gambia",
+      "group": "Africa",
+      "period": "2022",
+      "iso": "GMB",
+      "value": 1.2
+    },
+    {
+      "entity": "Gambia",
+      "group": "Africa",
+      "period": "2023",
+      "iso": "GMB",
+      "value": 1.5
+    },
+    {
+      "entity": "Gambia",
+      "group": "Africa",
+      "period": "2024",
+      "iso": "GMB",
+      "value": 1.9
+    },
+    {
+      "entity": "Gambia",
+      "group": "Africa",
+      "period": "2025",
+      "iso": "GMB",
+      "value": 2.7
+    },
+    {
+      "entity": "Gambia",
+      "group": "Africa",
+      "period": "2026",
+      "iso": "GMB",
+      "value": 3.3
+    },
+    {
+      "entity": "Georgia",
+      "group": "Europe",
+      "period": "2020",
+      "iso": "GEO",
+      "value": 10.7
+    },
+    {
+      "entity": "Georgia",
+      "group": "Europe",
+      "period": "2021",
+      "iso": "GEO",
+      "value": 14.5
+    },
+    {
+      "entity": "Georgia",
+      "group": "Europe",
+      "period": "2022",
+      "iso": "GEO",
+      "value": 25.1
+    },
+    {
+      "entity": "Georgia",
+      "group": "Europe",
+      "period": "2023",
+      "iso": "GEO",
+      "value": 32.8
+    },
+    {
+      "entity": "Georgia",
+      "group": "Europe",
+      "period": "2024",
+      "iso": "GEO",
+      "value": 37.4
+    },
+    {
+      "entity": "Georgia",
+      "group": "Europe",
+      "period": "2025",
+      "iso": "GEO",
+      "value": 46.8
+    },
+    {
+      "entity": "Georgia",
+      "group": "Europe",
+      "period": "2026",
+      "iso": "GEO",
+      "value": 54.7
+    },
+    {
+      "entity": "Germany",
+      "group": "Europe",
+      "period": "2020",
+      "iso": "DEU",
+      "value": 19.9
+    },
+    {
+      "entity": "Germany",
+      "group": "Europe",
+      "period": "2021",
+      "iso": "DEU",
+      "value": 24.9
+    },
+    {
+      "entity": "Germany",
+      "group": "Europe",
+      "period": "2022",
+      "iso": "DEU",
+      "value": 30.8
+    },
+    {
+      "entity": "Germany",
+      "group": "Europe",
+      "period": "2023",
+      "iso": "DEU",
+      "value": 37.6
+    },
+    {
+      "entity": "Germany",
+      "group": "Europe",
+      "period": "2024",
+      "iso": "DEU",
+      "value": 45.3
+    },
+    {
+      "entity": "Germany",
+      "group": "Europe",
+      "period": "2025",
+      "iso": "DEU",
+      "value": 58.2
+    },
+    {
+      "entity": "Germany",
+      "group": "Europe",
+      "period": "2026",
+      "iso": "DEU",
+      "value": 69
+    },
+    {
+      "entity": "Ghana",
+      "group": "Africa",
+      "period": "2020",
+      "iso": "GHA",
+      "value": 1.9
+    },
+    {
+      "entity": "Ghana",
+      "group": "Africa",
+      "period": "2021",
+      "iso": "GHA",
+      "value": 2.5
+    },
+    {
+      "entity": "Ghana",
+      "group": "Africa",
+      "period": "2022",
+      "iso": "GHA",
+      "value": 3.5
+    },
+    {
+      "entity": "Ghana",
+      "group": "Africa",
+      "period": "2023",
+      "iso": "GHA",
+      "value": 4.8
+    },
+    {
+      "entity": "Ghana",
+      "group": "Africa",
+      "period": "2024",
+      "iso": "GHA",
+      "value": 6
+    },
+    {
+      "entity": "Ghana",
+      "group": "Africa",
+      "period": "2025",
+      "iso": "GHA",
+      "value": 8.5
+    },
+    {
+      "entity": "Ghana",
+      "group": "Africa",
+      "period": "2026",
+      "iso": "GHA",
+      "value": 10.3
+    },
+    {
+      "entity": "Greece",
+      "group": "Europe",
+      "period": "2020",
+      "iso": "GRC",
+      "value": 13.6
+    },
+    {
+      "entity": "Greece",
+      "group": "Europe",
+      "period": "2021",
+      "iso": "GRC",
+      "value": 16.9
+    },
+    {
+      "entity": "Greece",
+      "group": "Europe",
+      "period": "2022",
+      "iso": "GRC",
+      "value": 20.7
+    },
+    {
+      "entity": "Greece",
+      "group": "Europe",
+      "period": "2023",
+      "iso": "GRC",
+      "value": 24.5
+    },
+    {
+      "entity": "Greece",
+      "group": "Europe",
+      "period": "2024",
+      "iso": "GRC",
+      "value": 28.9
+    },
+    {
+      "entity": "Greece",
+      "group": "Europe",
+      "period": "2025",
+      "iso": "GRC",
+      "value": 35.7
+    },
+    {
+      "entity": "Greece",
+      "group": "Europe",
+      "period": "2026",
+      "iso": "GRC",
+      "value": 40.6
+    },
+    {
+      "entity": "Grenada",
+      "group": "Americas",
+      "period": "2020",
+      "iso": "GRD",
+      "value": 7.5
+    },
+    {
+      "entity": "Grenada",
+      "group": "Americas",
+      "period": "2021",
+      "iso": "GRD",
+      "value": 10.1
+    },
+    {
+      "entity": "Grenada",
+      "group": "Americas",
+      "period": "2022",
+      "iso": "GRD",
+      "value": 13
+    },
+    {
+      "entity": "Grenada",
+      "group": "Americas",
+      "period": "2023",
+      "iso": "GRD",
+      "value": 16
+    },
+    {
+      "entity": "Grenada",
+      "group": "Americas",
+      "period": "2024",
+      "iso": "GRD",
+      "value": 18.7
+    },
+    {
+      "entity": "Grenada",
+      "group": "Americas",
+      "period": "2025",
+      "iso": "GRD",
+      "value": 24.9
+    },
+    {
+      "entity": "Grenada",
+      "group": "Americas",
+      "period": "2026",
+      "iso": "GRD",
+      "value": 28.4
+    },
+    {
+      "entity": "Guatemala",
+      "group": "Americas",
+      "period": "2020",
+      "iso": "GTM",
+      "value": 2.7
+    },
+    {
+      "entity": "Guatemala",
+      "group": "Americas",
+      "period": "2021",
+      "iso": "GTM",
+      "value": 3.6
+    },
+    {
+      "entity": "Guatemala",
+      "group": "Americas",
+      "period": "2022",
+      "iso": "GTM",
+      "value": 4.7
+    },
+    {
+      "entity": "Guatemala",
+      "group": "Americas",
+      "period": "2023",
+      "iso": "GTM",
+      "value": 5.9
+    },
+    {
+      "entity": "Guatemala",
+      "group": "Americas",
+      "period": "2024",
+      "iso": "GTM",
+      "value": 7.2
+    },
+    {
+      "entity": "Guatemala",
+      "group": "Americas",
+      "period": "2025",
+      "iso": "GTM",
+      "value": 9.5
+    },
+    {
+      "entity": "Guatemala",
+      "group": "Americas",
+      "period": "2026",
+      "iso": "GTM",
+      "value": 11.3
+    },
+    {
+      "entity": "Guinea",
+      "group": "Africa",
+      "period": "2020",
+      "iso": "GIN",
+      "value": 0.1
+    },
+    {
+      "entity": "Guinea",
+      "group": "Africa",
+      "period": "2021",
+      "iso": "GIN",
+      "value": 0.2
+    },
+    {
+      "entity": "Guinea",
+      "group": "Africa",
+      "period": "2022",
+      "iso": "GIN",
+      "value": 0.3
+    },
+    {
+      "entity": "Guinea",
+      "group": "Africa",
+      "period": "2023",
+      "iso": "GIN",
+      "value": 0.4
+    },
+    {
+      "entity": "Guinea",
+      "group": "Africa",
+      "period": "2024",
+      "iso": "GIN",
+      "value": 0.5
+    },
+    {
+      "entity": "Guinea",
+      "group": "Africa",
+      "period": "2025",
+      "iso": "GIN",
+      "value": 0.9
+    },
+    {
+      "entity": "Guinea",
+      "group": "Africa",
+      "period": "2026",
+      "iso": "GIN",
+      "value": 1.1
+    },
+    {
+      "entity": "Guinea-Bissau",
+      "group": "Africa",
+      "period": "2020",
+      "iso": "GNB",
+      "value": 0.1
+    },
+    {
+      "entity": "Guinea-Bissau",
+      "group": "Africa",
+      "period": "2021",
+      "iso": "GNB",
+      "value": 0.1
+    },
+    {
+      "entity": "Guinea-Bissau",
+      "group": "Africa",
+      "period": "2022",
+      "iso": "GNB",
+      "value": 0.1
+    },
+    {
+      "entity": "Guinea-Bissau",
+      "group": "Africa",
+      "period": "2023",
+      "iso": "GNB",
+      "value": 0.2
+    },
+    {
+      "entity": "Guinea-Bissau",
+      "group": "Africa",
+      "period": "2024",
+      "iso": "GNB",
+      "value": 0.3
+    },
+    {
+      "entity": "Guinea-Bissau",
+      "group": "Africa",
+      "period": "2025",
+      "iso": "GNB",
+      "value": 0.6
+    },
+    {
+      "entity": "Guinea-Bissau",
+      "group": "Africa",
+      "period": "2026",
+      "iso": "GNB",
+      "value": 0.9
+    },
+    {
+      "entity": "Guyana",
+      "group": "Americas",
+      "period": "2020",
+      "iso": "GUY",
+      "value": 2.9
+    },
+    {
+      "entity": "Guyana",
+      "group": "Americas",
+      "period": "2021",
+      "iso": "GUY",
+      "value": 3.9
+    },
+    {
+      "entity": "Guyana",
+      "group": "Americas",
+      "period": "2022",
+      "iso": "GUY",
+      "value": 5.1
+    },
+    {
+      "entity": "Guyana",
+      "group": "Americas",
+      "period": "2023",
+      "iso": "GUY",
+      "value": 6.2
+    },
+    {
+      "entity": "Guyana",
+      "group": "Americas",
+      "period": "2024",
+      "iso": "GUY",
+      "value": 7.2
+    },
+    {
+      "entity": "Guyana",
+      "group": "Americas",
+      "period": "2025",
+      "iso": "GUY",
+      "value": 9.9
+    },
+    {
+      "entity": "Guyana",
+      "group": "Americas",
+      "period": "2026",
+      "iso": "GUY",
+      "value": 11.9
+    },
+    {
+      "entity": "Haiti",
+      "group": "Americas",
+      "period": "2020",
+      "iso": "HTI",
+      "value": 0.5
+    },
+    {
+      "entity": "Haiti",
+      "group": "Americas",
+      "period": "2021",
+      "iso": "HTI",
+      "value": 0.7
+    },
+    {
+      "entity": "Haiti",
+      "group": "Americas",
+      "period": "2022",
+      "iso": "HTI",
+      "value": 0.8
+    },
+    {
+      "entity": "Haiti",
+      "group": "Americas",
+      "period": "2023",
+      "iso": "HTI",
+      "value": 1
+    },
+    {
+      "entity": "Haiti",
+      "group": "Americas",
+      "period": "2024",
+      "iso": "HTI",
+      "value": 1.4
+    },
+    {
+      "entity": "Haiti",
+      "group": "Americas",
+      "period": "2025",
+      "iso": "HTI",
+      "value": 2.1
+    },
+    {
+      "entity": "Haiti",
+      "group": "Americas",
+      "period": "2026",
+      "iso": "HTI",
+      "value": 2.7
+    },
+    {
+      "entity": "Honduras",
+      "group": "Americas",
+      "period": "2020",
+      "iso": "HND",
+      "value": 2.2
+    },
+    {
+      "entity": "Honduras",
+      "group": "Americas",
+      "period": "2021",
+      "iso": "HND",
+      "value": 3
+    },
+    {
+      "entity": "Honduras",
+      "group": "Americas",
+      "period": "2022",
+      "iso": "HND",
+      "value": 3.9
+    },
+    {
+      "entity": "Honduras",
+      "group": "Americas",
+      "period": "2023",
+      "iso": "HND",
+      "value": 5
+    },
+    {
+      "entity": "Honduras",
+      "group": "Americas",
+      "period": "2024",
+      "iso": "HND",
+      "value": 6.2
+    },
+    {
+      "entity": "Honduras",
+      "group": "Americas",
+      "period": "2025",
+      "iso": "HND",
+      "value": 8.5
+    },
+    {
+      "entity": "Honduras",
+      "group": "Americas",
+      "period": "2026",
+      "iso": "HND",
+      "value": 10.2
+    },
+    {
+      "entity": "Hong Kong, China",
+      "group": "Asia",
+      "period": "2020",
+      "iso": "HKG",
+      "value": 76.2
+    },
+    {
+      "entity": "Hong Kong, China",
+      "group": "Asia",
+      "period": "2021",
+      "iso": "HKG",
+      "value": 121.1
+    },
+    {
+      "entity": "Hong Kong, China",
+      "group": "Asia",
+      "period": "2022",
+      "iso": "HKG",
+      "value": 182.2
+    },
+    {
+      "entity": "Hong Kong, China",
+      "group": "Asia",
+      "period": "2023",
+      "iso": "HKG",
+      "value": 242.8
+    },
+    {
+      "entity": "Hong Kong, China",
+      "group": "Asia",
+      "period": "2024",
+      "iso": "HKG",
+      "value": 317.2
+    },
+    {
+      "entity": "Hong Kong, China",
+      "group": "Asia",
+      "period": "2025",
+      "iso": "HKG",
+      "value": 434.4
+    },
+    {
+      "entity": "Hong Kong, China",
+      "group": "Asia",
+      "period": "2026",
+      "iso": "HKG",
+      "value": 487.9
+    },
+    {
+      "entity": "Hungary",
+      "group": "Europe",
+      "period": "2020",
+      "iso": "HUN",
+      "value": 18.1
+    },
+    {
+      "entity": "Hungary",
+      "group": "Europe",
+      "period": "2021",
+      "iso": "HUN",
+      "value": 22.4
+    },
+    {
+      "entity": "Hungary",
+      "group": "Europe",
+      "period": "2022",
+      "iso": "HUN",
+      "value": 27.4
+    },
+    {
+      "entity": "Hungary",
+      "group": "Europe",
+      "period": "2023",
+      "iso": "HUN",
+      "value": 32.4
+    },
+    {
+      "entity": "Hungary",
+      "group": "Europe",
+      "period": "2024",
+      "iso": "HUN",
+      "value": 37.4
+    },
+    {
+      "entity": "Hungary",
+      "group": "Europe",
+      "period": "2025",
+      "iso": "HUN",
+      "value": 45.6
+    },
+    {
+      "entity": "Hungary",
+      "group": "Europe",
+      "period": "2026",
+      "iso": "HUN",
+      "value": 51.7
+    },
+    {
+      "entity": "Iceland",
+      "group": "Europe",
+      "period": "2020",
+      "iso": "ISL",
+      "value": 50.6
+    },
+    {
+      "entity": "Iceland",
+      "group": "Europe",
+      "period": "2021",
+      "iso": "ISL",
+      "value": 59
+    },
+    {
+      "entity": "Iceland",
+      "group": "Europe",
+      "period": "2022",
+      "iso": "ISL",
+      "value": 67.9
+    },
+    {
+      "entity": "Iceland",
+      "group": "Europe",
+      "period": "2023",
+      "iso": "ISL",
+      "value": 78.2
+    },
+    {
+      "entity": "Iceland",
+      "group": "Europe",
+      "period": "2024",
+      "iso": "ISL",
+      "value": 88.3
+    },
+    {
+      "entity": "Iceland",
+      "group": "Europe",
+      "period": "2025",
+      "iso": "ISL",
+      "value": 102.7
+    },
+    {
+      "entity": "Iceland",
+      "group": "Europe",
+      "period": "2026",
+      "iso": "ISL",
+      "value": 114.7
+    },
+    {
+      "entity": "India",
+      "group": "Asia",
+      "period": "2020",
+      "iso": "IND",
+      "value": 4
+    },
+    {
+      "entity": "India",
+      "group": "Asia",
+      "period": "2021",
+      "iso": "IND",
+      "value": 5.5
+    },
+    {
+      "entity": "India",
+      "group": "Asia",
+      "period": "2022",
+      "iso": "IND",
+      "value": 7.4
+    },
+    {
+      "entity": "India",
+      "group": "Asia",
+      "period": "2023",
+      "iso": "IND",
+      "value": 9.9
+    },
+    {
+      "entity": "India",
+      "group": "Asia",
+      "period": "2024",
+      "iso": "IND",
+      "value": 12.4
+    },
+    {
+      "entity": "India",
+      "group": "Asia",
+      "period": "2025",
+      "iso": "IND",
+      "value": 16.8
+    },
+    {
+      "entity": "India",
+      "group": "Asia",
+      "period": "2026",
+      "iso": "IND",
+      "value": 19.6
+    },
+    {
+      "entity": "Indonesia",
+      "group": "Asia",
+      "period": "2020",
+      "iso": "IDN",
+      "value": 4.6
+    },
+    {
+      "entity": "Indonesia",
+      "group": "Asia",
+      "period": "2021",
+      "iso": "IDN",
+      "value": 6.6
+    },
+    {
+      "entity": "Indonesia",
+      "group": "Asia",
+      "period": "2022",
+      "iso": "IDN",
+      "value": 8.6
+    },
+    {
+      "entity": "Indonesia",
+      "group": "Asia",
+      "period": "2023",
+      "iso": "IDN",
+      "value": 11.2
+    },
+    {
+      "entity": "Indonesia",
+      "group": "Asia",
+      "period": "2024",
+      "iso": "IDN",
+      "value": 13.5
+    },
+    {
+      "entity": "Indonesia",
+      "group": "Asia",
+      "period": "2025",
+      "iso": "IDN",
+      "value": 17.2
+    },
+    {
+      "entity": "Indonesia",
+      "group": "Asia",
+      "period": "2026",
+      "iso": "IDN",
+      "value": 20
+    },
+    {
+      "entity": "Iran",
+      "group": "Asia",
+      "period": "2020",
+      "iso": "IRN",
+      "value": 3.2
+    },
+    {
+      "entity": "Iran",
+      "group": "Asia",
+      "period": "2021",
+      "iso": "IRN",
+      "value": 4.3
+    },
+    {
+      "entity": "Iran",
+      "group": "Asia",
+      "period": "2022",
+      "iso": "IRN",
+      "value": 5.3
+    },
+    {
+      "entity": "Iran",
+      "group": "Asia",
+      "period": "2023",
+      "iso": "IRN",
+      "value": 7
+    },
+    {
+      "entity": "Iran",
+      "group": "Asia",
+      "period": "2024",
+      "iso": "IRN",
+      "value": 8.3
+    },
+    {
+      "entity": "Iran",
+      "group": "Asia",
+      "period": "2025",
+      "iso": "IRN",
+      "value": 10.2
+    },
+    {
+      "entity": "Iran",
+      "group": "Asia",
+      "period": "2026",
+      "iso": "IRN",
+      "value": 10.9
+    },
+    {
+      "entity": "Iraq",
+      "group": "Asia",
+      "period": "2020",
+      "iso": "IRQ",
+      "value": 2
+    },
+    {
+      "entity": "Iraq",
+      "group": "Asia",
+      "period": "2021",
+      "iso": "IRQ",
+      "value": 2.9
+    },
+    {
+      "entity": "Iraq",
+      "group": "Asia",
+      "period": "2022",
+      "iso": "IRQ",
+      "value": 4
+    },
+    {
+      "entity": "Iraq",
+      "group": "Asia",
+      "period": "2023",
+      "iso": "IRQ",
+      "value": 4.9
+    },
+    {
+      "entity": "Iraq",
+      "group": "Asia",
+      "period": "2024",
+      "iso": "IRQ",
+      "value": 5.8
+    },
+    {
+      "entity": "Iraq",
+      "group": "Asia",
+      "period": "2025",
+      "iso": "IRQ",
+      "value": 8.8
+    },
+    {
+      "entity": "Iraq",
+      "group": "Asia",
+      "period": "2026",
+      "iso": "IRQ",
+      "value": 10.8
+    },
+    {
+      "entity": "Ireland",
+      "group": "Europe",
+      "period": "2020",
+      "iso": "IRL",
+      "value": 34.8
+    },
+    {
+      "entity": "Ireland",
+      "group": "Europe",
+      "period": "2021",
+      "iso": "IRL",
+      "value": 42
+    },
+    {
+      "entity": "Ireland",
+      "group": "Europe",
+      "period": "2022",
+      "iso": "IRL",
+      "value": 50
+    },
+    {
+      "entity": "Ireland",
+      "group": "Europe",
+      "period": "2023",
+      "iso": "IRL",
+      "value": 59
+    },
+    {
+      "entity": "Ireland",
+      "group": "Europe",
+      "period": "2024",
+      "iso": "IRL",
+      "value": 68.6
+    },
+    {
+      "entity": "Ireland",
+      "group": "Europe",
+      "period": "2025",
+      "iso": "IRL",
+      "value": 82.8
+    },
+    {
+      "entity": "Ireland",
+      "group": "Europe",
+      "period": "2026",
+      "iso": "IRL",
+      "value": 94.1
+    },
+    {
+      "entity": "Israel",
+      "group": "Asia",
+      "period": "2020",
+      "iso": "ISR",
+      "value": 33.8
+    },
+    {
+      "entity": "Israel",
+      "group": "Asia",
+      "period": "2021",
+      "iso": "ISR",
+      "value": 41.9
+    },
+    {
+      "entity": "Israel",
+      "group": "Asia",
+      "period": "2022",
+      "iso": "ISR",
+      "value": 50.9
+    },
+    {
+      "entity": "Israel",
+      "group": "Asia",
+      "period": "2023",
+      "iso": "ISR",
+      "value": 58.9
+    },
+    {
+      "entity": "Israel",
+      "group": "Asia",
+      "period": "2024",
+      "iso": "ISR",
+      "value": 68.6
+    },
+    {
+      "entity": "Israel",
+      "group": "Asia",
+      "period": "2025",
+      "iso": "ISR",
+      "value": 85.1
+    },
+    {
+      "entity": "Israel",
+      "group": "Asia",
+      "period": "2026",
+      "iso": "ISR",
+      "value": 98.6
+    },
+    {
+      "entity": "Italy",
+      "group": "Europe",
+      "period": "2020",
+      "iso": "ITA",
+      "value": 10.1
+    },
+    {
+      "entity": "Italy",
+      "group": "Europe",
+      "period": "2021",
+      "iso": "ITA",
+      "value": 12.9
+    },
+    {
+      "entity": "Italy",
+      "group": "Europe",
+      "period": "2022",
+      "iso": "ITA",
+      "value": 16.1
+    },
+    {
+      "entity": "Italy",
+      "group": "Europe",
+      "period": "2023",
+      "iso": "ITA",
+      "value": 19.9
+    },
+    {
+      "entity": "Italy",
+      "group": "Europe",
+      "period": "2024",
+      "iso": "ITA",
+      "value": 24.3
+    },
+    {
+      "entity": "Italy",
+      "group": "Europe",
+      "period": "2025",
+      "iso": "ITA",
+      "value": 31.1
+    },
+    {
+      "entity": "Italy",
+      "group": "Europe",
+      "period": "2026",
+      "iso": "ITA",
+      "value": 36.8
+    },
+    {
+      "entity": "Jamaica",
+      "group": "Americas",
+      "period": "2020",
+      "iso": "JAM",
+      "value": 5.6
+    },
+    {
+      "entity": "Jamaica",
+      "group": "Americas",
+      "period": "2021",
+      "iso": "JAM",
+      "value": 7.7
+    },
+    {
+      "entity": "Jamaica",
+      "group": "Americas",
+      "period": "2022",
+      "iso": "JAM",
+      "value": 10.1
+    },
+    {
+      "entity": "Jamaica",
+      "group": "Americas",
+      "period": "2023",
+      "iso": "JAM",
+      "value": 12.4
+    },
+    {
+      "entity": "Jamaica",
+      "group": "Americas",
+      "period": "2024",
+      "iso": "JAM",
+      "value": 14.8
+    },
+    {
+      "entity": "Jamaica",
+      "group": "Americas",
+      "period": "2025",
+      "iso": "JAM",
+      "value": 19.5
+    },
+    {
+      "entity": "Jamaica",
+      "group": "Americas",
+      "period": "2026",
+      "iso": "JAM",
+      "value": 23.3
+    },
+    {
+      "entity": "Japan",
+      "group": "Asia",
+      "period": "2020",
+      "iso": "JPN",
+      "value": 11.4
+    },
+    {
+      "entity": "Japan",
+      "group": "Asia",
+      "period": "2021",
+      "iso": "JPN",
+      "value": 14.7
+    },
+    {
+      "entity": "Japan",
+      "group": "Asia",
+      "period": "2022",
+      "iso": "JPN",
+      "value": 18.6
+    },
+    {
+      "entity": "Japan",
+      "group": "Asia",
+      "period": "2023",
+      "iso": "JPN",
+      "value": 24.5
+    },
+    {
+      "entity": "Japan",
+      "group": "Asia",
+      "period": "2024",
+      "iso": "JPN",
+      "value": 30.3
+    },
+    {
+      "entity": "Japan",
+      "group": "Asia",
+      "period": "2025",
+      "iso": "JPN",
+      "value": 40.3
+    },
+    {
+      "entity": "Japan",
+      "group": "Asia",
+      "period": "2026",
+      "iso": "JPN",
+      "value": 50.8
+    },
+    {
+      "entity": "Jordan",
+      "group": "Asia",
+      "period": "2020",
+      "iso": "JOR",
+      "value": 4.7
+    },
+    {
+      "entity": "Jordan",
+      "group": "Asia",
+      "period": "2021",
+      "iso": "JOR",
+      "value": 6.4
+    },
+    {
+      "entity": "Jordan",
+      "group": "Asia",
+      "period": "2022",
+      "iso": "JOR",
+      "value": 8.2
+    },
+    {
+      "entity": "Jordan",
+      "group": "Asia",
+      "period": "2023",
+      "iso": "JOR",
+      "value": 10.6
+    },
+    {
+      "entity": "Jordan",
+      "group": "Asia",
+      "period": "2024",
+      "iso": "JOR",
+      "value": 12.9
+    },
+    {
+      "entity": "Jordan",
+      "group": "Asia",
+      "period": "2025",
+      "iso": "JOR",
+      "value": 18.4
+    },
+    {
+      "entity": "Jordan",
+      "group": "Asia",
+      "period": "2026",
+      "iso": "JOR",
+      "value": 23.4
+    },
+    {
+      "entity": "Kazakhstan",
+      "group": "Asia",
+      "period": "2020",
+      "iso": "KAZ",
+      "value": 5.1
+    },
+    {
+      "entity": "Kazakhstan",
+      "group": "Asia",
+      "period": "2021",
+      "iso": "KAZ",
+      "value": 6.7
+    },
+    {
+      "entity": "Kazakhstan",
+      "group": "Asia",
+      "period": "2022",
+      "iso": "KAZ",
+      "value": 9.3
+    },
+    {
+      "entity": "Kazakhstan",
+      "group": "Asia",
+      "period": "2023",
+      "iso": "KAZ",
+      "value": 12
+    },
+    {
+      "entity": "Kazakhstan",
+      "group": "Asia",
+      "period": "2024",
+      "iso": "KAZ",
+      "value": 14.7
+    },
+    {
+      "entity": "Kazakhstan",
+      "group": "Asia",
+      "period": "2025",
+      "iso": "KAZ",
+      "value": 20.3
+    },
+    {
+      "entity": "Kazakhstan",
+      "group": "Asia",
+      "period": "2026",
+      "iso": "KAZ",
+      "value": 25.1
+    },
+    {
+      "entity": "Kenya",
+      "group": "Africa",
+      "period": "2020",
+      "iso": "KEN",
+      "value": 2.4
+    },
+    {
+      "entity": "Kenya",
+      "group": "Africa",
+      "period": "2021",
+      "iso": "KEN",
+      "value": 3.2
+    },
+    {
+      "entity": "Kenya",
+      "group": "Africa",
+      "period": "2022",
+      "iso": "KEN",
+      "value": 4.5
+    },
+    {
+      "entity": "Kenya",
+      "group": "Africa",
+      "period": "2023",
+      "iso": "KEN",
+      "value": 6.2
+    },
+    {
+      "entity": "Kenya",
+      "group": "Africa",
+      "period": "2024",
+      "iso": "KEN",
+      "value": 8.1
+    },
+    {
+      "entity": "Kenya",
+      "group": "Africa",
+      "period": "2025",
+      "iso": "KEN",
+      "value": 11.6
+    },
+    {
+      "entity": "Kenya",
+      "group": "Africa",
+      "period": "2026",
+      "iso": "KEN",
+      "value": 13.9
+    },
+    {
+      "entity": "Kiribati",
+      "group": "Asia",
+      "period": "2021",
+      "iso": "KIR",
+      "value": 0.9
+    },
+    {
+      "entity": "Kiribati",
+      "group": "Asia",
+      "period": "2022",
+      "iso": "KIR",
+      "value": 1.2
+    },
+    {
+      "entity": "Kiribati",
+      "group": "Asia",
+      "period": "2023",
+      "iso": "KIR",
+      "value": 1.6
+    },
+    {
+      "entity": "Kiribati",
+      "group": "Asia",
+      "period": "2024",
+      "iso": "KIR",
+      "value": 1.5
+    },
+    {
+      "entity": "Kiribati",
+      "group": "Asia",
+      "period": "2025",
+      "iso": "KIR",
+      "value": 3.4
+    },
+    {
+      "entity": "Kiribati",
+      "group": "Asia",
+      "period": "2026",
+      "iso": "KIR",
+      "value": 4.7
+    },
+    {
+      "entity": "Kuwait",
+      "group": "Asia",
+      "period": "2020",
+      "iso": "KWT",
+      "value": 7.1
+    },
+    {
+      "entity": "Kuwait",
+      "group": "Asia",
+      "period": "2021",
+      "iso": "KWT",
+      "value": 9.2
+    },
+    {
+      "entity": "Kuwait",
+      "group": "Asia",
+      "period": "2022",
+      "iso": "KWT",
+      "value": 10.5
+    },
+    {
+      "entity": "Kuwait",
+      "group": "Asia",
+      "period": "2023",
+      "iso": "KWT",
+      "value": 12.9
+    },
+    {
+      "entity": "Kuwait",
+      "group": "Asia",
+      "period": "2024",
+      "iso": "KWT",
+      "value": 15.4
+    },
+    {
+      "entity": "Kuwait",
+      "group": "Asia",
+      "period": "2025",
+      "iso": "KWT",
+      "value": 20.5
+    },
+    {
+      "entity": "Kuwait",
+      "group": "Asia",
+      "period": "2026",
+      "iso": "KWT",
+      "value": 24.6
+    },
+    {
+      "entity": "Kyrgyz Republic",
+      "group": "Asia",
+      "period": "2020",
+      "iso": "KGZ",
+      "value": 3.2
+    },
+    {
+      "entity": "Kyrgyz Republic",
+      "group": "Asia",
+      "period": "2021",
+      "iso": "KGZ",
+      "value": 4.7
+    },
+    {
+      "entity": "Kyrgyz Republic",
+      "group": "Asia",
+      "period": "2022",
+      "iso": "KGZ",
+      "value": 7.3
+    },
+    {
+      "entity": "Kyrgyz Republic",
+      "group": "Asia",
+      "period": "2023",
+      "iso": "KGZ",
+      "value": 9.6
+    },
+    {
+      "entity": "Kyrgyz Republic",
+      "group": "Asia",
+      "period": "2024",
+      "iso": "KGZ",
+      "value": 11.5
+    },
+    {
+      "entity": "Kyrgyz Republic",
+      "group": "Asia",
+      "period": "2025",
+      "iso": "KGZ",
+      "value": 15.2
+    },
+    {
+      "entity": "Kyrgyz Republic",
+      "group": "Asia",
+      "period": "2026",
+      "iso": "KGZ",
+      "value": 18
+    },
+    {
+      "entity": "Lao",
+      "group": "Asia",
+      "period": "2020",
+      "iso": "LAO",
+      "value": 1.1
+    },
+    {
+      "entity": "Lao",
+      "group": "Asia",
+      "period": "2021",
+      "iso": "LAO",
+      "value": 1.5
+    },
+    {
+      "entity": "Lao",
+      "group": "Asia",
+      "period": "2022",
+      "iso": "LAO",
+      "value": 2
+    },
+    {
+      "entity": "Lao",
+      "group": "Asia",
+      "period": "2023",
+      "iso": "LAO",
+      "value": 2.6
+    },
+    {
+      "entity": "Lao",
+      "group": "Asia",
+      "period": "2024",
+      "iso": "LAO",
+      "value": 3.2
+    },
+    {
+      "entity": "Lao",
+      "group": "Asia",
+      "period": "2025",
+      "iso": "LAO",
+      "value": 4.7
+    },
+    {
+      "entity": "Lao",
+      "group": "Asia",
+      "period": "2026",
+      "iso": "LAO",
+      "value": 5.8
+    },
+    {
+      "entity": "Latvia",
+      "group": "Europe",
+      "period": "2020",
+      "iso": "LVA",
+      "value": 24.4
+    },
+    {
+      "entity": "Latvia",
+      "group": "Europe",
+      "period": "2021",
+      "iso": "LVA",
+      "value": 31.7
+    },
+    {
+      "entity": "Latvia",
+      "group": "Europe",
+      "period": "2022",
+      "iso": "LVA",
+      "value": 42.5
+    },
+    {
+      "entity": "Latvia",
+      "group": "Europe",
+      "period": "2023",
+      "iso": "LVA",
+      "value": 53.3
+    },
+    {
+      "entity": "Latvia",
+      "group": "Europe",
+      "period": "2024",
+      "iso": "LVA",
+      "value": 65
+    },
+    {
+      "entity": "Latvia",
+      "group": "Europe",
+      "period": "2025",
+      "iso": "LVA",
+      "value": 88.1
+    },
+    {
+      "entity": "Latvia",
+      "group": "Europe",
+      "period": "2026",
+      "iso": "LVA",
+      "value": 116.7
+    },
+    {
+      "entity": "Lebanon",
+      "group": "Asia",
+      "period": "2020",
+      "iso": "LBN",
+      "value": 7.5
+    },
+    {
+      "entity": "Lebanon",
+      "group": "Asia",
+      "period": "2021",
+      "iso": "LBN",
+      "value": 10.2
+    },
+    {
+      "entity": "Lebanon",
+      "group": "Asia",
+      "period": "2022",
+      "iso": "LBN",
+      "value": 13
+    },
+    {
+      "entity": "Lebanon",
+      "group": "Asia",
+      "period": "2023",
+      "iso": "LBN",
+      "value": 16.6
+    },
+    {
+      "entity": "Lebanon",
+      "group": "Asia",
+      "period": "2024",
+      "iso": "LBN",
+      "value": 19.8
+    },
+    {
+      "entity": "Lebanon",
+      "group": "Asia",
+      "period": "2025",
+      "iso": "LBN",
+      "value": 26.1
+    },
+    {
+      "entity": "Lesotho",
+      "group": "Africa",
+      "period": "2020",
+      "iso": "LSO",
+      "value": 0.8
+    },
+    {
+      "entity": "Lesotho",
+      "group": "Africa",
+      "period": "2021",
+      "iso": "LSO",
+      "value": 1.1
+    },
+    {
+      "entity": "Lesotho",
+      "group": "Africa",
+      "period": "2022",
+      "iso": "LSO",
+      "value": 1.5
+    },
+    {
+      "entity": "Lesotho",
+      "group": "Africa",
+      "period": "2023",
+      "iso": "LSO",
+      "value": 2
+    },
+    {
+      "entity": "Lesotho",
+      "group": "Africa",
+      "period": "2024",
+      "iso": "LSO",
+      "value": 2.6
+    },
+    {
+      "entity": "Lesotho",
+      "group": "Africa",
+      "period": "2025",
+      "iso": "LSO",
+      "value": 4
+    },
+    {
+      "entity": "Lesotho",
+      "group": "Africa",
+      "period": "2026",
+      "iso": "LSO",
+      "value": 4.8
+    },
+    {
+      "entity": "Liberia",
+      "group": "Africa",
+      "period": "2020",
+      "iso": "LBR",
+      "value": 0.4
+    },
+    {
+      "entity": "Liberia",
+      "group": "Africa",
+      "period": "2021",
+      "iso": "LBR",
+      "value": 0.6
+    },
+    {
+      "entity": "Liberia",
+      "group": "Africa",
+      "period": "2022",
+      "iso": "LBR",
+      "value": 0.8
+    },
+    {
+      "entity": "Liberia",
+      "group": "Africa",
+      "period": "2023",
+      "iso": "LBR",
+      "value": 1
+    },
+    {
+      "entity": "Liberia",
+      "group": "Africa",
+      "period": "2024",
+      "iso": "LBR",
+      "value": 1.2
+    },
+    {
+      "entity": "Liberia",
+      "group": "Africa",
+      "period": "2025",
+      "iso": "LBR",
+      "value": 1.9
+    },
+    {
+      "entity": "Liberia",
+      "group": "Africa",
+      "period": "2026",
+      "iso": "LBR",
+      "value": 2.3
+    },
+    {
+      "entity": "Libya",
+      "group": "Africa",
+      "period": "2020",
+      "iso": "LBY",
+      "value": 1.8
+    },
+    {
+      "entity": "Libya",
+      "group": "Africa",
+      "period": "2021",
+      "iso": "LBY",
+      "value": 2.5
+    },
+    {
+      "entity": "Libya",
+      "group": "Africa",
+      "period": "2022",
+      "iso": "LBY",
+      "value": 3.3
+    },
+    {
+      "entity": "Libya",
+      "group": "Africa",
+      "period": "2023",
+      "iso": "LBY",
+      "value": 4.3
+    },
+    {
+      "entity": "Libya",
+      "group": "Africa",
+      "period": "2024",
+      "iso": "LBY",
+      "value": 5.6
+    },
+    {
+      "entity": "Libya",
+      "group": "Africa",
+      "period": "2025",
+      "iso": "LBY",
+      "value": 8.9
+    },
+    {
+      "entity": "Libya",
+      "group": "Africa",
+      "period": "2026",
+      "iso": "LBY",
+      "value": 11.1
+    },
+    {
+      "entity": "Liechtenstein",
+      "group": "Europe",
+      "period": "2020",
+      "iso": "LIE",
+      "value": 22.5
+    },
+    {
+      "entity": "Liechtenstein",
+      "group": "Europe",
+      "period": "2021",
+      "iso": "LIE",
+      "value": 27.9
+    },
+    {
+      "entity": "Liechtenstein",
+      "group": "Europe",
+      "period": "2022",
+      "iso": "LIE",
+      "value": 35
+    },
+    {
+      "entity": "Liechtenstein",
+      "group": "Europe",
+      "period": "2023",
+      "iso": "LIE",
+      "value": 42.5
+    },
+    {
+      "entity": "Liechtenstein",
+      "group": "Europe",
+      "period": "2024",
+      "iso": "LIE",
+      "value": 51.6
+    },
+    {
+      "entity": "Liechtenstein",
+      "group": "Europe",
+      "period": "2025",
+      "iso": "LIE",
+      "value": 65.6
+    },
+    {
+      "entity": "Liechtenstein",
+      "group": "Europe",
+      "period": "2026",
+      "iso": "LIE",
+      "value": 78.2
+    },
+    {
+      "entity": "Lithuania",
+      "group": "Europe",
+      "period": "2020",
+      "iso": "LTU",
+      "value": 24.9
+    },
+    {
+      "entity": "Lithuania",
+      "group": "Europe",
+      "period": "2021",
+      "iso": "LTU",
+      "value": 31.2
+    },
+    {
+      "entity": "Lithuania",
+      "group": "Europe",
+      "period": "2022",
+      "iso": "LTU",
+      "value": 39.7
+    },
+    {
+      "entity": "Lithuania",
+      "group": "Europe",
+      "period": "2023",
+      "iso": "LTU",
+      "value": 47.9
+    },
+    {
+      "entity": "Lithuania",
+      "group": "Europe",
+      "period": "2024",
+      "iso": "LTU",
+      "value": 57.5
+    },
+    {
+      "entity": "Lithuania",
+      "group": "Europe",
+      "period": "2025",
+      "iso": "LTU",
+      "value": 72.1
+    },
+    {
+      "entity": "Lithuania",
+      "group": "Europe",
+      "period": "2026",
+      "iso": "LTU",
+      "value": 86.6
+    },
+    {
+      "entity": "Luxembourg",
+      "group": "Europe",
+      "period": "2020",
+      "iso": "LUX",
+      "value": 29.5
+    },
+    {
+      "entity": "Luxembourg",
+      "group": "Europe",
+      "period": "2021",
+      "iso": "LUX",
+      "value": 37.2
+    },
+    {
+      "entity": "Luxembourg",
+      "group": "Europe",
+      "period": "2022",
+      "iso": "LUX",
+      "value": 46.6
+    },
+    {
+      "entity": "Luxembourg",
+      "group": "Europe",
+      "period": "2023",
+      "iso": "LUX",
+      "value": 59.2
+    },
+    {
+      "entity": "Luxembourg",
+      "group": "Europe",
+      "period": "2024",
+      "iso": "LUX",
+      "value": 69.6
+    },
+    {
+      "entity": "Luxembourg",
+      "group": "Europe",
+      "period": "2025",
+      "iso": "LUX",
+      "value": 84.1
+    },
+    {
+      "entity": "Luxembourg",
+      "group": "Europe",
+      "period": "2026",
+      "iso": "LUX",
+      "value": 97.8
+    },
+    {
+      "entity": "Macao, China",
+      "group": "Asia",
+      "period": "2020",
+      "iso": "MAC",
+      "value": 15.7
+    },
+    {
+      "entity": "Macao, China",
+      "group": "Asia",
+      "period": "2021",
+      "iso": "MAC",
+      "value": 19.6
+    },
+    {
+      "entity": "Macao, China",
+      "group": "Asia",
+      "period": "2022",
+      "iso": "MAC",
+      "value": 25.1
+    },
+    {
+      "entity": "Macao, China",
+      "group": "Asia",
+      "period": "2023",
+      "iso": "MAC",
+      "value": 32.5
+    },
+    {
+      "entity": "Macao, China",
+      "group": "Asia",
+      "period": "2024",
+      "iso": "MAC",
+      "value": 40
+    },
+    {
+      "entity": "Macao, China",
+      "group": "Asia",
+      "period": "2025",
+      "iso": "MAC",
+      "value": 53.9
+    },
+    {
+      "entity": "Macao, China",
+      "group": "Asia",
+      "period": "2026",
+      "iso": "MAC",
+      "value": 62.3
+    },
+    {
+      "entity": "Madagascar",
+      "group": "Africa",
+      "period": "2020",
+      "iso": "MDG",
+      "value": 0.5
+    },
+    {
+      "entity": "Madagascar",
+      "group": "Africa",
+      "period": "2021",
+      "iso": "MDG",
+      "value": 0.7
+    },
+    {
+      "entity": "Madagascar",
+      "group": "Africa",
+      "period": "2022",
+      "iso": "MDG",
+      "value": 0.9
+    },
+    {
+      "entity": "Madagascar",
+      "group": "Africa",
+      "period": "2023",
+      "iso": "MDG",
+      "value": 1.2
+    },
+    {
+      "entity": "Madagascar",
+      "group": "Africa",
+      "period": "2024",
+      "iso": "MDG",
+      "value": 1.5
+    },
+    {
+      "entity": "Madagascar",
+      "group": "Africa",
+      "period": "2025",
+      "iso": "MDG",
+      "value": 2.3
+    },
+    {
+      "entity": "Madagascar",
+      "group": "Africa",
+      "period": "2026",
+      "iso": "MDG",
+      "value": 2.8
+    },
+    {
+      "entity": "Malawi",
+      "group": "Africa",
+      "period": "2020",
+      "iso": "MWI",
+      "value": 0.2
+    },
+    {
+      "entity": "Malawi",
+      "group": "Africa",
+      "period": "2021",
+      "iso": "MWI",
+      "value": 0.3
+    },
+    {
+      "entity": "Malawi",
+      "group": "Africa",
+      "period": "2022",
+      "iso": "MWI",
+      "value": 0.4
+    },
+    {
+      "entity": "Malawi",
+      "group": "Africa",
+      "period": "2023",
+      "iso": "MWI",
+      "value": 0.6
+    },
+    {
+      "entity": "Malawi",
+      "group": "Africa",
+      "period": "2024",
+      "iso": "MWI",
+      "value": 0.9
+    },
+    {
+      "entity": "Malawi",
+      "group": "Africa",
+      "period": "2025",
+      "iso": "MWI",
+      "value": 1.3
+    },
+    {
+      "entity": "Malawi",
+      "group": "Africa",
+      "period": "2026",
+      "iso": "MWI",
+      "value": 1.6
+    },
+    {
+      "entity": "Malaysia",
+      "group": "Asia",
+      "period": "2020",
+      "iso": "MYS",
+      "value": 9.4
+    },
+    {
+      "entity": "Malaysia",
+      "group": "Asia",
+      "period": "2021",
+      "iso": "MYS",
+      "value": 12.9
+    },
+    {
+      "entity": "Malaysia",
+      "group": "Asia",
+      "period": "2022",
+      "iso": "MYS",
+      "value": 16.3
+    },
+    {
+      "entity": "Malaysia",
+      "group": "Asia",
+      "period": "2023",
+      "iso": "MYS",
+      "value": 20.6
+    },
+    {
+      "entity": "Malaysia",
+      "group": "Asia",
+      "period": "2024",
+      "iso": "MYS",
+      "value": 24.4
+    },
+    {
+      "entity": "Malaysia",
+      "group": "Asia",
+      "period": "2025",
+      "iso": "MYS",
+      "value": 31.3
+    },
+    {
+      "entity": "Malaysia",
+      "group": "Asia",
+      "period": "2026",
+      "iso": "MYS",
+      "value": 36.7
+    },
+    {
+      "entity": "Maldives",
+      "group": "Asia",
+      "period": "2020",
+      "iso": "MDV",
+      "value": 14.3
+    },
+    {
+      "entity": "Maldives",
+      "group": "Asia",
+      "period": "2021",
+      "iso": "MDV",
+      "value": 20.1
+    },
+    {
+      "entity": "Maldives",
+      "group": "Asia",
+      "period": "2022",
+      "iso": "MDV",
+      "value": 25.4
+    },
+    {
+      "entity": "Maldives",
+      "group": "Asia",
+      "period": "2023",
+      "iso": "MDV",
+      "value": 32.2
+    },
+    {
+      "entity": "Maldives",
+      "group": "Asia",
+      "period": "2024",
+      "iso": "MDV",
+      "value": 38.5
+    },
+    {
+      "entity": "Maldives",
+      "group": "Asia",
+      "period": "2025",
+      "iso": "MDV",
+      "value": 51.2
+    },
+    {
+      "entity": "Maldives",
+      "group": "Asia",
+      "period": "2026",
+      "iso": "MDV",
+      "value": 60.3
+    },
+    {
+      "entity": "Mali",
+      "group": "Africa",
+      "period": "2020",
+      "iso": "MLI",
+      "value": 0.1
+    },
+    {
+      "entity": "Mali",
+      "group": "Africa",
+      "period": "2021",
+      "iso": "MLI",
+      "value": 0.2
+    },
+    {
+      "entity": "Mali",
+      "group": "Africa",
+      "period": "2022",
+      "iso": "MLI",
+      "value": 0.3
+    },
+    {
+      "entity": "Mali",
+      "group": "Africa",
+      "period": "2023",
+      "iso": "MLI",
+      "value": 0.4
+    },
+    {
+      "entity": "Mali",
+      "group": "Africa",
+      "period": "2024",
+      "iso": "MLI",
+      "value": 0.5
+    },
+    {
+      "entity": "Mali",
+      "group": "Africa",
+      "period": "2025",
+      "iso": "MLI",
+      "value": 0.8
+    },
+    {
+      "entity": "Mali",
+      "group": "Africa",
+      "period": "2026",
+      "iso": "MLI",
+      "value": 0.9
+    },
+    {
+      "entity": "Malta",
+      "group": "Europe",
+      "period": "2020",
+      "iso": "MLT",
+      "value": 29.5
+    },
+    {
+      "entity": "Malta",
+      "group": "Europe",
+      "period": "2021",
+      "iso": "MLT",
+      "value": 35.7
+    },
+    {
+      "entity": "Malta",
+      "group": "Europe",
+      "period": "2022",
+      "iso": "MLT",
+      "value": 44.2
+    },
+    {
+      "entity": "Malta",
+      "group": "Europe",
+      "period": "2023",
+      "iso": "MLT",
+      "value": 51.5
+    },
+    {
+      "entity": "Malta",
+      "group": "Europe",
+      "period": "2024",
+      "iso": "MLT",
+      "value": 58.1
+    },
+    {
+      "entity": "Malta",
+      "group": "Europe",
+      "period": "2025",
+      "iso": "MLT",
+      "value": 70.6
+    },
+    {
+      "entity": "Malta",
+      "group": "Europe",
+      "period": "2026",
+      "iso": "MLT",
+      "value": 81.5
+    },
+    {
+      "entity": "Marshall Islands",
+      "group": "Asia",
+      "period": "2020",
+      "iso": "MHL",
+      "value": 2.8
+    },
+    {
+      "entity": "Marshall Islands",
+      "group": "Asia",
+      "period": "2021",
+      "iso": "MHL",
+      "value": 3.2
+    },
+    {
+      "entity": "Marshall Islands",
+      "group": "Asia",
+      "period": "2022",
+      "iso": "MHL",
+      "value": 4
+    },
+    {
+      "entity": "Marshall Islands",
+      "group": "Asia",
+      "period": "2023",
+      "iso": "MHL",
+      "value": 4.7
+    },
+    {
+      "entity": "Marshall Islands",
+      "group": "Asia",
+      "period": "2024",
+      "iso": "MHL",
+      "value": 6.1
+    },
+    {
+      "entity": "Marshall Islands",
+      "group": "Asia",
+      "period": "2025",
+      "iso": "MHL",
+      "value": 8.2
+    },
+    {
+      "entity": "Marshall Islands",
+      "group": "Asia",
+      "period": "2026",
+      "iso": "MHL",
+      "value": 10.3
+    },
+    {
+      "entity": "Mauritania",
+      "group": "Africa",
+      "period": "2020",
+      "iso": "MRT",
+      "value": 0.5
+    },
+    {
+      "entity": "Mauritania",
+      "group": "Africa",
+      "period": "2021",
+      "iso": "MRT",
+      "value": 0.7
+    },
+    {
+      "entity": "Mauritania",
+      "group": "Africa",
+      "period": "2022",
+      "iso": "MRT",
+      "value": 1
+    },
+    {
+      "entity": "Mauritania",
+      "group": "Africa",
+      "period": "2023",
+      "iso": "MRT",
+      "value": 1.4
+    },
+    {
+      "entity": "Mauritania",
+      "group": "Africa",
+      "period": "2024",
+      "iso": "MRT",
+      "value": 1.9
+    },
+    {
+      "entity": "Mauritania",
+      "group": "Africa",
+      "period": "2025",
+      "iso": "MRT",
+      "value": 3.1
+    },
+    {
+      "entity": "Mauritania",
+      "group": "Africa",
+      "period": "2026",
+      "iso": "MRT",
+      "value": 3.9
+    },
+    {
+      "entity": "Mauritius",
+      "group": "Africa",
+      "period": "2020",
+      "iso": "MUS",
+      "value": 10.9
+    },
+    {
+      "entity": "Mauritius",
+      "group": "Africa",
+      "period": "2021",
+      "iso": "MUS",
+      "value": 14
+    },
+    {
+      "entity": "Mauritius",
+      "group": "Africa",
+      "period": "2022",
+      "iso": "MUS",
+      "value": 18.6
+    },
+    {
+      "entity": "Mauritius",
+      "group": "Africa",
+      "period": "2023",
+      "iso": "MUS",
+      "value": 22.6
+    },
+    {
+      "entity": "Mauritius",
+      "group": "Africa",
+      "period": "2024",
+      "iso": "MUS",
+      "value": 27
+    },
+    {
+      "entity": "Mauritius",
+      "group": "Africa",
+      "period": "2025",
+      "iso": "MUS",
+      "value": 36.9
+    },
+    {
+      "entity": "Mauritius",
+      "group": "Africa",
+      "period": "2026",
+      "iso": "MUS",
+      "value": 42.8
+    },
+    {
+      "entity": "Mexico",
+      "group": "Americas",
+      "period": "2020",
+      "iso": "MEX",
+      "value": 5.7
+    },
+    {
+      "entity": "Mexico",
+      "group": "Americas",
+      "period": "2021",
+      "iso": "MEX",
+      "value": 8.1
+    },
+    {
+      "entity": "Mexico",
+      "group": "Americas",
+      "period": "2022",
+      "iso": "MEX",
+      "value": 10.3
+    },
+    {
+      "entity": "Mexico",
+      "group": "Americas",
+      "period": "2023",
+      "iso": "MEX",
+      "value": 12.8
+    },
+    {
+      "entity": "Mexico",
+      "group": "Americas",
+      "period": "2024",
+      "iso": "MEX",
+      "value": 15.2
+    },
+    {
+      "entity": "Mexico",
+      "group": "Americas",
+      "period": "2025",
+      "iso": "MEX",
+      "value": 19.8
+    },
+    {
+      "entity": "Mexico",
+      "group": "Americas",
+      "period": "2026",
+      "iso": "MEX",
+      "value": 23.2
+    },
+    {
+      "entity": "Micronesia, Fed. Sts.",
+      "group": "Asia",
+      "period": "2020",
+      "iso": "FSM",
+      "value": 1.7
+    },
+    {
+      "entity": "Micronesia, Fed. Sts.",
+      "group": "Asia",
+      "period": "2021",
+      "iso": "FSM",
+      "value": 2.2
+    },
+    {
+      "entity": "Micronesia, Fed. Sts.",
+      "group": "Asia",
+      "period": "2022",
+      "iso": "FSM",
+      "value": 2.6
+    },
+    {
+      "entity": "Micronesia, Fed. Sts.",
+      "group": "Asia",
+      "period": "2023",
+      "iso": "FSM",
+      "value": 3.3
+    },
+    {
+      "entity": "Micronesia, Fed. Sts.",
+      "group": "Asia",
+      "period": "2024",
+      "iso": "FSM",
+      "value": 4.6
+    },
+    {
+      "entity": "Micronesia, Fed. Sts.",
+      "group": "Asia",
+      "period": "2025",
+      "iso": "FSM",
+      "value": 6.9
+    },
+    {
+      "entity": "Micronesia, Fed. Sts.",
+      "group": "Asia",
+      "period": "2026",
+      "iso": "FSM",
+      "value": 8
+    },
+    {
+      "entity": "Moldova",
+      "group": "Europe",
+      "period": "2020",
+      "iso": "MDA",
+      "value": 13.7
+    },
+    {
+      "entity": "Moldova",
+      "group": "Europe",
+      "period": "2021",
+      "iso": "MDA",
+      "value": 17.7
+    },
+    {
+      "entity": "Moldova",
+      "group": "Europe",
+      "period": "2022",
+      "iso": "MDA",
+      "value": 23.3
+    },
+    {
+      "entity": "Moldova",
+      "group": "Europe",
+      "period": "2023",
+      "iso": "MDA",
+      "value": 30.7
+    },
+    {
+      "entity": "Moldova",
+      "group": "Europe",
+      "period": "2024",
+      "iso": "MDA",
+      "value": 38.3
+    },
+    {
+      "entity": "Moldova",
+      "group": "Europe",
+      "period": "2025",
+      "iso": "MDA",
+      "value": 51.4
+    },
+    {
+      "entity": "Moldova",
+      "group": "Europe",
+      "period": "2026",
+      "iso": "MDA",
+      "value": 66.4
+    },
+    {
+      "entity": "Mongolia",
+      "group": "Asia",
+      "period": "2020",
+      "iso": "MNG",
+      "value": 5.6
+    },
+    {
+      "entity": "Mongolia",
+      "group": "Asia",
+      "period": "2021",
+      "iso": "MNG",
+      "value": 7.7
+    },
+    {
+      "entity": "Mongolia",
+      "group": "Asia",
+      "period": "2022",
+      "iso": "MNG",
+      "value": 10
+    },
+    {
+      "entity": "Mongolia",
+      "group": "Asia",
+      "period": "2023",
+      "iso": "MNG",
+      "value": 13.6
+    },
+    {
+      "entity": "Mongolia",
+      "group": "Asia",
+      "period": "2024",
+      "iso": "MNG",
+      "value": 16.6
+    },
+    {
+      "entity": "Mongolia",
+      "group": "Asia",
+      "period": "2025",
+      "iso": "MNG",
+      "value": 22.5
+    },
+    {
+      "entity": "Mongolia",
+      "group": "Asia",
+      "period": "2026",
+      "iso": "MNG",
+      "value": 27.5
+    },
+    {
+      "entity": "Montenegro",
+      "group": "Europe",
+      "period": "2020",
+      "iso": "MNE",
+      "value": 10.6
+    },
+    {
+      "entity": "Montenegro",
+      "group": "Europe",
+      "period": "2021",
+      "iso": "MNE",
+      "value": 13.6
+    },
+    {
+      "entity": "Montenegro",
+      "group": "Europe",
+      "period": "2022",
+      "iso": "MNE",
+      "value": 22
+    },
+    {
+      "entity": "Montenegro",
+      "group": "Europe",
+      "period": "2023",
+      "iso": "MNE",
+      "value": 31.3
+    },
+    {
+      "entity": "Montenegro",
+      "group": "Europe",
+      "period": "2024",
+      "iso": "MNE",
+      "value": 36.2
+    },
+    {
+      "entity": "Montenegro",
+      "group": "Europe",
+      "period": "2025",
+      "iso": "MNE",
+      "value": 44.1
+    },
+    {
+      "entity": "Montenegro",
+      "group": "Europe",
+      "period": "2026",
+      "iso": "MNE",
+      "value": 50.3
+    },
+    {
+      "entity": "Morocco",
+      "group": "Africa",
+      "period": "2020",
+      "iso": "MAR",
+      "value": 5.3
+    },
+    {
+      "entity": "Morocco",
+      "group": "Africa",
+      "period": "2021",
+      "iso": "MAR",
+      "value": 7.3
+    },
+    {
+      "entity": "Morocco",
+      "group": "Africa",
+      "period": "2022",
+      "iso": "MAR",
+      "value": 9.6
+    },
+    {
+      "entity": "Morocco",
+      "group": "Africa",
+      "period": "2023",
+      "iso": "MAR",
+      "value": 12.9
+    },
+    {
+      "entity": "Morocco",
+      "group": "Africa",
+      "period": "2024",
+      "iso": "MAR",
+      "value": 15.9
+    },
+    {
+      "entity": "Morocco",
+      "group": "Africa",
+      "period": "2025",
+      "iso": "MAR",
+      "value": 21.8
+    },
+    {
+      "entity": "Morocco",
+      "group": "Africa",
+      "period": "2026",
+      "iso": "MAR",
+      "value": 26.2
+    },
+    {
+      "entity": "Mozambique",
+      "group": "Africa",
+      "period": "2020",
+      "iso": "MOZ",
+      "value": 0.3
+    },
+    {
+      "entity": "Mozambique",
+      "group": "Africa",
+      "period": "2021",
+      "iso": "MOZ",
+      "value": 0.3
+    },
+    {
+      "entity": "Mozambique",
+      "group": "Africa",
+      "period": "2022",
+      "iso": "MOZ",
+      "value": 0.4
+    },
+    {
+      "entity": "Mozambique",
+      "group": "Africa",
+      "period": "2023",
+      "iso": "MOZ",
+      "value": 0.6
+    },
+    {
+      "entity": "Mozambique",
+      "group": "Africa",
+      "period": "2024",
+      "iso": "MOZ",
+      "value": 0.7
+    },
+    {
+      "entity": "Mozambique",
+      "group": "Africa",
+      "period": "2025",
+      "iso": "MOZ",
+      "value": 1.2
+    },
+    {
+      "entity": "Mozambique",
+      "group": "Africa",
+      "period": "2026",
+      "iso": "MOZ",
+      "value": 1.5
+    },
+    {
+      "entity": "Myanmar",
+      "group": "Asia",
+      "period": "2020",
+      "iso": "MMR",
+      "value": 1.3
+    },
+    {
+      "entity": "Myanmar",
+      "group": "Asia",
+      "period": "2021",
+      "iso": "MMR",
+      "value": 1.6
+    },
+    {
+      "entity": "Myanmar",
+      "group": "Asia",
+      "period": "2022",
+      "iso": "MMR",
+      "value": 1.9
+    },
+    {
+      "entity": "Myanmar",
+      "group": "Asia",
+      "period": "2023",
+      "iso": "MMR",
+      "value": 2.5
+    },
+    {
+      "entity": "Myanmar",
+      "group": "Asia",
+      "period": "2024",
+      "iso": "MMR",
+      "value": 2.7
+    },
+    {
+      "entity": "Myanmar",
+      "group": "Asia",
+      "period": "2025",
+      "iso": "MMR",
+      "value": 3.3
+    },
+    {
+      "entity": "Myanmar",
+      "group": "Asia",
+      "period": "2026",
+      "iso": "MMR",
+      "value": 3.9
+    },
+    {
+      "entity": "Namibia",
+      "group": "Africa",
+      "period": "2020",
+      "iso": "NAM",
+      "value": 1.4
+    },
+    {
+      "entity": "Namibia",
+      "group": "Africa",
+      "period": "2021",
+      "iso": "NAM",
+      "value": 2.1
+    },
+    {
+      "entity": "Namibia",
+      "group": "Africa",
+      "period": "2022",
+      "iso": "NAM",
+      "value": 2.8
+    },
+    {
+      "entity": "Namibia",
+      "group": "Africa",
+      "period": "2023",
+      "iso": "NAM",
+      "value": 3.6
+    },
+    {
+      "entity": "Namibia",
+      "group": "Africa",
+      "period": "2024",
+      "iso": "NAM",
+      "value": 4.7
+    },
+    {
+      "entity": "Namibia",
+      "group": "Africa",
+      "period": "2025",
+      "iso": "NAM",
+      "value": 6.5
+    },
+    {
+      "entity": "Namibia",
+      "group": "Africa",
+      "period": "2026",
+      "iso": "NAM",
+      "value": 7.9
+    },
+    {
+      "entity": "Nauru",
+      "group": "Asia",
+      "period": "2026",
+      "iso": "NRU",
+      "value": 10.1
+    },
+    {
+      "entity": "Nepal",
+      "group": "Asia",
+      "period": "2020",
+      "iso": "NPL",
+      "value": 3.3
+    },
+    {
+      "entity": "Nepal",
+      "group": "Asia",
+      "period": "2021",
+      "iso": "NPL",
+      "value": 4.5
+    },
+    {
+      "entity": "Nepal",
+      "group": "Asia",
+      "period": "2022",
+      "iso": "NPL",
+      "value": 6.3
+    },
+    {
+      "entity": "Nepal",
+      "group": "Asia",
+      "period": "2023",
+      "iso": "NPL",
+      "value": 8.5
+    },
+    {
+      "entity": "Nepal",
+      "group": "Asia",
+      "period": "2024",
+      "iso": "NPL",
+      "value": 10.8
+    },
+    {
+      "entity": "Nepal",
+      "group": "Asia",
+      "period": "2025",
+      "iso": "NPL",
+      "value": 15
+    },
+    {
+      "entity": "Nepal",
+      "group": "Asia",
+      "period": "2026",
+      "iso": "NPL",
+      "value": 18.1
+    },
+    {
+      "entity": "Netherlands",
+      "group": "Europe",
+      "period": "2020",
+      "iso": "NLD",
+      "value": 38.8
+    },
+    {
+      "entity": "Netherlands",
+      "group": "Europe",
+      "period": "2021",
+      "iso": "NLD",
+      "value": 47.5
+    },
+    {
+      "entity": "Netherlands",
+      "group": "Europe",
+      "period": "2022",
+      "iso": "NLD",
+      "value": 58.6
+    },
+    {
+      "entity": "Netherlands",
+      "group": "Europe",
+      "period": "2023",
+      "iso": "NLD",
+      "value": 70.8
+    },
+    {
+      "entity": "Netherlands",
+      "group": "Europe",
+      "period": "2024",
+      "iso": "NLD",
+      "value": 84
+    },
+    {
+      "entity": "Netherlands",
+      "group": "Europe",
+      "period": "2025",
+      "iso": "NLD",
+      "value": 111.1
+    },
+    {
+      "entity": "Netherlands",
+      "group": "Europe",
+      "period": "2026",
+      "iso": "NLD",
+      "value": 132.2
+    },
+    {
+      "entity": "New Zealand",
+      "group": "Asia",
+      "period": "2020",
+      "iso": "NZL",
+      "value": 33.1
+    },
+    {
+      "entity": "New Zealand",
+      "group": "Asia",
+      "period": "2021",
+      "iso": "NZL",
+      "value": 40.1
+    },
+    {
+      "entity": "New Zealand",
+      "group": "Asia",
+      "period": "2022",
+      "iso": "NZL",
+      "value": 47.8
+    },
+    {
+      "entity": "New Zealand",
+      "group": "Asia",
+      "period": "2023",
+      "iso": "NZL",
+      "value": 56
+    },
+    {
+      "entity": "New Zealand",
+      "group": "Asia",
+      "period": "2024",
+      "iso": "NZL",
+      "value": 64.5
+    },
+    {
+      "entity": "New Zealand",
+      "group": "Asia",
+      "period": "2025",
+      "iso": "NZL",
+      "value": 77.9
+    },
+    {
+      "entity": "New Zealand",
+      "group": "Asia",
+      "period": "2026",
+      "iso": "NZL",
+      "value": 88.9
+    },
+    {
+      "entity": "Nicaragua",
+      "group": "Americas",
+      "period": "2020",
+      "iso": "NIC",
+      "value": 2.3
+    },
+    {
+      "entity": "Nicaragua",
+      "group": "Americas",
+      "period": "2021",
+      "iso": "NIC",
+      "value": 3.1
+    },
+    {
+      "entity": "Nicaragua",
+      "group": "Americas",
+      "period": "2022",
+      "iso": "NIC",
+      "value": 4.1
+    },
+    {
+      "entity": "Nicaragua",
+      "group": "Americas",
+      "period": "2023",
+      "iso": "NIC",
+      "value": 5.5
+    },
+    {
+      "entity": "Nicaragua",
+      "group": "Americas",
+      "period": "2024",
+      "iso": "NIC",
+      "value": 6.8
+    },
+    {
+      "entity": "Nicaragua",
+      "group": "Americas",
+      "period": "2025",
+      "iso": "NIC",
+      "value": 9.6
+    },
+    {
+      "entity": "Nicaragua",
+      "group": "Americas",
+      "period": "2026",
+      "iso": "NIC",
+      "value": 11.3
+    },
+    {
+      "entity": "Niger",
+      "group": "Africa",
+      "period": "2020",
+      "iso": "NER",
+      "value": 0.1
+    },
+    {
+      "entity": "Niger",
+      "group": "Africa",
+      "period": "2021",
+      "iso": "NER",
+      "value": 0.1
+    },
+    {
+      "entity": "Niger",
+      "group": "Africa",
+      "period": "2022",
+      "iso": "NER",
+      "value": 0.1
+    },
+    {
+      "entity": "Niger",
+      "group": "Africa",
+      "period": "2023",
+      "iso": "NER",
+      "value": 0.2
+    },
+    {
+      "entity": "Niger",
+      "group": "Africa",
+      "period": "2024",
+      "iso": "NER",
+      "value": 0.2
+    },
+    {
+      "entity": "Niger",
+      "group": "Africa",
+      "period": "2025",
+      "iso": "NER",
+      "value": 0.3
+    },
+    {
+      "entity": "Niger",
+      "group": "Africa",
+      "period": "2026",
+      "iso": "NER",
+      "value": 0.4
+    },
+    {
+      "entity": "Nigeria",
+      "group": "Africa",
+      "period": "2020",
+      "iso": "NGA",
+      "value": 1.2
+    },
+    {
+      "entity": "Nigeria",
+      "group": "Africa",
+      "period": "2021",
+      "iso": "NGA",
+      "value": 1.8
+    },
+    {
+      "entity": "Nigeria",
+      "group": "Africa",
+      "period": "2022",
+      "iso": "NGA",
+      "value": 3
+    },
+    {
+      "entity": "Nigeria",
+      "group": "Africa",
+      "period": "2023",
+      "iso": "NGA",
+      "value": 4.1
+    },
+    {
+      "entity": "Nigeria",
+      "group": "Africa",
+      "period": "2024",
+      "iso": "NGA",
+      "value": 5.2
+    },
+    {
+      "entity": "Nigeria",
+      "group": "Africa",
+      "period": "2025",
+      "iso": "NGA",
+      "value": 7.1
+    },
+    {
+      "entity": "Nigeria",
+      "group": "Africa",
+      "period": "2026",
+      "iso": "NGA",
+      "value": 8.1
+    },
+    {
+      "entity": "North Macedonia",
+      "group": "Europe",
+      "period": "2020",
+      "iso": "MKD",
+      "value": 15.8
+    },
+    {
+      "entity": "North Macedonia",
+      "group": "Europe",
+      "period": "2021",
+      "iso": "MKD",
+      "value": 20.2
+    },
+    {
+      "entity": "North Macedonia",
+      "group": "Europe",
+      "period": "2022",
+      "iso": "MKD",
+      "value": 25.2
+    },
+    {
+      "entity": "North Macedonia",
+      "group": "Europe",
+      "period": "2023",
+      "iso": "MKD",
+      "value": 30.4
+    },
+    {
+      "entity": "North Macedonia",
+      "group": "Europe",
+      "period": "2024",
+      "iso": "MKD",
+      "value": 35.2
+    },
+    {
+      "entity": "North Macedonia",
+      "group": "Europe",
+      "period": "2025",
+      "iso": "MKD",
+      "value": 42.4
+    },
+    {
+      "entity": "North Macedonia",
+      "group": "Europe",
+      "period": "2026",
+      "iso": "MKD",
+      "value": 48
+    },
+    {
+      "entity": "Norway",
+      "group": "Europe",
+      "period": "2020",
+      "iso": "NOR",
+      "value": 35.1
+    },
+    {
+      "entity": "Norway",
+      "group": "Europe",
+      "period": "2021",
+      "iso": "NOR",
+      "value": 42.3
+    },
+    {
+      "entity": "Norway",
+      "group": "Europe",
+      "period": "2022",
+      "iso": "NOR",
+      "value": 50.7
+    },
+    {
+      "entity": "Norway",
+      "group": "Europe",
+      "period": "2023",
+      "iso": "NOR",
+      "value": 59.6
+    },
+    {
+      "entity": "Norway",
+      "group": "Europe",
+      "period": "2024",
+      "iso": "NOR",
+      "value": 68.4
+    },
+    {
+      "entity": "Norway",
+      "group": "Europe",
+      "period": "2025",
+      "iso": "NOR",
+      "value": 84.2
+    },
+    {
+      "entity": "Norway",
+      "group": "Europe",
+      "period": "2026",
+      "iso": "NOR",
+      "value": 96.8
+    },
+    {
+      "entity": "Oman",
+      "group": "Asia",
+      "period": "2020",
+      "iso": "OMN",
+      "value": 4.4
+    },
+    {
+      "entity": "Oman",
+      "group": "Asia",
+      "period": "2021",
+      "iso": "OMN",
+      "value": 5.9
+    },
+    {
+      "entity": "Oman",
+      "group": "Asia",
+      "period": "2022",
+      "iso": "OMN",
+      "value": 6.9
+    },
+    {
+      "entity": "Oman",
+      "group": "Asia",
+      "period": "2023",
+      "iso": "OMN",
+      "value": 9
+    },
+    {
+      "entity": "Oman",
+      "group": "Asia",
+      "period": "2024",
+      "iso": "OMN",
+      "value": 11.1
+    },
+    {
+      "entity": "Oman",
+      "group": "Asia",
+      "period": "2025",
+      "iso": "OMN",
+      "value": 16.2
+    },
+    {
+      "entity": "Oman",
+      "group": "Asia",
+      "period": "2026",
+      "iso": "OMN",
+      "value": 19.9
+    },
+    {
+      "entity": "Pakistan",
+      "group": "Asia",
+      "period": "2020",
+      "iso": "PAK",
+      "value": 2
+    },
+    {
+      "entity": "Pakistan",
+      "group": "Asia",
+      "period": "2021",
+      "iso": "PAK",
+      "value": 2.7
+    },
+    {
+      "entity": "Pakistan",
+      "group": "Asia",
+      "period": "2022",
+      "iso": "PAK",
+      "value": 3.7
+    },
+    {
+      "entity": "Pakistan",
+      "group": "Asia",
+      "period": "2023",
+      "iso": "PAK",
+      "value": 5.2
+    },
+    {
+      "entity": "Pakistan",
+      "group": "Asia",
+      "period": "2024",
+      "iso": "PAK",
+      "value": 6.7
+    },
+    {
+      "entity": "Pakistan",
+      "group": "Asia",
+      "period": "2025",
+      "iso": "PAK",
+      "value": 9.5
+    },
+    {
+      "entity": "Pakistan",
+      "group": "Asia",
+      "period": "2026",
+      "iso": "PAK",
+      "value": 11.4
+    },
+    {
+      "entity": "Palau",
+      "group": "Asia",
+      "period": "2020",
+      "iso": "PLW",
+      "value": 6.7
+    },
+    {
+      "entity": "Palau",
+      "group": "Asia",
+      "period": "2021",
+      "iso": "PLW",
+      "value": 8.1
+    },
+    {
+      "entity": "Palau",
+      "group": "Asia",
+      "period": "2022",
+      "iso": "PLW",
+      "value": 10.2
+    },
+    {
+      "entity": "Palau",
+      "group": "Asia",
+      "period": "2023",
+      "iso": "PLW",
+      "value": 13.2
+    },
+    {
+      "entity": "Palau",
+      "group": "Asia",
+      "period": "2024",
+      "iso": "PLW",
+      "value": 15.9
+    },
+    {
+      "entity": "Palau",
+      "group": "Asia",
+      "period": "2025",
+      "iso": "PLW",
+      "value": 20.4
+    },
+    {
+      "entity": "Palau",
+      "group": "Asia",
+      "period": "2026",
+      "iso": "PLW",
+      "value": 25.2
+    },
+    {
+      "entity": "Panama",
+      "group": "Americas",
+      "period": "2020",
+      "iso": "PAN",
+      "value": 5.6
+    },
+    {
+      "entity": "Panama",
+      "group": "Americas",
+      "period": "2021",
+      "iso": "PAN",
+      "value": 7.4
+    },
+    {
+      "entity": "Panama",
+      "group": "Americas",
+      "period": "2022",
+      "iso": "PAN",
+      "value": 9.3
+    },
+    {
+      "entity": "Panama",
+      "group": "Americas",
+      "period": "2023",
+      "iso": "PAN",
+      "value": 11.7
+    },
+    {
+      "entity": "Panama",
+      "group": "Americas",
+      "period": "2024",
+      "iso": "PAN",
+      "value": 14.3
+    },
+    {
+      "entity": "Panama",
+      "group": "Americas",
+      "period": "2025",
+      "iso": "PAN",
+      "value": 19.3
+    },
+    {
+      "entity": "Panama",
+      "group": "Americas",
+      "period": "2026",
+      "iso": "PAN",
+      "value": 23.8
+    },
+    {
+      "entity": "Papua New Guinea",
+      "group": "Asia",
+      "period": "2020",
+      "iso": "PNG",
+      "value": 0.3
+    },
+    {
+      "entity": "Papua New Guinea",
+      "group": "Asia",
+      "period": "2021",
+      "iso": "PNG",
+      "value": 0.4
+    },
+    {
+      "entity": "Papua New Guinea",
+      "group": "Asia",
+      "period": "2022",
+      "iso": "PNG",
+      "value": 0.5
+    },
+    {
+      "entity": "Papua New Guinea",
+      "group": "Asia",
+      "period": "2023",
+      "iso": "PNG",
+      "value": 0.7
+    },
+    {
+      "entity": "Papua New Guinea",
+      "group": "Asia",
+      "period": "2024",
+      "iso": "PNG",
+      "value": 0.9
+    },
+    {
+      "entity": "Papua New Guinea",
+      "group": "Asia",
+      "period": "2025",
+      "iso": "PNG",
+      "value": 1.4
+    },
+    {
+      "entity": "Papua New Guinea",
+      "group": "Asia",
+      "period": "2026",
+      "iso": "PNG",
+      "value": 1.8
+    },
+    {
+      "entity": "Paraguay",
+      "group": "Americas",
+      "period": "2020",
+      "iso": "PRY",
+      "value": 3.2
+    },
+    {
+      "entity": "Paraguay",
+      "group": "Americas",
+      "period": "2021",
+      "iso": "PRY",
+      "value": 4.1
+    },
+    {
+      "entity": "Paraguay",
+      "group": "Americas",
+      "period": "2022",
+      "iso": "PRY",
+      "value": 5.5
+    },
+    {
+      "entity": "Paraguay",
+      "group": "Americas",
+      "period": "2023",
+      "iso": "PRY",
+      "value": 7.3
+    },
+    {
+      "entity": "Paraguay",
+      "group": "Americas",
+      "period": "2024",
+      "iso": "PRY",
+      "value": 9.4
+    },
+    {
+      "entity": "Paraguay",
+      "group": "Americas",
+      "period": "2025",
+      "iso": "PRY",
+      "value": 13.2
+    },
+    {
+      "entity": "Paraguay",
+      "group": "Americas",
+      "period": "2026",
+      "iso": "PRY",
+      "value": 16.4
+    },
+    {
+      "entity": "Peru",
+      "group": "Americas",
+      "period": "2020",
+      "iso": "PER",
+      "value": 6.4
+    },
+    {
+      "entity": "Peru",
+      "group": "Americas",
+      "period": "2021",
+      "iso": "PER",
+      "value": 8.6
+    },
+    {
+      "entity": "Peru",
+      "group": "Americas",
+      "period": "2022",
+      "iso": "PER",
+      "value": 11.1
+    },
+    {
+      "entity": "Peru",
+      "group": "Americas",
+      "period": "2023",
+      "iso": "PER",
+      "value": 14.4
+    },
+    {
+      "entity": "Peru",
+      "group": "Americas",
+      "period": "2024",
+      "iso": "PER",
+      "value": 18.1
+    },
+    {
+      "entity": "Peru",
+      "group": "Americas",
+      "period": "2025",
+      "iso": "PER",
+      "value": 24.5
+    },
+    {
+      "entity": "Peru",
+      "group": "Americas",
+      "period": "2026",
+      "iso": "PER",
+      "value": 29
+    },
+    {
+      "entity": "Philippines",
+      "group": "Asia",
+      "period": "2020",
+      "iso": "PHL",
+      "value": 5.2
+    },
+    {
+      "entity": "Philippines",
+      "group": "Asia",
+      "period": "2021",
+      "iso": "PHL",
+      "value": 7.4
+    },
+    {
+      "entity": "Philippines",
+      "group": "Asia",
+      "period": "2022",
+      "iso": "PHL",
+      "value": 10
+    },
+    {
+      "entity": "Philippines",
+      "group": "Asia",
+      "period": "2023",
+      "iso": "PHL",
+      "value": 13
+    },
+    {
+      "entity": "Philippines",
+      "group": "Asia",
+      "period": "2024",
+      "iso": "PHL",
+      "value": 16.5
+    },
+    {
+      "entity": "Philippines",
+      "group": "Asia",
+      "period": "2025",
+      "iso": "PHL",
+      "value": 22.5
+    },
+    {
+      "entity": "Philippines",
+      "group": "Asia",
+      "period": "2026",
+      "iso": "PHL",
+      "value": 26.6
+    },
+    {
+      "entity": "Poland",
+      "group": "Europe",
+      "period": "2020",
+      "iso": "POL",
+      "value": 17
+    },
+    {
+      "entity": "Poland",
+      "group": "Europe",
+      "period": "2021",
+      "iso": "POL",
+      "value": 21.7
+    },
+    {
+      "entity": "Poland",
+      "group": "Europe",
+      "period": "2022",
+      "iso": "POL",
+      "value": 28.4
+    },
+    {
+      "entity": "Poland",
+      "group": "Europe",
+      "period": "2023",
+      "iso": "POL",
+      "value": 34.9
+    },
+    {
+      "entity": "Poland",
+      "group": "Europe",
+      "period": "2024",
+      "iso": "POL",
+      "value": 41.7
+    },
+    {
+      "entity": "Poland",
+      "group": "Europe",
+      "period": "2025",
+      "iso": "POL",
+      "value": 53
+    },
+    {
+      "entity": "Poland",
+      "group": "Europe",
+      "period": "2026",
+      "iso": "POL",
+      "value": 61.3
+    },
+    {
+      "entity": "Portugal",
+      "group": "Europe",
+      "period": "2020",
+      "iso": "PRT",
+      "value": 20.5
+    },
+    {
+      "entity": "Portugal",
+      "group": "Europe",
+      "period": "2021",
+      "iso": "PRT",
+      "value": 26.2
+    },
+    {
+      "entity": "Portugal",
+      "group": "Europe",
+      "period": "2022",
+      "iso": "PRT",
+      "value": 33.4
+    },
+    {
+      "entity": "Portugal",
+      "group": "Europe",
+      "period": "2023",
+      "iso": "PRT",
+      "value": 40.9
+    },
+    {
+      "entity": "Portugal",
+      "group": "Europe",
+      "period": "2024",
+      "iso": "PRT",
+      "value": 49.1
+    },
+    {
+      "entity": "Portugal",
+      "group": "Europe",
+      "period": "2025",
+      "iso": "PRT",
+      "value": 63
+    },
+    {
+      "entity": "Portugal",
+      "group": "Europe",
+      "period": "2026",
+      "iso": "PRT",
+      "value": 74.7
+    },
+    {
+      "entity": "Puerto Rico",
+      "group": "Americas",
+      "period": "2020",
+      "iso": "PRI",
+      "value": 7.5
+    },
+    {
+      "entity": "Puerto Rico",
+      "group": "Americas",
+      "period": "2021",
+      "iso": "PRI",
+      "value": 9.3
+    },
+    {
+      "entity": "Puerto Rico",
+      "group": "Americas",
+      "period": "2022",
+      "iso": "PRI",
+      "value": 11.4
+    },
+    {
+      "entity": "Puerto Rico",
+      "group": "Americas",
+      "period": "2023",
+      "iso": "PRI",
+      "value": 14
+    },
+    {
+      "entity": "Puerto Rico",
+      "group": "Americas",
+      "period": "2024",
+      "iso": "PRI",
+      "value": 17.1
+    },
+    {
+      "entity": "Puerto Rico",
+      "group": "Americas",
+      "period": "2025",
+      "iso": "PRI",
+      "value": 22
+    },
+    {
+      "entity": "Puerto Rico",
+      "group": "Americas",
+      "period": "2026",
+      "iso": "PRI",
+      "value": 26.2
+    },
+    {
+      "entity": "Qatar",
+      "group": "Asia",
+      "period": "2020",
+      "iso": "QAT",
+      "value": 9
+    },
+    {
+      "entity": "Qatar",
+      "group": "Asia",
+      "period": "2021",
+      "iso": "QAT",
+      "value": 12.1
+    },
+    {
+      "entity": "Qatar",
+      "group": "Asia",
+      "period": "2022",
+      "iso": "QAT",
+      "value": 14.5
+    },
+    {
+      "entity": "Qatar",
+      "group": "Asia",
+      "period": "2023",
+      "iso": "QAT",
+      "value": 18.4
+    },
+    {
+      "entity": "Qatar",
+      "group": "Asia",
+      "period": "2024",
+      "iso": "QAT",
+      "value": 22.2
+    },
+    {
+      "entity": "Qatar",
+      "group": "Asia",
+      "period": "2025",
+      "iso": "QAT",
+      "value": 31
+    },
+    {
+      "entity": "Qatar",
+      "group": "Asia",
+      "period": "2026",
+      "iso": "QAT",
+      "value": 38.1
+    },
+    {
+      "entity": "Romania",
+      "group": "Europe",
+      "period": "2020",
+      "iso": "ROU",
+      "value": 14
+    },
+    {
+      "entity": "Romania",
+      "group": "Europe",
+      "period": "2021",
+      "iso": "ROU",
+      "value": 17.8
+    },
+    {
+      "entity": "Romania",
+      "group": "Europe",
+      "period": "2022",
+      "iso": "ROU",
+      "value": 22.3
+    },
+    {
+      "entity": "Romania",
+      "group": "Europe",
+      "period": "2023",
+      "iso": "ROU",
+      "value": 26.4
+    },
+    {
+      "entity": "Romania",
+      "group": "Europe",
+      "period": "2024",
+      "iso": "ROU",
+      "value": 31.1
+    },
+    {
+      "entity": "Romania",
+      "group": "Europe",
+      "period": "2025",
+      "iso": "ROU",
+      "value": 38.6
+    },
+    {
+      "entity": "Romania",
+      "group": "Europe",
+      "period": "2026",
+      "iso": "ROU",
+      "value": 45.7
+    },
+    {
+      "entity": "Russia",
+      "group": "Europe",
+      "period": "2020",
+      "iso": "RUS",
+      "value": 11.3
+    },
+    {
+      "entity": "Russia",
+      "group": "Europe",
+      "period": "2021",
+      "iso": "RUS",
+      "value": 14.6
+    },
+    {
+      "entity": "Russia",
+      "group": "Europe",
+      "period": "2022",
+      "iso": "RUS",
+      "value": 18.2
+    },
+    {
+      "entity": "Russia",
+      "group": "Europe",
+      "period": "2023",
+      "iso": "RUS",
+      "value": 22.1
+    },
+    {
+      "entity": "Russia",
+      "group": "Europe",
+      "period": "2024",
+      "iso": "RUS",
+      "value": 26.4
+    },
+    {
+      "entity": "Russia",
+      "group": "Europe",
+      "period": "2025",
+      "iso": "RUS",
+      "value": 31.2
+    },
+    {
+      "entity": "Russia",
+      "group": "Europe",
+      "period": "2026",
+      "iso": "RUS",
+      "value": 34.1
+    },
+    {
+      "entity": "Rwanda",
+      "group": "Africa",
+      "period": "2020",
+      "iso": "RWA",
+      "value": 1
+    },
+    {
+      "entity": "Rwanda",
+      "group": "Africa",
+      "period": "2021",
+      "iso": "RWA",
+      "value": 1.3
+    },
+    {
+      "entity": "Rwanda",
+      "group": "Africa",
+      "period": "2022",
+      "iso": "RWA",
+      "value": 1.8
+    },
+    {
+      "entity": "Rwanda",
+      "group": "Africa",
+      "period": "2023",
+      "iso": "RWA",
+      "value": 2.5
+    },
+    {
+      "entity": "Rwanda",
+      "group": "Africa",
+      "period": "2024",
+      "iso": "RWA",
+      "value": 3.6
+    },
+    {
+      "entity": "Rwanda",
+      "group": "Africa",
+      "period": "2025",
+      "iso": "RWA",
+      "value": 5.5
+    },
+    {
+      "entity": "Rwanda",
+      "group": "Africa",
+      "period": "2026",
+      "iso": "RWA",
+      "value": 6.9
+    },
+    {
+      "entity": "Samoa",
+      "group": "Asia",
+      "period": "2020",
+      "iso": "WSM",
+      "value": 0.9
+    },
+    {
+      "entity": "Samoa",
+      "group": "Asia",
+      "period": "2021",
+      "iso": "WSM",
+      "value": 1.3
+    },
+    {
+      "entity": "Samoa",
+      "group": "Asia",
+      "period": "2022",
+      "iso": "WSM",
+      "value": 1.8
+    },
+    {
+      "entity": "Samoa",
+      "group": "Asia",
+      "period": "2023",
+      "iso": "WSM",
+      "value": 2.4
+    },
+    {
+      "entity": "Samoa",
+      "group": "Asia",
+      "period": "2024",
+      "iso": "WSM",
+      "value": 3
+    },
+    {
+      "entity": "Samoa",
+      "group": "Asia",
+      "period": "2025",
+      "iso": "WSM",
+      "value": 4.2
+    },
+    {
+      "entity": "Samoa",
+      "group": "Asia",
+      "period": "2026",
+      "iso": "WSM",
+      "value": 5.2
+    },
+    {
+      "entity": "San Marino",
+      "group": "Europe",
+      "period": "2020",
+      "iso": "SMR",
+      "value": 13.7
+    },
+    {
+      "entity": "San Marino",
+      "group": "Europe",
+      "period": "2021",
+      "iso": "SMR",
+      "value": 17
+    },
+    {
+      "entity": "San Marino",
+      "group": "Europe",
+      "period": "2022",
+      "iso": "SMR",
+      "value": 19.6
+    },
+    {
+      "entity": "San Marino",
+      "group": "Europe",
+      "period": "2023",
+      "iso": "SMR",
+      "value": 23.3
+    },
+    {
+      "entity": "San Marino",
+      "group": "Europe",
+      "period": "2024",
+      "iso": "SMR",
+      "value": 28.3
+    },
+    {
+      "entity": "San Marino",
+      "group": "Europe",
+      "period": "2025",
+      "iso": "SMR",
+      "value": 38.1
+    },
+    {
+      "entity": "San Marino",
+      "group": "Europe",
+      "period": "2026",
+      "iso": "SMR",
+      "value": 44.4
+    },
+    {
+      "entity": "Sao Tome and Principe",
+      "group": "Africa",
+      "period": "2020",
+      "iso": "STP",
+      "value": 0.8
+    },
+    {
+      "entity": "Sao Tome and Principe",
+      "group": "Africa",
+      "period": "2021",
+      "iso": "STP",
+      "value": 0.9
+    },
+    {
+      "entity": "Sao Tome and Principe",
+      "group": "Africa",
+      "period": "2022",
+      "iso": "STP",
+      "value": 1.1
+    },
+    {
+      "entity": "Sao Tome and Principe",
+      "group": "Africa",
+      "period": "2023",
+      "iso": "STP",
+      "value": 1.4
+    },
+    {
+      "entity": "Sao Tome and Principe",
+      "group": "Africa",
+      "period": "2024",
+      "iso": "STP",
+      "value": 1.8
+    },
+    {
+      "entity": "Sao Tome and Principe",
+      "group": "Africa",
+      "period": "2025",
+      "iso": "STP",
+      "value": 3.1
+    },
+    {
+      "entity": "Sao Tome and Principe",
+      "group": "Africa",
+      "period": "2026",
+      "iso": "STP",
+      "value": 4
+    },
+    {
+      "entity": "Saudi Arabia",
+      "group": "Asia",
+      "period": "2020",
+      "iso": "SAU",
+      "value": 7.4
+    },
+    {
+      "entity": "Saudi Arabia",
+      "group": "Asia",
+      "period": "2021",
+      "iso": "SAU",
+      "value": 10.2
+    },
+    {
+      "entity": "Saudi Arabia",
+      "group": "Asia",
+      "period": "2022",
+      "iso": "SAU",
+      "value": 12.5
+    },
+    {
+      "entity": "Saudi Arabia",
+      "group": "Asia",
+      "period": "2023",
+      "iso": "SAU",
+      "value": 15.1
+    },
+    {
+      "entity": "Saudi Arabia",
+      "group": "Asia",
+      "period": "2024",
+      "iso": "SAU",
+      "value": 17.9
+    },
+    {
+      "entity": "Saudi Arabia",
+      "group": "Asia",
+      "period": "2025",
+      "iso": "SAU",
+      "value": 25
+    },
+    {
+      "entity": "Saudi Arabia",
+      "group": "Asia",
+      "period": "2026",
+      "iso": "SAU",
+      "value": 30
+    },
+    {
+      "entity": "Senegal",
+      "group": "Africa",
+      "period": "2020",
+      "iso": "SEN",
+      "value": 1.1
+    },
+    {
+      "entity": "Senegal",
+      "group": "Africa",
+      "period": "2021",
+      "iso": "SEN",
+      "value": 1.5
+    },
+    {
+      "entity": "Senegal",
+      "group": "Africa",
+      "period": "2022",
+      "iso": "SEN",
+      "value": 1.9
+    },
+    {
+      "entity": "Senegal",
+      "group": "Africa",
+      "period": "2023",
+      "iso": "SEN",
+      "value": 2.4
+    },
+    {
+      "entity": "Senegal",
+      "group": "Africa",
+      "period": "2024",
+      "iso": "SEN",
+      "value": 2.9
+    },
+    {
+      "entity": "Senegal",
+      "group": "Africa",
+      "period": "2025",
+      "iso": "SEN",
+      "value": 4.3
+    },
+    {
+      "entity": "Serbia",
+      "group": "Europe",
+      "period": "2020",
+      "iso": "SRB",
+      "value": 17.1
+    },
+    {
+      "entity": "Serbia",
+      "group": "Europe",
+      "period": "2021",
+      "iso": "SRB",
+      "value": 21.7
+    },
+    {
+      "entity": "Serbia",
+      "group": "Europe",
+      "period": "2022",
+      "iso": "SRB",
+      "value": 27.9
+    },
+    {
+      "entity": "Serbia",
+      "group": "Europe",
+      "period": "2023",
+      "iso": "SRB",
+      "value": 33.9
+    },
+    {
+      "entity": "Serbia",
+      "group": "Europe",
+      "period": "2024",
+      "iso": "SRB",
+      "value": 39
+    },
+    {
+      "entity": "Serbia",
+      "group": "Europe",
+      "period": "2025",
+      "iso": "SRB",
+      "value": 46.8
+    },
+    {
+      "entity": "Serbia",
+      "group": "Europe",
+      "period": "2026",
+      "iso": "SRB",
+      "value": 53.2
+    },
+    {
+      "entity": "Seychelles",
+      "group": "Africa",
+      "period": "2022",
+      "iso": "SYC",
+      "value": 34.3
+    },
+    {
+      "entity": "Seychelles",
+      "group": "Africa",
+      "period": "2023",
+      "iso": "SYC",
+      "value": 50
+    },
+    {
+      "entity": "Seychelles",
+      "group": "Africa",
+      "period": "2024",
+      "iso": "SYC",
+      "value": 69.8
+    },
+    {
+      "entity": "Seychelles",
+      "group": "Africa",
+      "period": "2025",
+      "iso": "SYC",
+      "value": 174.5
+    },
+    {
+      "entity": "Seychelles",
+      "group": "Africa",
+      "period": "2026",
+      "iso": "SYC",
+      "value": 288.3
+    },
+    {
+      "entity": "Sierra Leone",
+      "group": "Africa",
+      "period": "2020",
+      "iso": "SLE",
+      "value": 0.3
+    },
+    {
+      "entity": "Sierra Leone",
+      "group": "Africa",
+      "period": "2021",
+      "iso": "SLE",
+      "value": 0.5
+    },
+    {
+      "entity": "Sierra Leone",
+      "group": "Africa",
+      "period": "2022",
+      "iso": "SLE",
+      "value": 0.7
+    },
+    {
+      "entity": "Sierra Leone",
+      "group": "Africa",
+      "period": "2023",
+      "iso": "SLE",
+      "value": 0.8
+    },
+    {
+      "entity": "Sierra Leone",
+      "group": "Africa",
+      "period": "2024",
+      "iso": "SLE",
+      "value": 1.1
+    },
+    {
+      "entity": "Sierra Leone",
+      "group": "Africa",
+      "period": "2025",
+      "iso": "SLE",
+      "value": 1.7
+    },
+    {
+      "entity": "Sierra Leone",
+      "group": "Africa",
+      "period": "2026",
+      "iso": "SLE",
+      "value": 2.2
+    },
+    {
+      "entity": "Singapore",
+      "group": "Asia",
+      "period": "2020",
+      "iso": "SGP",
+      "value": 70.7
+    },
+    {
+      "entity": "Singapore",
+      "group": "Asia",
+      "period": "2021",
+      "iso": "SGP",
+      "value": 103.2
+    },
+    {
+      "entity": "Singapore",
+      "group": "Asia",
+      "period": "2022",
+      "iso": "SGP",
+      "value": 137.3
+    },
+    {
+      "entity": "Singapore",
+      "group": "Asia",
+      "period": "2023",
+      "iso": "SGP",
+      "value": 184.5
+    },
+    {
+      "entity": "Singapore",
+      "group": "Asia",
+      "period": "2024",
+      "iso": "SGP",
+      "value": 231.7
+    },
+    {
+      "entity": "Singapore",
+      "group": "Asia",
+      "period": "2025",
+      "iso": "SGP",
+      "value": 319.9
+    },
+    {
+      "entity": "Singapore",
+      "group": "Asia",
+      "period": "2026",
+      "iso": "SGP",
+      "value": 413
+    },
+    {
+      "entity": "Slovak Republic",
+      "group": "Europe",
+      "period": "2020",
+      "iso": "SVK",
+      "value": 12.7
+    },
+    {
+      "entity": "Slovak Republic",
+      "group": "Europe",
+      "period": "2021",
+      "iso": "SVK",
+      "value": 15.8
+    },
+    {
+      "entity": "Slovak Republic",
+      "group": "Europe",
+      "period": "2022",
+      "iso": "SVK",
+      "value": 19.7
+    },
+    {
+      "entity": "Slovak Republic",
+      "group": "Europe",
+      "period": "2023",
+      "iso": "SVK",
+      "value": 24
+    },
+    {
+      "entity": "Slovak Republic",
+      "group": "Europe",
+      "period": "2024",
+      "iso": "SVK",
+      "value": 28.4
+    },
+    {
+      "entity": "Slovak Republic",
+      "group": "Europe",
+      "period": "2025",
+      "iso": "SVK",
+      "value": 36.2
+    },
+    {
+      "entity": "Slovak Republic",
+      "group": "Europe",
+      "period": "2026",
+      "iso": "SVK",
+      "value": 42.5
+    },
+    {
+      "entity": "Slovenia",
+      "group": "Europe",
+      "period": "2020",
+      "iso": "SVN",
+      "value": 21.7
+    },
+    {
+      "entity": "Slovenia",
+      "group": "Europe",
+      "period": "2021",
+      "iso": "SVN",
+      "value": 25.9
+    },
+    {
+      "entity": "Slovenia",
+      "group": "Europe",
+      "period": "2022",
+      "iso": "SVN",
+      "value": 31.2
+    },
+    {
+      "entity": "Slovenia",
+      "group": "Europe",
+      "period": "2023",
+      "iso": "SVN",
+      "value": 36.6
+    },
+    {
+      "entity": "Slovenia",
+      "group": "Europe",
+      "period": "2024",
+      "iso": "SVN",
+      "value": 42.1
+    },
+    {
+      "entity": "Slovenia",
+      "group": "Europe",
+      "period": "2025",
+      "iso": "SVN",
+      "value": 51.3
+    },
+    {
+      "entity": "Slovenia",
+      "group": "Europe",
+      "period": "2026",
+      "iso": "SVN",
+      "value": 58.7
+    },
+    {
+      "entity": "Solomon Islands",
+      "group": "Asia",
+      "period": "2020",
+      "iso": "SLB",
+      "value": 0.4
+    },
+    {
+      "entity": "Solomon Islands",
+      "group": "Asia",
+      "period": "2021",
+      "iso": "SLB",
+      "value": 0.5
+    },
+    {
+      "entity": "Solomon Islands",
+      "group": "Asia",
+      "period": "2022",
+      "iso": "SLB",
+      "value": 0.6
+    },
+    {
+      "entity": "Solomon Islands",
+      "group": "Asia",
+      "period": "2023",
+      "iso": "SLB",
+      "value": 0.9
+    },
+    {
+      "entity": "Solomon Islands",
+      "group": "Asia",
+      "period": "2024",
+      "iso": "SLB",
+      "value": 1
+    },
+    {
+      "entity": "Solomon Islands",
+      "group": "Asia",
+      "period": "2025",
+      "iso": "SLB",
+      "value": 1.6
+    },
+    {
+      "entity": "Solomon Islands",
+      "group": "Asia",
+      "period": "2026",
+      "iso": "SLB",
+      "value": 2.2
+    },
+    {
+      "entity": "Somalia",
+      "group": "Africa",
+      "period": "2020",
+      "iso": "SOM",
+      "value": 0.5
+    },
+    {
+      "entity": "Somalia",
+      "group": "Africa",
+      "period": "2021",
+      "iso": "SOM",
+      "value": 0.8
+    },
+    {
+      "entity": "Somalia",
+      "group": "Africa",
+      "period": "2022",
+      "iso": "SOM",
+      "value": 1.2
+    },
+    {
+      "entity": "Somalia",
+      "group": "Africa",
+      "period": "2023",
+      "iso": "SOM",
+      "value": 1.9
+    },
+    {
+      "entity": "Somalia",
+      "group": "Africa",
+      "period": "2024",
+      "iso": "SOM",
+      "value": 2.5
+    },
+    {
+      "entity": "Somalia",
+      "group": "Africa",
+      "period": "2025",
+      "iso": "SOM",
+      "value": 3.8
+    },
+    {
+      "entity": "Somalia",
+      "group": "Africa",
+      "period": "2026",
+      "iso": "SOM",
+      "value": 4.7
+    },
+    {
+      "entity": "South Africa",
+      "group": "Africa",
+      "period": "2020",
+      "iso": "ZAF",
+      "value": 4.4
+    },
+    {
+      "entity": "South Africa",
+      "group": "Africa",
+      "period": "2021",
+      "iso": "ZAF",
+      "value": 5.6
+    },
+    {
+      "entity": "South Africa",
+      "group": "Africa",
+      "period": "2022",
+      "iso": "ZAF",
+      "value": 7
+    },
+    {
+      "entity": "South Africa",
+      "group": "Africa",
+      "period": "2023",
+      "iso": "ZAF",
+      "value": 9.1
+    },
+    {
+      "entity": "South Africa",
+      "group": "Africa",
+      "period": "2024",
+      "iso": "ZAF",
+      "value": 11
+    },
+    {
+      "entity": "South Africa",
+      "group": "Africa",
+      "period": "2025",
+      "iso": "ZAF",
+      "value": 15.2
+    },
+    {
+      "entity": "South Africa",
+      "group": "Africa",
+      "period": "2026",
+      "iso": "ZAF",
+      "value": 18.3
+    },
+    {
+      "entity": "South Korea",
+      "group": "Asia",
+      "period": "2020",
+      "iso": "KOR",
+      "value": 19
+    },
+    {
+      "entity": "South Korea",
+      "group": "Asia",
+      "period": "2021",
+      "iso": "KOR",
+      "value": 25.3
+    },
+    {
+      "entity": "South Korea",
+      "group": "Asia",
+      "period": "2022",
+      "iso": "KOR",
+      "value": 31.5
+    },
+    {
+      "entity": "South Korea",
+      "group": "Asia",
+      "period": "2023",
+      "iso": "KOR",
+      "value": 38.4
+    },
+    {
+      "entity": "South Korea",
+      "group": "Asia",
+      "period": "2024",
+      "iso": "KOR",
+      "value": 45
+    },
+    {
+      "entity": "South Korea",
+      "group": "Asia",
+      "period": "2025",
+      "iso": "KOR",
+      "value": 56.1
+    },
+    {
+      "entity": "South Korea",
+      "group": "Asia",
+      "period": "2026",
+      "iso": "KOR",
+      "value": 67.8
+    },
+    {
+      "entity": "South Sudan",
+      "group": "Africa",
+      "period": "2020",
+      "iso": "SSD",
+      "value": 0
+    },
+    {
+      "entity": "South Sudan",
+      "group": "Africa",
+      "period": "2021",
+      "iso": "SSD",
+      "value": 0.1
+    },
+    {
+      "entity": "South Sudan",
+      "group": "Africa",
+      "period": "2022",
+      "iso": "SSD",
+      "value": 0.1
+    },
+    {
+      "entity": "South Sudan",
+      "group": "Africa",
+      "period": "2023",
+      "iso": "SSD",
+      "value": 0.2
+    },
+    {
+      "entity": "South Sudan",
+      "group": "Africa",
+      "period": "2024",
+      "iso": "SSD",
+      "value": 0.3
+    },
+    {
+      "entity": "South Sudan",
+      "group": "Africa",
+      "period": "2025",
+      "iso": "SSD",
+      "value": 0.5
+    },
+    {
+      "entity": "South Sudan",
+      "group": "Africa",
+      "period": "2026",
+      "iso": "SSD",
+      "value": 0.7
+    },
+    {
+      "entity": "Spain",
+      "group": "Europe",
+      "period": "2020",
+      "iso": "ESP",
+      "value": 17.1
+    },
+    {
+      "entity": "Spain",
+      "group": "Europe",
+      "period": "2021",
+      "iso": "ESP",
+      "value": 21.5
+    },
+    {
+      "entity": "Spain",
+      "group": "Europe",
+      "period": "2022",
+      "iso": "ESP",
+      "value": 26.7
+    },
+    {
+      "entity": "Spain",
+      "group": "Europe",
+      "period": "2023",
+      "iso": "ESP",
+      "value": 33.2
+    },
+    {
+      "entity": "Spain",
+      "group": "Europe",
+      "period": "2024",
+      "iso": "ESP",
+      "value": 40.5
+    },
+    {
+      "entity": "Spain",
+      "group": "Europe",
+      "period": "2025",
+      "iso": "ESP",
+      "value": 52.1
+    },
+    {
+      "entity": "Spain",
+      "group": "Europe",
+      "period": "2026",
+      "iso": "ESP",
+      "value": 61.2
+    },
+    {
+      "entity": "Sri Lanka",
+      "group": "Asia",
+      "period": "2020",
+      "iso": "LKA",
+      "value": 5.3
+    },
+    {
+      "entity": "Sri Lanka",
+      "group": "Asia",
+      "period": "2021",
+      "iso": "LKA",
+      "value": 7.5
+    },
+    {
+      "entity": "Sri Lanka",
+      "group": "Asia",
+      "period": "2022",
+      "iso": "LKA",
+      "value": 10.1
+    },
+    {
+      "entity": "Sri Lanka",
+      "group": "Asia",
+      "period": "2023",
+      "iso": "LKA",
+      "value": 13.7
+    },
+    {
+      "entity": "Sri Lanka",
+      "group": "Asia",
+      "period": "2024",
+      "iso": "LKA",
+      "value": 17.6
+    },
+    {
+      "entity": "Sri Lanka",
+      "group": "Asia",
+      "period": "2025",
+      "iso": "LKA",
+      "value": 23.1
+    },
+    {
+      "entity": "Sri Lanka",
+      "group": "Asia",
+      "period": "2026",
+      "iso": "LKA",
+      "value": 26.8
+    },
+    {
+      "entity": "St. Kitts and Nevis",
+      "group": "Americas",
+      "period": "2020",
+      "iso": "KNA",
+      "value": 8.2
+    },
+    {
+      "entity": "St. Kitts and Nevis",
+      "group": "Americas",
+      "period": "2021",
+      "iso": "KNA",
+      "value": 11.1
+    },
+    {
+      "entity": "St. Kitts and Nevis",
+      "group": "Americas",
+      "period": "2022",
+      "iso": "KNA",
+      "value": 13.3
+    },
+    {
+      "entity": "St. Kitts and Nevis",
+      "group": "Americas",
+      "period": "2023",
+      "iso": "KNA",
+      "value": 17
+    },
+    {
+      "entity": "St. Kitts and Nevis",
+      "group": "Americas",
+      "period": "2024",
+      "iso": "KNA",
+      "value": 22.3
+    },
+    {
+      "entity": "St. Kitts and Nevis",
+      "group": "Americas",
+      "period": "2025",
+      "iso": "KNA",
+      "value": 31.4
+    },
+    {
+      "entity": "St. Kitts and Nevis",
+      "group": "Americas",
+      "period": "2026",
+      "iso": "KNA",
+      "value": 36.7
+    },
+    {
+      "entity": "St. Lucia",
+      "group": "Americas",
+      "period": "2020",
+      "iso": "LCA",
+      "value": 7.3
+    },
+    {
+      "entity": "St. Lucia",
+      "group": "Americas",
+      "period": "2021",
+      "iso": "LCA",
+      "value": 9.6
+    },
+    {
+      "entity": "St. Lucia",
+      "group": "Americas",
+      "period": "2022",
+      "iso": "LCA",
+      "value": 12.1
+    },
+    {
+      "entity": "St. Lucia",
+      "group": "Americas",
+      "period": "2023",
+      "iso": "LCA",
+      "value": 14.7
+    },
+    {
+      "entity": "St. Lucia",
+      "group": "Americas",
+      "period": "2024",
+      "iso": "LCA",
+      "value": 17.1
+    },
+    {
+      "entity": "St. Lucia",
+      "group": "Americas",
+      "period": "2025",
+      "iso": "LCA",
+      "value": 21.8
+    },
+    {
+      "entity": "St. Lucia",
+      "group": "Americas",
+      "period": "2026",
+      "iso": "LCA",
+      "value": 25.5
+    },
+    {
+      "entity": "St. Vincent and the Grenadines",
+      "group": "Americas",
+      "period": "2020",
+      "iso": "VCT",
+      "value": 5.5
+    },
+    {
+      "entity": "St. Vincent and the Grenadines",
+      "group": "Americas",
+      "period": "2021",
+      "iso": "VCT",
+      "value": 7
+    },
+    {
+      "entity": "St. Vincent and the Grenadines",
+      "group": "Americas",
+      "period": "2022",
+      "iso": "VCT",
+      "value": 9.1
+    },
+    {
+      "entity": "St. Vincent and the Grenadines",
+      "group": "Americas",
+      "period": "2023",
+      "iso": "VCT",
+      "value": 11.4
+    },
+    {
+      "entity": "St. Vincent and the Grenadines",
+      "group": "Americas",
+      "period": "2024",
+      "iso": "VCT",
+      "value": 13.1
+    },
+    {
+      "entity": "St. Vincent and the Grenadines",
+      "group": "Americas",
+      "period": "2025",
+      "iso": "VCT",
+      "value": 18.4
+    },
+    {
+      "entity": "St. Vincent and the Grenadines",
+      "group": "Americas",
+      "period": "2026",
+      "iso": "VCT",
+      "value": 21.5
+    },
+    {
+      "entity": "Sudan",
+      "group": "Africa",
+      "period": "2020",
+      "iso": "SDN",
+      "value": 0.3
+    },
+    {
+      "entity": "Sudan",
+      "group": "Africa",
+      "period": "2021",
+      "iso": "SDN",
+      "value": 0.5
+    },
+    {
+      "entity": "Sudan",
+      "group": "Africa",
+      "period": "2022",
+      "iso": "SDN",
+      "value": 0.6
+    },
+    {
+      "entity": "Sudan",
+      "group": "Africa",
+      "period": "2023",
+      "iso": "SDN",
+      "value": 0.7
+    },
+    {
+      "entity": "Sudan",
+      "group": "Africa",
+      "period": "2024",
+      "iso": "SDN",
+      "value": 0.7
+    },
+    {
+      "entity": "Sudan",
+      "group": "Africa",
+      "period": "2025",
+      "iso": "SDN",
+      "value": 0.9
+    },
+    {
+      "entity": "Sudan",
+      "group": "Africa",
+      "period": "2026",
+      "iso": "SDN",
+      "value": 1.1
+    },
+    {
+      "entity": "Suriname",
+      "group": "Americas",
+      "period": "2020",
+      "iso": "SUR",
+      "value": 3.7
+    },
+    {
+      "entity": "Suriname",
+      "group": "Americas",
+      "period": "2021",
+      "iso": "SUR",
+      "value": 4.8
+    },
+    {
+      "entity": "Suriname",
+      "group": "Americas",
+      "period": "2022",
+      "iso": "SUR",
+      "value": 5.9
+    },
+    {
+      "entity": "Suriname",
+      "group": "Americas",
+      "period": "2023",
+      "iso": "SUR",
+      "value": 7.6
+    },
+    {
+      "entity": "Suriname",
+      "group": "Americas",
+      "period": "2024",
+      "iso": "SUR",
+      "value": 9.2
+    },
+    {
+      "entity": "Suriname",
+      "group": "Americas",
+      "period": "2025",
+      "iso": "SUR",
+      "value": 12.3
+    },
+    {
+      "entity": "Suriname",
+      "group": "Americas",
+      "period": "2026",
+      "iso": "SUR",
+      "value": 14.9
+    },
+    {
+      "entity": "Sweden",
+      "group": "Europe",
+      "period": "2020",
+      "iso": "SWE",
+      "value": 36.5
+    },
+    {
+      "entity": "Sweden",
+      "group": "Europe",
+      "period": "2021",
+      "iso": "SWE",
+      "value": 43.7
+    },
+    {
+      "entity": "Sweden",
+      "group": "Europe",
+      "period": "2022",
+      "iso": "SWE",
+      "value": 53.1
+    },
+    {
+      "entity": "Sweden",
+      "group": "Europe",
+      "period": "2023",
+      "iso": "SWE",
+      "value": 63
+    },
+    {
+      "entity": "Sweden",
+      "group": "Europe",
+      "period": "2024",
+      "iso": "SWE",
+      "value": 74
+    },
+    {
+      "entity": "Sweden",
+      "group": "Europe",
+      "period": "2025",
+      "iso": "SWE",
+      "value": 90.1
+    },
+    {
+      "entity": "Sweden",
+      "group": "Europe",
+      "period": "2026",
+      "iso": "SWE",
+      "value": 102.5
+    },
+    {
+      "entity": "Switzerland",
+      "group": "Europe",
+      "period": "2020",
+      "iso": "CHE",
+      "value": 30.4
+    },
+    {
+      "entity": "Switzerland",
+      "group": "Europe",
+      "period": "2021",
+      "iso": "CHE",
+      "value": 37
+    },
+    {
+      "entity": "Switzerland",
+      "group": "Europe",
+      "period": "2022",
+      "iso": "CHE",
+      "value": 45.1
+    },
+    {
+      "entity": "Switzerland",
+      "group": "Europe",
+      "period": "2023",
+      "iso": "CHE",
+      "value": 53.9
+    },
+    {
+      "entity": "Switzerland",
+      "group": "Europe",
+      "period": "2024",
+      "iso": "CHE",
+      "value": 63.4
+    },
+    {
+      "entity": "Switzerland",
+      "group": "Europe",
+      "period": "2025",
+      "iso": "CHE",
+      "value": 79.6
+    },
+    {
+      "entity": "Switzerland",
+      "group": "Europe",
+      "period": "2026",
+      "iso": "CHE",
+      "value": 93.5
+    },
+    {
+      "entity": "Taiwan",
+      "group": "Asia",
+      "period": "2020",
+      "iso": "TWN",
+      "value": 21.7
+    },
+    {
+      "entity": "Taiwan",
+      "group": "Asia",
+      "period": "2021",
+      "iso": "TWN",
+      "value": 28.2
+    },
+    {
+      "entity": "Taiwan",
+      "group": "Asia",
+      "period": "2022",
+      "iso": "TWN",
+      "value": 36
+    },
+    {
+      "entity": "Taiwan",
+      "group": "Asia",
+      "period": "2023",
+      "iso": "TWN",
+      "value": 47.2
+    },
+    {
+      "entity": "Taiwan",
+      "group": "Asia",
+      "period": "2024",
+      "iso": "TWN",
+      "value": 57
+    },
+    {
+      "entity": "Taiwan",
+      "group": "Asia",
+      "period": "2025",
+      "iso": "TWN",
+      "value": 74.5
+    },
+    {
+      "entity": "Taiwan",
+      "group": "Asia",
+      "period": "2026",
+      "iso": "TWN",
+      "value": 89.8
+    },
+    {
+      "entity": "Tajikistan",
+      "group": "Asia",
+      "period": "2020",
+      "iso": "TJK",
+      "value": 0.4
+    },
+    {
+      "entity": "Tajikistan",
+      "group": "Asia",
+      "period": "2021",
+      "iso": "TJK",
+      "value": 0.6
+    },
+    {
+      "entity": "Tajikistan",
+      "group": "Asia",
+      "period": "2022",
+      "iso": "TJK",
+      "value": 0.8
+    },
+    {
+      "entity": "Tajikistan",
+      "group": "Asia",
+      "period": "2023",
+      "iso": "TJK",
+      "value": 1.1
+    },
+    {
+      "entity": "Tajikistan",
+      "group": "Asia",
+      "period": "2024",
+      "iso": "TJK",
+      "value": 1.4
+    },
+    {
+      "entity": "Tajikistan",
+      "group": "Asia",
+      "period": "2025",
+      "iso": "TJK",
+      "value": 2.2
+    },
+    {
+      "entity": "Tajikistan",
+      "group": "Asia",
+      "period": "2026",
+      "iso": "TJK",
+      "value": 2.8
+    },
+    {
+      "entity": "Tanzania",
+      "group": "Africa",
+      "period": "2020",
+      "iso": "TZA",
+      "value": 0.4
+    },
+    {
+      "entity": "Tanzania",
+      "group": "Africa",
+      "period": "2021",
+      "iso": "TZA",
+      "value": 0.5
+    },
+    {
+      "entity": "Tanzania",
+      "group": "Africa",
+      "period": "2022",
+      "iso": "TZA",
+      "value": 0.6
+    },
+    {
+      "entity": "Tanzania",
+      "group": "Africa",
+      "period": "2023",
+      "iso": "TZA",
+      "value": 0.8
+    },
+    {
+      "entity": "Tanzania",
+      "group": "Africa",
+      "period": "2024",
+      "iso": "TZA",
+      "value": 1
+    },
+    {
+      "entity": "Tanzania",
+      "group": "Africa",
+      "period": "2025",
+      "iso": "TZA",
+      "value": 1.5
+    },
+    {
+      "entity": "Tanzania",
+      "group": "Africa",
+      "period": "2026",
+      "iso": "TZA",
+      "value": 1.9
+    },
+    {
+      "entity": "Thailand",
+      "group": "Asia",
+      "period": "2020",
+      "iso": "THA",
+      "value": 5.4
+    },
+    {
+      "entity": "Thailand",
+      "group": "Asia",
+      "period": "2021",
+      "iso": "THA",
+      "value": 7.1
+    },
+    {
+      "entity": "Thailand",
+      "group": "Asia",
+      "period": "2022",
+      "iso": "THA",
+      "value": 10.1
+    },
+    {
+      "entity": "Thailand",
+      "group": "Asia",
+      "period": "2023",
+      "iso": "THA",
+      "value": 12.6
+    },
+    {
+      "entity": "Thailand",
+      "group": "Asia",
+      "period": "2024",
+      "iso": "THA",
+      "value": 15.2
+    },
+    {
+      "entity": "Thailand",
+      "group": "Asia",
+      "period": "2025",
+      "iso": "THA",
+      "value": 20.1
+    },
+    {
+      "entity": "Thailand",
+      "group": "Asia",
+      "period": "2026",
+      "iso": "THA",
+      "value": 24.4
+    },
+    {
+      "entity": "Timor-Leste",
+      "group": "Asia",
+      "period": "2020",
+      "iso": "TLS",
+      "value": 0.4
+    },
+    {
+      "entity": "Timor-Leste",
+      "group": "Asia",
+      "period": "2021",
+      "iso": "TLS",
+      "value": 0.5
+    },
+    {
+      "entity": "Timor-Leste",
+      "group": "Asia",
+      "period": "2022",
+      "iso": "TLS",
+      "value": 0.7
+    },
+    {
+      "entity": "Timor-Leste",
+      "group": "Asia",
+      "period": "2023",
+      "iso": "TLS",
+      "value": 1
+    },
+    {
+      "entity": "Timor-Leste",
+      "group": "Asia",
+      "period": "2024",
+      "iso": "TLS",
+      "value": 1.4
+    },
+    {
+      "entity": "Timor-Leste",
+      "group": "Asia",
+      "period": "2025",
+      "iso": "TLS",
+      "value": 2.1
+    },
+    {
+      "entity": "Timor-Leste",
+      "group": "Asia",
+      "period": "2026",
+      "iso": "TLS",
+      "value": 3
+    },
+    {
+      "entity": "Togo",
+      "group": "Africa",
+      "period": "2020",
+      "iso": "TGO",
+      "value": 0.9
+    },
+    {
+      "entity": "Togo",
+      "group": "Africa",
+      "period": "2021",
+      "iso": "TGO",
+      "value": 1.2
+    },
+    {
+      "entity": "Togo",
+      "group": "Africa",
+      "period": "2022",
+      "iso": "TGO",
+      "value": 1.7
+    },
+    {
+      "entity": "Togo",
+      "group": "Africa",
+      "period": "2023",
+      "iso": "TGO",
+      "value": 2.2
+    },
+    {
+      "entity": "Togo",
+      "group": "Africa",
+      "period": "2024",
+      "iso": "TGO",
+      "value": 2.7
+    },
+    {
+      "entity": "Togo",
+      "group": "Africa",
+      "period": "2025",
+      "iso": "TGO",
+      "value": 4.1
+    },
+    {
+      "entity": "Togo",
+      "group": "Africa",
+      "period": "2026",
+      "iso": "TGO",
+      "value": 5.1
+    },
+    {
+      "entity": "Tonga",
+      "group": "Asia",
+      "period": "2020",
+      "iso": "TON",
+      "value": 1.7
+    },
+    {
+      "entity": "Tonga",
+      "group": "Asia",
+      "period": "2021",
+      "iso": "TON",
+      "value": 2.2
+    },
+    {
+      "entity": "Tonga",
+      "group": "Asia",
+      "period": "2022",
+      "iso": "TON",
+      "value": 2.9
+    },
+    {
+      "entity": "Tonga",
+      "group": "Asia",
+      "period": "2023",
+      "iso": "TON",
+      "value": 3.7
+    },
+    {
+      "entity": "Tonga",
+      "group": "Asia",
+      "period": "2024",
+      "iso": "TON",
+      "value": 4.7
+    },
+    {
+      "entity": "Tonga",
+      "group": "Asia",
+      "period": "2025",
+      "iso": "TON",
+      "value": 7
+    },
+    {
+      "entity": "Tonga",
+      "group": "Asia",
+      "period": "2026",
+      "iso": "TON",
+      "value": 9
+    },
+    {
+      "entity": "Trinidad and Tobago",
+      "group": "Americas",
+      "period": "2020",
+      "iso": "TTO",
+      "value": 8.6
+    },
+    {
+      "entity": "Trinidad and Tobago",
+      "group": "Americas",
+      "period": "2021",
+      "iso": "TTO",
+      "value": 11.8
+    },
+    {
+      "entity": "Trinidad and Tobago",
+      "group": "Americas",
+      "period": "2022",
+      "iso": "TTO",
+      "value": 14.9
+    },
+    {
+      "entity": "Trinidad and Tobago",
+      "group": "Americas",
+      "period": "2023",
+      "iso": "TTO",
+      "value": 17.9
+    },
+    {
+      "entity": "Trinidad and Tobago",
+      "group": "Americas",
+      "period": "2024",
+      "iso": "TTO",
+      "value": 21.3
+    },
+    {
+      "entity": "Trinidad and Tobago",
+      "group": "Americas",
+      "period": "2025",
+      "iso": "TTO",
+      "value": 27.1
+    },
+    {
+      "entity": "Trinidad and Tobago",
+      "group": "Americas",
+      "period": "2026",
+      "iso": "TTO",
+      "value": 31.7
+    },
+    {
+      "entity": "Tunisia",
+      "group": "Africa",
+      "period": "2020",
+      "iso": "TUN",
+      "value": 9.5
+    },
+    {
+      "entity": "Tunisia",
+      "group": "Africa",
+      "period": "2021",
+      "iso": "TUN",
+      "value": 12.6
+    },
+    {
+      "entity": "Tunisia",
+      "group": "Africa",
+      "period": "2022",
+      "iso": "TUN",
+      "value": 16
+    },
+    {
+      "entity": "Tunisia",
+      "group": "Africa",
+      "period": "2023",
+      "iso": "TUN",
+      "value": 20.1
+    },
+    {
+      "entity": "Tunisia",
+      "group": "Africa",
+      "period": "2024",
+      "iso": "TUN",
+      "value": 24.3
+    },
+    {
+      "entity": "Tunisia",
+      "group": "Africa",
+      "period": "2025",
+      "iso": "TUN",
+      "value": 31.6
+    },
+    {
+      "entity": "Tunisia",
+      "group": "Africa",
+      "period": "2026",
+      "iso": "TUN",
+      "value": 36.7
+    },
+    {
+      "entity": "Turkey",
+      "group": "Europe",
+      "period": "2020",
+      "iso": "TUR",
+      "value": 8
+    },
+    {
+      "entity": "Turkey",
+      "group": "Europe",
+      "period": "2021",
+      "iso": "TUR",
+      "value": 11
+    },
+    {
+      "entity": "Turkey",
+      "group": "Europe",
+      "period": "2022",
+      "iso": "TUR",
+      "value": 14.6
+    },
+    {
+      "entity": "Turkey",
+      "group": "Europe",
+      "period": "2023",
+      "iso": "TUR",
+      "value": 18.5
+    },
+    {
+      "entity": "Turkey",
+      "group": "Europe",
+      "period": "2024",
+      "iso": "TUR",
+      "value": 21.8
+    },
+    {
+      "entity": "Turkey",
+      "group": "Europe",
+      "period": "2025",
+      "iso": "TUR",
+      "value": 27.5
+    },
+    {
+      "entity": "Turkey",
+      "group": "Europe",
+      "period": "2026",
+      "iso": "TUR",
+      "value": 31.9
+    },
+    {
+      "entity": "Turkmenistan",
+      "group": "Asia",
+      "period": "2020",
+      "iso": "TKM",
+      "value": 0.5
+    },
+    {
+      "entity": "Turkmenistan",
+      "group": "Asia",
+      "period": "2021",
+      "iso": "TKM",
+      "value": 0.7
+    },
+    {
+      "entity": "Turkmenistan",
+      "group": "Asia",
+      "period": "2022",
+      "iso": "TKM",
+      "value": 0.9
+    },
+    {
+      "entity": "Turkmenistan",
+      "group": "Asia",
+      "period": "2023",
+      "iso": "TKM",
+      "value": 1.1
+    },
+    {
+      "entity": "Turkmenistan",
+      "group": "Asia",
+      "period": "2024",
+      "iso": "TKM",
+      "value": 1.3
+    },
+    {
+      "entity": "Turkmenistan",
+      "group": "Asia",
+      "period": "2025",
+      "iso": "TKM",
+      "value": 1.2
+    },
+    {
+      "entity": "Turkmenistan",
+      "group": "Asia",
+      "period": "2026",
+      "iso": "TKM",
+      "value": 1.2
+    },
+    {
+      "entity": "UAE",
+      "group": "Asia",
+      "period": "2020",
+      "iso": "ARE",
+      "value": 14.4
+    },
+    {
+      "entity": "UAE",
+      "group": "Asia",
+      "period": "2021",
+      "iso": "ARE",
+      "value": 18.2
+    },
+    {
+      "entity": "UAE",
+      "group": "Asia",
+      "period": "2022",
+      "iso": "ARE",
+      "value": 23.6
+    },
+    {
+      "entity": "UAE",
+      "group": "Asia",
+      "period": "2023",
+      "iso": "ARE",
+      "value": 31.1
+    },
+    {
+      "entity": "UAE",
+      "group": "Asia",
+      "period": "2024",
+      "iso": "ARE",
+      "value": 37.4
+    },
+    {
+      "entity": "UAE",
+      "group": "Asia",
+      "period": "2025",
+      "iso": "ARE",
+      "value": 52.2
+    },
+    {
+      "entity": "UAE",
+      "group": "Asia",
+      "period": "2026",
+      "iso": "ARE",
+      "value": 63.3
+    },
+    {
+      "entity": "Uganda",
+      "group": "Africa",
+      "period": "2020",
+      "iso": "UGA",
+      "value": 0.6
+    },
+    {
+      "entity": "Uganda",
+      "group": "Africa",
+      "period": "2021",
+      "iso": "UGA",
+      "value": 0.9
+    },
+    {
+      "entity": "Uganda",
+      "group": "Africa",
+      "period": "2022",
+      "iso": "UGA",
+      "value": 1.1
+    },
+    {
+      "entity": "Uganda",
+      "group": "Africa",
+      "period": "2023",
+      "iso": "UGA",
+      "value": 1.4
+    },
+    {
+      "entity": "Uganda",
+      "group": "Africa",
+      "period": "2024",
+      "iso": "UGA",
+      "value": 1.8
+    },
+    {
+      "entity": "Uganda",
+      "group": "Africa",
+      "period": "2025",
+      "iso": "UGA",
+      "value": 2.7
+    },
+    {
+      "entity": "Uganda",
+      "group": "Africa",
+      "period": "2026",
+      "iso": "UGA",
+      "value": 3.4
+    },
+    {
+      "entity": "UK",
+      "group": "Europe",
+      "period": "2020",
+      "iso": "GBR",
+      "value": 29.3
+    },
+    {
+      "entity": "UK",
+      "group": "Europe",
+      "period": "2021",
+      "iso": "GBR",
+      "value": 35.8
+    },
+    {
+      "entity": "UK",
+      "group": "Europe",
+      "period": "2022",
+      "iso": "GBR",
+      "value": 43.6
+    },
+    {
+      "entity": "UK",
+      "group": "Europe",
+      "period": "2023",
+      "iso": "GBR",
+      "value": 52.5
+    },
+    {
+      "entity": "UK",
+      "group": "Europe",
+      "period": "2024",
+      "iso": "GBR",
+      "value": 61.5
+    },
+    {
+      "entity": "UK",
+      "group": "Europe",
+      "period": "2025",
+      "iso": "GBR",
+      "value": 75.1
+    },
+    {
+      "entity": "UK",
+      "group": "Europe",
+      "period": "2026",
+      "iso": "GBR",
+      "value": 85.2
+    },
+    {
+      "entity": "Ukraine",
+      "group": "Europe",
+      "period": "2020",
+      "iso": "UKR",
+      "value": 16.7
+    },
+    {
+      "entity": "Ukraine",
+      "group": "Europe",
+      "period": "2021",
+      "iso": "UKR",
+      "value": 21.2
+    },
+    {
+      "entity": "Ukraine",
+      "group": "Europe",
+      "period": "2022",
+      "iso": "UKR",
+      "value": 29.8
+    },
+    {
+      "entity": "Ukraine",
+      "group": "Europe",
+      "period": "2023",
+      "iso": "UKR",
+      "value": 36.5
+    },
+    {
+      "entity": "Ukraine",
+      "group": "Europe",
+      "period": "2024",
+      "iso": "UKR",
+      "value": 41.3
+    },
+    {
+      "entity": "Ukraine",
+      "group": "Europe",
+      "period": "2025",
+      "iso": "UKR",
+      "value": 50.3
+    },
+    {
+      "entity": "Ukraine",
+      "group": "Europe",
+      "period": "2026",
+      "iso": "UKR",
+      "value": 56.3
+    },
+    {
+      "entity": "Uruguay",
+      "group": "Americas",
+      "period": "2020",
+      "iso": "URY",
+      "value": 13.1
+    },
+    {
+      "entity": "Uruguay",
+      "group": "Americas",
+      "period": "2021",
+      "iso": "URY",
+      "value": 17
+    },
+    {
+      "entity": "Uruguay",
+      "group": "Americas",
+      "period": "2022",
+      "iso": "URY",
+      "value": 22.2
+    },
+    {
+      "entity": "Uruguay",
+      "group": "Americas",
+      "period": "2023",
+      "iso": "URY",
+      "value": 27.8
+    },
+    {
+      "entity": "Uruguay",
+      "group": "Americas",
+      "period": "2024",
+      "iso": "URY",
+      "value": 33.6
+    },
+    {
+      "entity": "Uruguay",
+      "group": "Americas",
+      "period": "2025",
+      "iso": "URY",
+      "value": 42.9
+    },
+    {
+      "entity": "Uruguay",
+      "group": "Americas",
+      "period": "2026",
+      "iso": "URY",
+      "value": 50.9
+    },
+    {
+      "entity": "USA",
+      "group": "Americas",
+      "period": "2020",
+      "iso": "USA",
+      "value": 35.2
+    },
+    {
+      "entity": "USA",
+      "group": "Americas",
+      "period": "2021",
+      "iso": "USA",
+      "value": 42.7
+    },
+    {
+      "entity": "USA",
+      "group": "Americas",
+      "period": "2022",
+      "iso": "USA",
+      "value": 52.1
+    },
+    {
+      "entity": "USA",
+      "group": "Americas",
+      "period": "2023",
+      "iso": "USA",
+      "value": 62.6
+    },
+    {
+      "entity": "USA",
+      "group": "Americas",
+      "period": "2024",
+      "iso": "USA",
+      "value": 72.8
+    },
+    {
+      "entity": "USA",
+      "group": "Americas",
+      "period": "2025",
+      "iso": "USA",
+      "value": 88.6
+    },
+    {
+      "entity": "USA",
+      "group": "Americas",
+      "period": "2026",
+      "iso": "USA",
+      "value": 102.3
+    },
+    {
+      "entity": "Uzbekistan",
+      "group": "Asia",
+      "period": "2020",
+      "iso": "UZB",
+      "value": 1.2
+    },
+    {
+      "entity": "Uzbekistan",
+      "group": "Asia",
+      "period": "2021",
+      "iso": "UZB",
+      "value": 2.1
+    },
+    {
+      "entity": "Uzbekistan",
+      "group": "Asia",
+      "period": "2022",
+      "iso": "UZB",
+      "value": 3.5
+    },
+    {
+      "entity": "Uzbekistan",
+      "group": "Asia",
+      "period": "2023",
+      "iso": "UZB",
+      "value": 5
+    },
+    {
+      "entity": "Uzbekistan",
+      "group": "Asia",
+      "period": "2024",
+      "iso": "UZB",
+      "value": 6.3
+    },
+    {
+      "entity": "Uzbekistan",
+      "group": "Asia",
+      "period": "2025",
+      "iso": "UZB",
+      "value": 9.1
+    },
+    {
+      "entity": "Uzbekistan",
+      "group": "Asia",
+      "period": "2026",
+      "iso": "UZB",
+      "value": 11.5
+    },
+    {
+      "entity": "Vanuatu",
+      "group": "Asia",
+      "period": "2020",
+      "iso": "VUT",
+      "value": 1
+    },
+    {
+      "entity": "Vanuatu",
+      "group": "Asia",
+      "period": "2021",
+      "iso": "VUT",
+      "value": 1.3
+    },
+    {
+      "entity": "Vanuatu",
+      "group": "Asia",
+      "period": "2022",
+      "iso": "VUT",
+      "value": 1.7
+    },
+    {
+      "entity": "Vanuatu",
+      "group": "Asia",
+      "period": "2023",
+      "iso": "VUT",
+      "value": 2.1
+    },
+    {
+      "entity": "Vanuatu",
+      "group": "Asia",
+      "period": "2024",
+      "iso": "VUT",
+      "value": 2.8
+    },
+    {
+      "entity": "Vanuatu",
+      "group": "Asia",
+      "period": "2025",
+      "iso": "VUT",
+      "value": 3.6
+    },
+    {
+      "entity": "Vanuatu",
+      "group": "Asia",
+      "period": "2026",
+      "iso": "VUT",
+      "value": 4.2
+    },
+    {
+      "entity": "Venezuela",
+      "group": "Americas",
+      "period": "2020",
+      "iso": "VEN",
+      "value": 3.5
+    },
+    {
+      "entity": "Venezuela",
+      "group": "Americas",
+      "period": "2021",
+      "iso": "VEN",
+      "value": 4.3
+    },
+    {
+      "entity": "Venezuela",
+      "group": "Americas",
+      "period": "2022",
+      "iso": "VEN",
+      "value": 5.2
+    },
+    {
+      "entity": "Venezuela",
+      "group": "Americas",
+      "period": "2023",
+      "iso": "VEN",
+      "value": 6.6
+    },
+    {
+      "entity": "Venezuela",
+      "group": "Americas",
+      "period": "2024",
+      "iso": "VEN",
+      "value": 8.1
+    },
+    {
+      "entity": "Venezuela",
+      "group": "Americas",
+      "period": "2025",
+      "iso": "VEN",
+      "value": 11
+    },
+    {
+      "entity": "Venezuela",
+      "group": "Americas",
+      "period": "2026",
+      "iso": "VEN",
+      "value": 13.2
+    },
+    {
+      "entity": "Vietnam",
+      "group": "Asia",
+      "period": "2020",
+      "iso": "VNM",
+      "value": 6.6
+    },
+    {
+      "entity": "Vietnam",
+      "group": "Asia",
+      "period": "2021",
+      "iso": "VNM",
+      "value": 9.5
+    },
+    {
+      "entity": "Vietnam",
+      "group": "Asia",
+      "period": "2022",
+      "iso": "VNM",
+      "value": 12.4
+    },
+    {
+      "entity": "Vietnam",
+      "group": "Asia",
+      "period": "2023",
+      "iso": "VNM",
+      "value": 16.1
+    },
+    {
+      "entity": "Vietnam",
+      "group": "Asia",
+      "period": "2024",
+      "iso": "VNM",
+      "value": 20.4
+    },
+    {
+      "entity": "Vietnam",
+      "group": "Asia",
+      "period": "2025",
+      "iso": "VNM",
+      "value": 27
+    },
+    {
+      "entity": "Vietnam",
+      "group": "Asia",
+      "period": "2026",
+      "iso": "VNM",
+      "value": 31.5
+    },
+    {
+      "entity": "Yemen",
+      "group": "Asia",
+      "period": "2020",
+      "iso": "YEM",
+      "value": 1.1
+    },
+    {
+      "entity": "Yemen",
+      "group": "Asia",
+      "period": "2021",
+      "iso": "YEM",
+      "value": 1.6
+    },
+    {
+      "entity": "Yemen",
+      "group": "Asia",
+      "period": "2022",
+      "iso": "YEM",
+      "value": 2.3
+    },
+    {
+      "entity": "Yemen",
+      "group": "Asia",
+      "period": "2023",
+      "iso": "YEM",
+      "value": 3.3
+    },
+    {
+      "entity": "Yemen",
+      "group": "Asia",
+      "period": "2024",
+      "iso": "YEM",
+      "value": 4.3
+    },
+    {
+      "entity": "Yemen",
+      "group": "Asia",
+      "period": "2025",
+      "iso": "YEM",
+      "value": 7.1
+    },
+    {
+      "entity": "Yemen",
+      "group": "Asia",
+      "period": "2026",
+      "iso": "YEM",
+      "value": 8.5
+    },
+    {
+      "entity": "Zambia",
+      "group": "Africa",
+      "period": "2020",
+      "iso": "ZMB",
+      "value": 0.5
+    },
+    {
+      "entity": "Zambia",
+      "group": "Africa",
+      "period": "2021",
+      "iso": "ZMB",
+      "value": 0.7
+    },
+    {
+      "entity": "Zambia",
+      "group": "Africa",
+      "period": "2022",
+      "iso": "ZMB",
+      "value": 1
+    },
+    {
+      "entity": "Zambia",
+      "group": "Africa",
+      "period": "2023",
+      "iso": "ZMB",
+      "value": 1.3
+    },
+    {
+      "entity": "Zambia",
+      "group": "Africa",
+      "period": "2024",
+      "iso": "ZMB",
+      "value": 1.7
+    },
+    {
+      "entity": "Zambia",
+      "group": "Africa",
+      "period": "2025",
+      "iso": "ZMB",
+      "value": 2.6
+    },
+    {
+      "entity": "Zambia",
+      "group": "Africa",
+      "period": "2026",
+      "iso": "ZMB",
+      "value": 3.2
+    },
+    {
+      "entity": "Zimbabwe",
+      "group": "Africa",
+      "period": "2020",
+      "iso": "ZWE",
+      "value": 1.1
+    },
+    {
+      "entity": "Zimbabwe",
+      "group": "Africa",
+      "period": "2021",
+      "iso": "ZWE",
+      "value": 1.5
+    },
+    {
+      "entity": "Zimbabwe",
+      "group": "Africa",
+      "period": "2022",
+      "iso": "ZWE",
+      "value": 1.9
+    },
+    {
+      "entity": "Zimbabwe",
+      "group": "Africa",
+      "period": "2023",
+      "iso": "ZWE",
+      "value": 2.3
+    },
+    {
+      "entity": "Zimbabwe",
+      "group": "Africa",
+      "period": "2024",
+      "iso": "ZWE",
+      "value": 2.9
+    },
+    {
+      "entity": "Zimbabwe",
+      "group": "Africa",
+      "period": "2025",
+      "iso": "ZWE",
+      "value": 4.4
+    },
+    {
+      "entity": "Zimbabwe",
+      "group": "Africa",
+      "period": "2026",
+      "iso": "ZWE",
+      "value": 5.4
+    }
+  ]
+}

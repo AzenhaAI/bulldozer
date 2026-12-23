@@ -63,28 +63,9 @@ const SOURCES = [
       v2x_jucon: idx('Judicial Constraints on Executive'), v2x_gender: idx('Gender Equality'),
     },
   },
-  {
-    tag: 'PWT', kind: 'macro', file: join(TD, 'productivity', 'pwt_productivity_tidy.csv'),
-    source: 'Penn World Table 10.01', license: 'CC BY 4.0',
-    url: 'https://www.rug.nl/ggdc/productivity/pwt/',
-    indicators: { PWT_GDP_PER_HOUR: pct('Labour Productivity (GDP per hour)', '2017 intl$/hr', 1) },
-  },
-  {
-    tag: 'OECD', kind: 'macro', file: join(TD, 'taxes', 'oecd_taxwedge_tidy.csv'),
-    source: 'OECD Taxing Wages', license: 'OECD terms — public data',
-    url: 'https://www.oecd.org/en/data/datasets/taxing-wages.html',
-    indicators: { OECD_TAXWEDGE: pp('Tax Wedge (single, avg wage)', '% of labour cost', 1) },
-  },
-  {
-    tag: 'BIS', kind: 'macro', file: join(TD, 'credit_debt', 'bis_credit_tidy.csv'),
-    source: 'Bank for International Settlements — Credit statistics', license: 'BIS terms — public data',
-    url: 'https://www.bis.org/statistics/totcredit.htm',
-    indicators: {
-      BIS_CREDIT_PNFS: pp('Credit to Private Non-financial Sector', '% of GDP', 1),
-      BIS_CREDIT_HH: pp('Credit to Households', '% of GDP', 1),
-      BIS_CREDIT_GOV: pp('Credit to Government', '% of GDP', 1),
-    },
-  },
+  // PWT, OECD Taxing Wages and BIS credit moved to their own parsers, which
+  // read the producers' open endpoints (parse_pwt, parse_oecd_taxwedge,
+  // parse_bis) — Dec 2026.
 ];
 
 async function parseSource(src) {

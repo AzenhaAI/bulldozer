@@ -13,7 +13,7 @@
 import { inflateRawSync } from 'node:zlib';
 
 /** zip entries by name → Buffer (stored or deflated). */
-function unzip(buf) {
+export function unzip(buf) {
   // End of central directory record: signature 0x06054b50, within the last 64 KiB.
   let eocd = -1;
   for (let i = buf.length - 22; i >= Math.max(0, buf.length - 65557); i--) {
