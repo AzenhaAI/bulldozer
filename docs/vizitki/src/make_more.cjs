@@ -6,7 +6,7 @@
 //   ../print/<app>-a4-6-cards.pdf/.png    A4, six hand-out cards (2 x 3), cut by the crop marks
 //   ../print/<app>-a4-6-fan-cards.pdf/.png   A4, six hand-outs with the fan of store screenshots
 //   ../print/<pair>-a4-6-phone-pairs.pdf/.png    A4, six pairs of phones (2 x 3)
-//   ../print/<app>-a4-4-flyers.pdf/.png  A4, four v2 hand-outs 97 x 97 mm; azenha-… is the studio card
+//   ../print/<app>-a4-6-flyers.pdf/.png  A4, six v2 hand-outs 94 x 94 mm; azenha-… is the studio card
 //   ../print/<pair>-a4-6-phone-pairs-fold.pdf/.png   the phone pairs with fold ticks
 //
 //   python3 make_qr.py && node make_more.cjs      (playwright, font Inter)
@@ -155,7 +155,7 @@ const social = (a) => fanSheet([a]).replace(/<div class="sheet">[\s\S]*$/, '').r
 html,body{width:400px;height:400px}.cell{padding:0;width:400px;height:400px}.card{border:0}.band{height:43mm}.fan{left:0;top:3.5mm;width:400px;height:90mm}
 .body{padding:4mm 5.5mm 0}ul{gap:.9mm;margin-top:2.2mm}li{font-size:6.7pt}.bot{padding:2.6mm 5.5mm 4mm}</style>`) + fanCard(a, 'social');
 
-// ---- v2 hand-out, 97 x 97 mm, four on A4 ------------------------------------
+// ---- v2 hand-out, drawn 97 x 97 mm, printed 94 x 94 mm, six on A4 ------------------------------------
 // After the print review of 23.12.2026: half the text, one strong line, three points, a 25 mm code,
 // FREE · NO ADS in a pill, screens that sell without reading. CH=hotel|cafe|event picks the channel tag.
 const CH = process.env.CH || ''; const QR2 = CH ? 'v2_' + CH : 'v2';
@@ -176,9 +176,10 @@ const v2Card = (a) => { const st = a === 'azenha', A = APPS[a], P = st ? STUDIO 
     <div class="sl">${st ? 'Four free apps, made on Madeira.' : V2[a]}</div><ul>${pts}</ul></div>
     <div class="rgt"><div class="qr">${qrSvg(a, QR2)}</div><div class="scan">Scan to download</div></div></div>
   <div class="bot">${badges('6.6mm', '1.6mm', false)}<div class="end"><b style="color:${P.link}">azenha.ai/${st ? 'apps' : a}</b>${st ? '' : `<span>${wheel(13, '#16382A').replace('width="13" height="13"', 'style="width:3mm;height:3mm"')}Azenha.AI</span>`}</div></div></div></div>`; };
-const G2 = { x: 8, y: 51.5, s: 97 };
-const v2Sheet = (cells) => `${PRINT.replace('transform:scale(.9);transform-origin:50% 50%;', `left:${G2.x}mm;top:${G2.y}mm;`).replace('.sheet{position:relative;width:210mm;height:297mm;', `.sheet{position:relative;width:${2 * G2.s}mm;height:${2 * G2.s}mm;`).replace('grid-template-rows:1fr 1fr 1fr', 'grid-template-rows:1fr 1fr')}
-.cut.h{width:5mm}.cell{padding:2.5mm;min-width:0;min-height:0}.card{position:relative;width:100%;height:100%;background:#fdfcf8;border:.15mm solid #c3ccc7;overflow:hidden;display:flex;flex-direction:column}
+// three rows of two on A4: the 97 mm design is drawn at 94/97, so 7.5 mm stays free at top and bottom and 11 mm at the sides
+const G2 = { x: 11, y: 7.5, s: 97, k: 94 / 97 };
+const v2Sheet = (cells) => `${PRINT.replace('transform:scale(.9);transform-origin:50% 50%;', `left:${G2.x}mm;top:${G2.y}mm;transform:scale(${G2.k});transform-origin:0 0;`).replace('.sheet{position:relative;width:210mm;height:297mm;', `.sheet{position:relative;width:${2 * G2.s}mm;height:${3 * G2.s}mm;`)}
+.cut.h{width:6mm}.cut.v{height:5mm}.cell{padding:2.5mm;min-width:0;min-height:0}.card{position:relative;width:100%;height:100%;background:#fdfcf8;border:.15mm solid #c3ccc7;overflow:hidden;display:flex;flex-direction:column}
 .band{position:relative;height:36mm;flex:none;overflow:hidden}.band.st{background:#16382A;display:flex;align-items:center;justify-content:center;gap:4mm}
 .fan{position:absolute;left:3mm;right:3mm;top:2.6mm;height:80mm;background:top center/100% auto no-repeat}.stripe{height:1.1mm;flex:none}
 .pill{position:absolute;left:4.5mm;top:33.1mm;color:#fff;font-weight:800;font-size:7.4pt;letter-spacing:.07em;padding:1.2mm 2.6mm;border-radius:5mm;box-shadow:0 0 0 .7mm #fdfcf8;white-space:nowrap}
@@ -191,7 +192,7 @@ li i{flex:none;width:1.7mm;height:1.7mm;border-radius:50%}li b{font-weight:700}.
 .qr{width:25mm;height:25mm;background:#fff;padding:1.3mm;border-radius:1.6mm;border:.15mm solid #dfe5e2}.scan{font-weight:800;font-size:8pt;white-space:nowrap}
 .bot{display:flex;justify-content:space-between;align-items:center;padding:2mm 4.5mm 3.4mm}.end{display:flex;flex-direction:column;align-items:flex-end;gap:.8mm;font-size:9.6pt}.end b{font-weight:800}
 .end span{display:flex;align-items:center;gap:1.1mm;font-weight:700;font-size:7.4pt;color:#16382A}</style>
-<div class="sheet">${cells.map(v2Card).join('')}${marks([0, G2.s, 2 * G2.s], [0, G2.s, 2 * G2.s], 2 * G2.s, 2 * G2.s).replace(/left:-9\.5mm/g, 'left:-6.5mm')}</div>`;
+<div class="sheet">${cells.map(v2Card).join('')}${marks([0, G2.s, 2 * G2.s], [0, G2.s, 2 * G2.s, 3 * G2.s], 2 * G2.s, 3 * G2.s).replace(/left:-9\.5mm/g, 'left:-8.5mm').replace(/top:-13\.5mm/g, 'top:-6.3mm').replace(`top:${3 * G2.s + 3.5}mm`, `top:${3 * G2.s + 1.3}mm`).replace(`top:${3 * G2.s + 3.5}mm`, `top:${3 * G2.s + 1.3}mm`).replace(`top:${3 * G2.s + 3.5}mm`, `top:${3 * G2.s + 1.3}mm`)}</div>`;
 
 // Phone pairs, after tool/flyer_phones.py: narrow phones, each tile a section and its one line.
 // The lines are those of the live share cards (azenha.ai/<app> og image, read 20.12.2026);
@@ -282,8 +283,8 @@ while(!fits()&&s>6){s-=.25;n.forEach(function(b){b.style.fontSize=s+'px'})}})();
   // two apps on one sheet: the first in the left column, the second in the right
   if (!NEW) for (const [l, r] of [['ativa', 'papagaio'], ['bulldozer', 'alfacat']]) await sheet(fanSheet([l, r, l, r, l, r]), `${l}-${r}-a4-6-fan-cards`);
   const sfx = CH ? '-' + CH : '';
-  for (const a of [...Object.keys(APPS), 'azenha']) await sheet(v2Sheet(Array(4).fill(a)), `${a}-a4-4-flyers${sfx}`);
-  for (const [l, r] of [['ativa', 'papagaio'], ['bulldozer', 'alfacat']]) await sheet(v2Sheet([l, r, l, r]), `${l}-${r}-a4-4-flyers${sfx}`);
+  for (const a of [...Object.keys(APPS), 'azenha']) await sheet(v2Sheet(Array(6).fill(a)), `${a}-a4-6-flyers${sfx}`);
+  for (const [l, r] of [['ativa', 'papagaio'], ['bulldozer', 'alfacat']]) await sheet(v2Sheet([l, r, l, r, l, r]), `${l}-${r}-a4-6-flyers${sfx}`);
   for (const [l, r] of [['ativa', 'papagaio'], ['bulldozer', 'alfacat']]) await sheet(phonePairs(l, r, true), `${l}-${r}-a4-6-phone-pairs-fold`);
   await sheet(phonePairs('ativa', 'papagaio'), 'ativa-papagaio-a4-6-phone-pairs');
   await sheet(phonePairs('bulldozer', 'alfacat'), 'bulldozer-alfacat-a4-6-phone-pairs');
