@@ -165,22 +165,29 @@ const CH = process.env.CH || ''; const QR2 = CH ? 'v2_' + CH : 'v2';
 const V2 = { ativa: 'Everything you need to explore Madeira.', papagaio: 'Learn Portuguese the way Portugal speaks it.',
   bulldozer: 'Compare countries. Discover the world through data.', alfacat: 'Understand your stocks. Track your portfolio.' };
 const ST = { ativa: 'trails, events, the island', papagaio: 'European Portuguese', bulldozer: 'the world in numbers', alfacat: 'stocks and portfolio' };
+// Portuguese (pt-PT) hand-out for Madeira Ativa and PapaGaio, to show to neighbours. The wording follows the Portuguese pages
+// azenha.ai/ativa/pt/ and azenha.ai/papagaio/pt/ (read 24.12.2026); the app names and the store badges stay as they are.
+const PT = { scan: 'Aponte a câmara',
+  ativa: { free: 'Grátis · sem conta · sem anúncios', sl: 'Tudo para explorar a Madeira.', fan: 'ativa',
+    pts: [['Levadas', '44 percursos, estado de hoje'], ['Autocarros', 'porta a porta, com horários'], ['Eventos', 'provas, festas, agenda']] },
+  papagaio: { free: 'Grátis · sem anúncios', sl: 'Português europeu, como se fala em Portugal.', fan: 'papagaio-pt',
+    pts: [['Dicionário', '110 000 entradas'], ['Tutor IA', 'conversas ao vivo'], ['Tradutor', 'pt-PT garantido']] } };
 const STUDIO = { link: '#16382A', accent: '#C9A227', stripe: '#C9A227', ink: '#16382A' };
-const v2Card = (a) => { const st = a === 'azenha', A = APPS[a], P = st ? STUDIO : A.ph;
+const v2Card = (a, pt) => { const st = a === 'azenha', A = APPS[a], P = st ? STUDIO : A.ph, T = pt && PT[a];
   const pts = st ? Object.entries(APPS).map(([k, B]) => `<li><i style="background:${B.ph.accent}"></i><span><b>${full(B)}</b> — ${ST[k]}</span></li>`).join('')
-    : SHORT[a].slice(0, 3).map(([i, v]) => `<li><i style="background:${P.accent}"></i><span><b>${A.points[i][0]}</b> — ${v}</span></li>`).join('');
+    : (T ? T.pts : SHORT[a].slice(0, 3).map(([i, v]) => [A.points[i][0], v])).map(([n, v]) => `<li><i style="background:${P.accent}"></i><span><b>${n}</b> — ${v}</span></li>`).join('');
   const band = st ? `<div class="band st">${Object.keys(APPS).map((k) => icon(k, 17, 'mm', 'box-shadow:0 1mm 3mm rgba(0,0,0,.35);')).join('')}</div>`
-    : `<div class="band" style="background:radial-gradient(120% 140% at 50% 110%,#fff 0%,${P.screen} 45%,color-mix(in srgb,${P.accent} 26%,#fff) 100%)"><i class="fan" style="background-image:url(data:image/png;base64,${b64('fans/' + a + '-row.png')})"></i></div>`;
+    : `<div class="band" style="background:radial-gradient(120% 140% at 50% 110%,#fff 0%,${P.screen} 45%,color-mix(in srgb,${P.accent} 26%,#fff) 100%)"><i class="fan" style="background-image:url(data:image/png;base64,${b64('fans/' + (T ? T.fan : a) + '-row.png')})"></i></div>`;
   const head = st ? `${wheel(13, '#16382A').replace('width="13" height="13"', 'style="width:9.5mm;height:9.5mm;flex:none"')}<div class="nm">Azenha.AI</div>`
     : `${icon(a, 9.5, 'mm')}<div class="nm${full(A).length > 11 ? ' long' : ''}">${A.a}${A.sp}<span style="color:${P.link}">${A.b}</span></div>`;
   return `<div class="cell"><div class="card${st ? ' studio' : ''}" style="color:${P.ink}">${band}<div class="stripe" style="background:${P.stripe}"></div>
-  <div class="pill" style="background:${P.link}">${(st ? 'Free · no ads' : A.free).toUpperCase()}</div>
+  <div class="pill" style="background:${P.link}">${(st ? 'Free · no ads' : T ? T.free : A.free).toUpperCase()}</div>
   <div class="body"><div class="lft"><div class="top">${head}</div>
-    <div class="sl">${st ? 'Four free apps, made on Madeira.' : V2[a]}</div><ul>${pts}</ul></div>
-    <div class="rgt"><div class="qr">${qrSvg(a, QR2)}</div><div class="scan">Scan to download</div></div></div>
+    <div class="sl">${st ? 'Four free apps, made on Madeira.' : T ? T.sl : V2[a]}</div><ul>${pts}</ul></div>
+    <div class="rgt"><div class="qr">${qrSvg(a, T ? 'v2_pt' : QR2)}</div><div class="scan">${T ? PT.scan : 'Scan to download'}</div></div></div>
   <div class="bot">${badges('6.6mm', '1.6mm', false)}<div class="end"><b style="color:${P.link}">azenha.ai/${st ? 'apps' : a}</b>${st ? '' : `<span>${wheel(13, '#16382A').replace('width="13" height="13"', 'style="width:3mm;height:3mm"')}Azenha.AI</span>`}</div></div></div></div>`; };
 // drawn 98.4 x 92 mm and shown at 94.5%: 93 x 87 mm in the middle of the 105 x 99 mm cell
-const v2Sheet = (cells) => `${PRINT}
+const v2Sheet = (cells, pt) => `${PRINT}
 ${fit(98.4, 92, 0.945)}.card{position:relative;background:#fdfcf8;border:.15mm solid #c3ccc7;overflow:hidden;display:flex;flex-direction:column}
 .band{position:relative;height:36mm;flex:none;overflow:hidden}.band.st{background:#16382A;display:flex;align-items:center;justify-content:center;gap:4mm}
 .fan{position:absolute;left:3mm;right:3mm;top:2.6mm;height:80mm;background:top center/100% auto no-repeat}.stripe{height:1.1mm;flex:none}
@@ -194,7 +201,7 @@ li i{flex:none;width:1.7mm;height:1.7mm;border-radius:50%}li b{font-weight:700}.
 .qr{width:25mm;height:25mm;background:#fff;padding:1.3mm;border-radius:1.6mm;border:.15mm solid #dfe5e2}.scan{font-weight:800;font-size:8pt;white-space:nowrap}
 .bot{display:flex;justify-content:space-between;align-items:center;padding:2mm 4.5mm 3.4mm}.end{display:flex;flex-direction:column;align-items:flex-end;gap:.8mm;font-size:9.6pt}.end b{font-weight:800}
 .end span{display:flex;align-items:center;gap:1.1mm;font-weight:700;font-size:7.4pt;color:#16382A}</style>
-<div class="sheet">${cells.map(v2Card).join('')}${CUTS}</div>`;
+<div class="sheet">${cells.map((a) => v2Card(a, pt)).join('')}${CUTS}</div>`;
 
 // Phone pairs, after tool/flyer_phones.py: narrow phones, each tile a section and its one line.
 // The lines are those of the live share cards (azenha.ai/<app> og image, read 20.12.2026);
@@ -287,6 +294,7 @@ while(!fits()&&s>6){s-=.25;n.forEach(function(b){b.style.fontSize=s+'px'})}})();
   const sfx = CH ? '-' + CH : '';
   for (const a of [...Object.keys(APPS), 'azenha']) await sheet(v2Sheet(Array(6).fill(a)), `${a}-a4-6-flyers${sfx}`);
   for (const [l, r] of [['ativa', 'papagaio'], ['bulldozer', 'alfacat']]) await sheet(v2Sheet([l, r, l, r, l, r]), `${l}-${r}-a4-6-flyers${sfx}`);
+  await sheet(v2Sheet(['ativa', 'papagaio', 'ativa', 'papagaio', 'ativa', 'papagaio'], true), 'ativa-papagaio-a4-6-flyers-pt');
   for (const [l, r] of [['ativa', 'papagaio'], ['bulldozer', 'alfacat']]) await sheet(phonePairs(l, r, true), `${l}-${r}-a4-6-phone-pairs-fold`);
   await sheet(phonePairs('ativa', 'papagaio'), 'ativa-papagaio-a4-6-phone-pairs');
   await sheet(phonePairs('bulldozer', 'alfacat'), 'bulldozer-alfacat-a4-6-phone-pairs');
