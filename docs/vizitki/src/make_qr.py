@@ -7,6 +7,7 @@ TAGS = {'wide': 'card_wide', 'story': 'card_story', 'square': 'card_square', 'fo
 # v2: the printed hand-outs; one tag per channel, to compare them in the store reports
 for ch in ('print', 'hotel', 'cafe', 'event'): TAGS['v2' if ch == 'print' else 'v2_' + ch] = 'card_' + ch
 TAGS['v2_pt'] = 'card_pt'   # the Portuguese hand-out
+TAGS['v2_ru'] = 'card_ru'   # the Russian hand-out
 for app in ('ativa', 'papagaio', 'bulldozer', 'alfacat', 'azenha'):
     tags = TAGS if app != 'azenha' else {k: v for k, v in TAGS.items() if k.startswith('v2')}   # azenha: the studio card, -> /apps
     if app == 'ativa': tags = {**tags, 'poster': 'card_poster'}

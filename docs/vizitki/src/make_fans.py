@@ -9,6 +9,8 @@ from PIL import Image, ImageDraw, ImageFilter
 H = os.path.dirname(os.path.abspath(__file__))
 SHOTS = {'ativa': ['1-events', '2-home', '3-profile'], 'papagaio': ['1-coach', '2-phrasebook', '3-practice'],
          'papagaio-pt': ['1-coach', '2-phrasebook', '3-practice'],   # the same screens with the Portuguese interface
+         'papagaio-ru': ['1-coach', '2-phrasebook', '3-practice'],   # the Russian interface
+         'ativa-ru': ['1-events', '2-home', '3-levada'],
          'bulldozer': ['1-top20', '2-map', '3-bubbles'], 'alfacat': ['1-markets', '2-aapl', '3-asml']}
 PW = 440
 

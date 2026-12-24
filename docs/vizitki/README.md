@@ -19,6 +19,9 @@
 | `endcards/` | `<app>-footer-desc-1080x300.png` | 1080×300 | та же полоса с описанием |
 | `print/` | `<app>-a4-6-flyers.pdf`, `ativa-papagaio-…`, `bulldozer-alfacat-a4-6-flyers.pdf` (+ `.png`) | A4 | **раздатка v2**, 93×87 мм в ячейке 105×99, шесть на листе (2×3): три телефона с экранами, сильная строка, три пункта, QR 23,6 мм, плашка FREE · NO ADS. QR `?s=card_print` |
 | `print/` | `ativa-papagaio-a4-6-flyers-pt.pdf` / `.png` | A4 | то же на португальском (pt-PT), Madeira Ativa и PapaGaio, показывать соседям; QR `?s=card_pt`; экраны PapaGaio сняты с португальским интерфейсом (`shots/papagaio-pt-*`); формулировки по страницам azenha.ai/ativa/pt/ и azenha.ai/papagaio/pt/, значки сторов английские |
+| `print/` | `ativa-papagaio-a4-6-flyers-ru.pdf` / `.png` | A4 | то же на русском; QR `?s=card_ru`; экраны обоих приложений сняты с русским интерфейсом (`shots/*-ru-*`) |
+| `cards/` | `<app>-flyer-<en\|pt\|ru>-2232x2088.png` | 2232×2088 | одна раздатка картинкой: четыре приложения на трёх языках; QR `card_print` / `card_pt` / `card_ru` |
+| `cards/` | `ativa-papagaio-flyers-<en\|pt\|ru>-3168x1488.png`, `bulldozer-alfacat-flyers-…` | 3168×1488 | две раздатки бок о бок картинкой, на трёх языках |
 | `print/` | `azenha-a4-6-flyers.pdf` (+ `.png`) | A4 | пятая карточка — студия: четыре иконки, QR на каталог `azenha.ai/qr/azenha` |
 | `print/` | `…-a4-6-phone-pairs-fold.pdf` (+ `.png`) | A4 | телефончики под сгиб: метки сгиба между телефонами, Azenha.AI под правым; в сложенном виде 52,5×99 мм |
 | `print/` | `<app>-a4-6-cards.pdf` (+ `.png`) | A4 | шесть визиток с описанием на листе (2×3, ячейка 105×99 мм, визитка 93×87 мм) |
@@ -70,3 +73,5 @@ node make_cards.cjs        # нужен playwright и шрифт Inter; пише
 ## Идеи доработки
 - Печатная визитка 85×55 мм для типографии (300 dpi, вылеты 3 мм).
 - Листы на 10 и 12 телефончиков, как `a4-10x-phones` и `a4-12x-phones`.
+
+- Португальские и русские тексты раздаток лежат в `PT` и `RU` в `src/make_more.cjs`. У BullDozer Stats и AlfaCat португальских и русских страниц нет: тексты переведены с английской карточки, экраны в веере английские. Тексты вычитаны агентами-корректорами (pt-PT и русский), живой носитель их не смотрел.

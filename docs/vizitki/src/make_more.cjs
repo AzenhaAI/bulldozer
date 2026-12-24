@@ -171,9 +171,25 @@ const PT = { scan: 'Aponte a câmara',
   ativa: { free: 'Grátis · sem registo · sem publicidade', sl: 'Tudo para explorar a Madeira.', fan: 'ativa',
     pts: [['Levadas', '44 percursos, abertos ou não'], ['Autocarros', 'porta a porta, com horários'], ['Eventos', 'provas de trail, festas e agenda']] },
   papagaio: { free: 'Grátis · sem publicidade', sl: 'Aprenda o português que se fala em Portugal.', fan: 'papagaio-pt',
-    pts: [['Dicionário', '110\u00a0000 entradas'], ['Tutor IA', 'conversa por voz, ao vivo'], ['Tradutor', 'português europeu, sempre']] } };
+    pts: [['Dicionário', '110\u00a0000 entradas'], ['Tutor IA', 'conversa por voz, ao vivo'], ['Tradutor', 'português europeu, sempre']] },
+  // BullDozer Stats and AlfaCat have no Portuguese or Russian pages: translated from the English card, screens stay English
+  bulldozer: { free: 'Grátis · sem registo · sem publicidade', sl: 'Compare países. Descubra o mundo com dados.', fan: 'bulldozer',
+    pts: [['Rankings', '290+ indicadores por país'], ['Mapas', 'um mapa para cada indicador'], ['Sondagens', 'valores, confiança, felicidade']] },
+  alfacat: { free: 'Grátis · sem registo · sem publicidade', sl: 'Analise as suas ações. Acompanhe a sua carteira.', fan: 'alfacat',
+    pts: [['Mercados', 'maiores subidas e descidas'], ['Screener', 'ações filtradas e ordenadas'], ['Pergunte à IA', 'qualquer métrica ou ticker']] } };
+// Russian hand-out for the same two apps; the wording follows azenha.ai/ativa/ru/ and azenha.ai/papagaio/ru/ (read 24.12.2026)
+const RU = { scan: 'Наведите камеру',
+  ativa: { free: 'Бесплатно · без регистрации · без рекламы', sl: 'Всё для прогулок по Мадейре.', fan: 'ativa-ru',
+    pts: [['Левады', 'какие из 44 троп открыты'], ['Автобусы', 'маршрут от двери до двери'], ['События', 'афиша забегов и праздников']] },
+  papagaio: { free: 'Бесплатно · без рекламы', sl: 'Португальский, на котором говорят в Португалии.', fan: 'papagaio-ru',
+    pts: [['Словарь', '110\u00a0000 слов'], ['ИИ-коуч', 'слушает и отвечает голосом'], ['Переводчик', 'европейский португальский']] },
+  bulldozer: { free: 'Бесплатно · без регистрации · без рекламы', sl: 'Сравнивайте страны. Изучайте мир в цифрах.', fan: 'bulldozer',
+    pts: [['Рейтинги', 'страны по 290+ показателям'], ['Карты', 'любой показатель на карте'], ['Опросы', 'ценности, доверие, счастье']] },
+  alfacat: { free: 'Бесплатно · без регистрации · без рекламы', sl: 'Разберитесь в своих акциях. Следите за портфелем.', fan: 'alfacat',
+    pts: [['Рынки', 'лидеры роста и падения'], ['Скринер', 'отбор и сортировка акций'], ['Спросите ИИ', 'о показателях и тикерах']] } };
+const LG = { pt: PT, ru: RU };
 const STUDIO = { link: '#16382A', accent: '#C9A227', stripe: '#C9A227', ink: '#16382A' };
-const v2Card = (a, pt) => { const st = a === 'azenha', A = APPS[a], P = st ? STUDIO : A.ph, T = pt && PT[a];
+const v2Card = (a, pt) => { const st = a === 'azenha', A = APPS[a], P = st ? STUDIO : A.ph, T = pt && LG[pt][a];
   const pts = st ? Object.entries(APPS).map(([k, B]) => `<li><i style="background:${B.ph.accent}"></i><span><b>${full(B)}</b> — ${ST[k]}</span></li>`).join('')
     : (T ? T.pts : SHORT[a].slice(0, 3).map(([i, v]) => [A.points[i][0], v])).map(([n, v]) => `<li><i style="background:${P.accent}"></i><span><b>${n}</b> — ${v}</span></li>`).join('');
   const band = st ? `<div class="band st">${Object.keys(APPS).map((k) => icon(k, 17, 'mm', 'box-shadow:0 1mm 3mm rgba(0,0,0,.35);')).join('')}</div>`
@@ -184,9 +200,13 @@ const v2Card = (a, pt) => { const st = a === 'azenha', A = APPS[a], P = st ? STU
   <div class="pill" style="background:${P.link}">${(st ? 'Free · no ads' : T ? T.free : A.free).toUpperCase()}</div>
   <div class="body"><div class="lft"><div class="top">${head}</div>
     <div class="sl">${st ? 'Four free apps, made on Madeira.' : T ? T.sl : V2[a]}</div><ul>${pts}</ul></div>
-    <div class="rgt"><div class="qr">${qrSvg(a, T ? 'v2_pt' : QR2)}</div><div class="scan">${T ? PT.scan : 'Scan to download'}</div></div></div>
+    <div class="rgt"><div class="qr">${qrSvg(a, T ? 'v2_' + pt : QR2)}</div><div class="scan">${T ? LG[pt].scan : 'Scan to download'}</div></div></div>
   <div class="bot">${badges('6.6mm', '1.6mm', false)}<div class="end"><b style="color:${P.link}">azenha.ai/${st ? 'apps' : a}</b>${st ? '' : `<span>${wheel(13, '#16382A').replace('width="13" height="13"', 'style="width:3mm;height:3mm"')}Azenha.AI</span>`}</div></div></div></div>`; };
 // drawn 98.4 x 92 mm and shown at 94.5%: 93 x 87 mm in the middle of the 105 x 99 mm cell
+// one hand-out as a picture, 98.4 x 92 mm at 6x: 2232 x 2088
+const v2One = (a, lg) => v2Sheet([a], lg).replace(/<div class="sheet">[\s\S]*$/, '').replace('</style>', 'html,body{width:372px;height:348px}.cell{padding:0}.card{border:0;width:372px;height:348px;transform:none}</style>') + `<div class="cell">${v2Card(a, lg)}</div>`;
+// two hand-outs side by side as a picture, 792 x 372 at 4x: 3168 x 1488
+const v2Two = (l, r, lg) => v2Sheet([l], lg).replace(/<div class="sheet">[\s\S]*$/, '').replace('</style>', 'html,body{width:792px;height:372px}body{display:flex;gap:24px;padding:12px}.cell{padding:0}.card{width:372px;height:348px;transform:none}</style>') + [l, r].map((a) => `<div class="cell">${v2Card(a, lg)}</div>`).join('');
 const v2Sheet = (cells, pt) => `${PRINT}
 ${fit(98.4, 92, 0.945)}.card{position:relative;background:#fdfcf8;border:.15mm solid #c3ccc7;overflow:hidden;display:flex;flex-direction:column}
 .band{position:relative;height:36mm;flex:none;overflow:hidden}.band.st{background:#16382A;display:flex;align-items:center;justify-content:center;gap:4mm}
@@ -284,6 +304,11 @@ while(!fits()&&s>6){s-=.25;n.forEach(function(b){b.style.fontSize=s+'px'})}})();
   const sp = await (await b.newContext({ viewport: { width: 400, height: 400 }, deviceScaleFactor: 5.4 })).newPage();
   if (!NEW) for (const a of Object.keys(APPS)) { await sp.setContent(social(a)); await sp.evaluate(() => document.fonts.ready); await sp.screenshot({ path: out('cards', `${a}-social-2160x2160.png`) }); }
   if (process.argv[2] === 'social') return b.close();
+  const op = await (await b.newContext({ viewport: { width: 372, height: 348 }, deviceScaleFactor: 6 })).newPage();
+  for (const a of Object.keys(APPS)) for (const lg of ['en', 'pt', 'ru']) { await op.setContent(v2One(a, lg === 'en' ? '' : lg)); await op.evaluate(() => document.fonts.ready); await op.screenshot({ path: out('cards', `${a}-flyer-${lg}-2232x2088.png`) }); }
+  const tp = await (await b.newContext({ viewport: { width: 792, height: 372 }, deviceScaleFactor: 4 })).newPage();
+  for (const [l, r] of [['ativa', 'papagaio'], ['bulldozer', 'alfacat']]) for (const lg of ['en', 'pt', 'ru']) { await tp.setContent(v2Two(l, r, lg === 'en' ? '' : lg)); await tp.evaluate(() => document.fonts.ready); await tp.screenshot({ path: out('cards', `${l}-${r}-flyers-${lg}-3168x1488.png`) }); }
+  if (process.argv[2] === 'one') return b.close();
   // print: PDF for the printer, PNG (A4 at 288 dpi) to look at and to check the codes
   const pp = await (await b.newContext({ viewport: { width: 794, height: 1123 }, deviceScaleFactor: 3 })).newPage();
   const sheet = async (html, base) => { await pp.setContent(html); await pp.evaluate(() => document.fonts.ready);
@@ -294,7 +319,8 @@ while(!fits()&&s>6){s-=.25;n.forEach(function(b){b.style.fontSize=s+'px'})}})();
   const sfx = CH ? '-' + CH : '';
   for (const a of [...Object.keys(APPS), 'azenha']) await sheet(v2Sheet(Array(6).fill(a)), `${a}-a4-6-flyers${sfx}`);
   for (const [l, r] of [['ativa', 'papagaio'], ['bulldozer', 'alfacat']]) await sheet(v2Sheet([l, r, l, r, l, r]), `${l}-${r}-a4-6-flyers${sfx}`);
-  await sheet(v2Sheet(['ativa', 'papagaio', 'ativa', 'papagaio', 'ativa', 'papagaio'], true), 'ativa-papagaio-a4-6-flyers-pt');
+  await sheet(v2Sheet(['ativa', 'papagaio', 'ativa', 'papagaio', 'ativa', 'papagaio'], 'pt'), 'ativa-papagaio-a4-6-flyers-pt');
+  await sheet(v2Sheet(['ativa', 'papagaio', 'ativa', 'papagaio', 'ativa', 'papagaio'], 'ru'), 'ativa-papagaio-a4-6-flyers-ru');
   for (const [l, r] of [['ativa', 'papagaio'], ['bulldozer', 'alfacat']]) await sheet(phonePairs(l, r, true), `${l}-${r}-a4-6-phone-pairs-fold`);
   await sheet(phonePairs('ativa', 'papagaio'), 'ativa-papagaio-a4-6-phone-pairs');
   await sheet(phonePairs('bulldozer', 'alfacat'), 'bulldozer-alfacat-a4-6-phone-pairs');
