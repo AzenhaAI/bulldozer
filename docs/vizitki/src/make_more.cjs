@@ -169,9 +169,9 @@ const ST = { ativa: 'trails, events, the island', papagaio: 'European Portuguese
 // azenha.ai/ativa/pt/ and azenha.ai/papagaio/pt/ (read 24.12.2026); the app names and the store badges stay as they are.
 const PT = { scan: 'Aponte a câmara',
   ativa: { free: 'Grátis · sem registo · sem publicidade', sl: 'Tudo para explorar a Madeira.', fan: 'ativa',
-    pts: [['Levadas', '44 percursos e o estado de hoje'], ['Autocarros', 'porta a porta, horários reais'], ['Eventos', 'provas, festas e agenda']] },
-  papagaio: { free: 'Grátis · sem publicidade', sl: 'Aprenda português como se fala em Portugal.', fan: 'papagaio-pt',
-    pts: [['Dicionário', '110 000 entradas'], ['Tutor IA', 'conversa ao vivo, de viva voz'], ['Tradutor', 'português europeu, sempre']] } };
+    pts: [['Levadas', '44 percursos, abertos ou não'], ['Autocarros', 'porta a porta, com horários'], ['Eventos', 'provas de trail, festas e agenda']] },
+  papagaio: { free: 'Grátis · sem publicidade', sl: 'Aprenda o português que se fala em Portugal.', fan: 'papagaio-pt',
+    pts: [['Dicionário', '110\u00a0000 entradas'], ['Tutor IA', 'conversa por voz, ao vivo'], ['Tradutor', 'português europeu, sempre']] } };
 const STUDIO = { link: '#16382A', accent: '#C9A227', stripe: '#C9A227', ink: '#16382A' };
 const v2Card = (a, pt) => { const st = a === 'azenha', A = APPS[a], P = st ? STUDIO : A.ph, T = pt && PT[a];
   const pts = st ? Object.entries(APPS).map(([k, B]) => `<li><i style="background:${B.ph.accent}"></i><span><b>${full(B)}</b> — ${ST[k]}</span></li>`).join('')
