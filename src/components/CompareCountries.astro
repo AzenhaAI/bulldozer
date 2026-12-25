@@ -129,7 +129,10 @@ const topicMeta = TOPIC_ORDER.map((id) => ({ id, label: TOPICS[id].label, icon: 
     setTimeout(() => URL.revokeObjectURL(a.href), 5000);
   }
 
-  function render() { renderChips(); renderTable(); syncUrl(); }
+  // The address only takes ?cmp= once the reader has picked countries, or came
+  // with it: a front page that opens the default trio should keep a clean URL.
+  let ownUrl = new URLSearchParams(location.search).has('cmp');
+  function render() { renderChips(); renderTable(); if (ownUrl) syncUrl(); }
 
   // A sixth pick was dropped silently while the select kept showing it: say
   // why, and put the select back on its placeholder.
@@ -141,9 +144,9 @@ const topicMeta = TOPIC_ORDER.map((id) => ({ id, label: TOPICS[id].label, icon: 
     if (!iso) return;
     if (selected.length >= MAX) { add.value = ''; say(`Up to ${MAX} countries side by side; remove one (×) to add ${(byIso[iso] || {}).name || iso}.`); return; }
     if (!selected.includes(iso)) selected.push(iso);
-    say(''); render();
+    ownUrl = true; say(''); render();
   });
-  chipsEl.addEventListener('click', (e) => { const b = (e.target as HTMLElement).closest('[data-rm]'); const iso = b && b.getAttribute('data-rm'); if (iso) { selected = selected.filter((x) => x !== iso); say(''); render(); } });
+  chipsEl.addEventListener('click', (e) => { const b = (e.target as HTMLElement).closest('[data-rm]'); const iso = b && b.getAttribute('data-rm'); if (iso) { selected = selected.filter((x) => x !== iso); ownUrl = true; say(''); render(); } });
   document.getElementById('cmp-csv')!.addEventListener('click', downloadCsv);
 
   (window.__bdCountryIndex ??= (async (u) => { for (let i = 0; i < 4; i++) { try { const r = await fetch(u); if (r.ok) return await r.json(); } catch { /* retry */ } await new Promise((res) => setTimeout(res, 700 * (i + 1))); } window.__bdCountryIndex = undefined; throw new Error('country index unavailable'); })(`${base}/data/country-index.json`)).then((data) => {

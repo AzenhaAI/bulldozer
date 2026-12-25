@@ -2,16 +2,19 @@
 // Gapminder-style animated bubble chart: merges three indicators on the
 // iso+year key — X, Y and bubble size — coloured by region, animated over time.
 export interface IndexItem { slug: string; title: string; unit: string; kind: string }
-interface Props { indicators: IndexItem[] }
-const { indicators } = Astro.props;
+interface Props { indicators: (IndexItem & { proj?: string | number | null; projectedFrom?: string | number | null })[]; defX?: string; defY?: string; defS?: string }
+// defX / defY / defS: the pair a page opens on, when it wants one other than
+// the long historical series (which end in 2013).
+const { indicators, defX, defY, defS } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const has = (s: string) => indicators.some((d) => d.slug === s);
 const config = {
   base,
-  indicators: indicators.map((d) => ({ slug: d.slug, title: d.title, unit: d.unit })),
-  defX: has('gapminder-income') ? 'gapminder-income' : (has('imf-gdp-per-capita-ppp') ? 'imf-gdp-per-capita-ppp' : indicators[0]?.slug),
-  defY: has('gapminder-life-expectancy') ? 'gapminder-life-expectancy' : (has('whr-happiness') ? 'whr-happiness' : indicators[1]?.slug),
-  defS: has('gapminder-population') ? 'gapminder-population' : (has('imf-population') ? 'imf-population' : indicators[0]?.slug),
+  // proj: the first period that is the publisher's projection, where there is one
+  indicators: indicators.map((d) => ({ slug: d.slug, title: d.title, unit: d.unit, proj: d.proj ?? d.projectedFrom ?? null })),
+  defX: defX && has(defX) ? defX : has('gapminder-income') ? 'gapminder-income' : (has('imf-gdp-per-capita-ppp') ? 'imf-gdp-per-capita-ppp' : indicators[0]?.slug),
+  defY: defY && has(defY) ? defY : has('gapminder-life-expectancy') ? 'gapminder-life-expectancy' : (has('whr-happiness') ? 'whr-happiness' : indicators[1]?.slug),
+  defS: defS && has(defS) ? defS : has('gapminder-population') ? 'gapminder-population' : (has('imf-population') ? 'imf-population' : indicators[0]?.slug),
 };
 ---
 <div class="bubble">
@@ -26,6 +29,7 @@ const config = {
     <input type="range" id="bub-year" class="bub-range" />
     <span id="bub-yearlabel" class="bub-yearlabel"></span>
   </div>
+  <p class="bub-hint">Swipe the chart sideways to see all of it →</p>
   <div class="bub-stage">
     <svg id="bub-svg" viewBox="0 0 900 480" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Bubble chart"></svg>
     <div id="bub-tip" class="bub-tip" hidden></div>
@@ -41,7 +45,12 @@ const config = {
   whenVisible(document.getElementById('bub-config'), () => {
   const cfg = JSON.parse(document.getElementById('bub-config').textContent);
   const BASE = cfg.base, NS = 'http://www.w3.org/2000/svg';
-  const REGION = { Africa: '#fbbf24', Americas: '#e0567b', Asia: '#34d399', Europe: '#508ce6', Other: '#9ca3af' };
+  // The same hues as lib/palette (the scatter charts): one region, one colour.
+  const REGION = { Africa: '#fb923c', Americas: '#facc15', Asia: '#34d399', Europe: '#60a5fa', 'Middle East & North Africa': '#f472b6', Other: '#94a3b8' };
+  // Sources name regions two ways (Gapminder's four, the World Bank's six).
+  // Folded onto one legend, or every World Bank series drew as grey "Other".
+  const FOLD = { 'Sub-Saharan Africa': 'Africa', 'Europe & Central Asia': 'Europe', 'East Asia & Pacific': 'Asia', 'South Asia': 'Asia', Oceania: 'Asia' };
+  const regionOf = (g) => (REGION[g] ? g : (FOLD[g] || 'Other'));
   const el = (id) => document.getElementById(id);
   const svg = el('bub-svg'), tip = el('bub-tip');
   const W = 900, H = 480, M = { l: 64, r: 24, t: 18, b: 44 };
@@ -69,6 +78,9 @@ const config = {
     sel.innerHTML = cfg.indicators.map((d) => `<option value="${d.slug}">${d.title}</option>`).join('');
     sel.value = val;
   }
+  const projOf = (s) => (cfg.indicators.find((d) => d.slug === s) || {}).proj;
+  // True when either axis is a projection in this period.
+  const isProj = (y) => [state.x, state.y].some((s) => { const pr = projOf(s); return pr != null && String(y) >= String(pr); });
   const titleOf = (s) => (cfg.indicators.find((d) => d.slug === s) || {}).title || s;
   const unitOf = (s) => (cfg.indicators.find((d) => d.slug === s) || {}).unit || '';
 
@@ -85,14 +97,19 @@ const config = {
     cache.set(slug, byYear); return byYear;
   }
 
-  const fmt = (n) => Math.abs(n) >= 1000 ? n.toLocaleString('en-US', { maximumFractionDigits: 0 }) : n.toLocaleString('en-US', { maximumFractionDigits: 1 });
+  // Small values keep two significant digits: Nauru's population in millions
+  // (0.012) read "0" with one decimal.
+  const fmt = (n) => Math.abs(n) >= 1000 ? n.toLocaleString('en-US', { maximumFractionDigits: 0 })
+    : Math.abs(n) >= 1 || n === 0 ? n.toLocaleString('en-US', { maximumFractionDigits: 1 })
+    : n.toLocaleString('en-US', { maximumSignificantDigits: 2 });
 
   async function rebuild() {
     const [X, Y, S] = await Promise.all([load(state.x), load(state.y), load(state.size)]);
     // years where X and Y overlap (size is optional — falls back to a median bubble)
     const years = [...X.keys()].filter((p) => Y.has(p)).sort();
     state.years = years;
-    if (!years.length) { svg.innerHTML = ''; el('bub-note').textContent = 'These indicators have no overlapping years.'; return; }
+    el('bub-play').disabled = el('bub-year').disabled = years.length < 2;
+    if (!years.length) { stop(); state.year = null; svg.innerHTML = ''; svg._pts = []; el('bub-yearlabel').textContent = ''; el('bub-note').textContent = 'These indicators have no overlapping years.'; return; }
     let xs = [], ys = [], ss = [];
     for (const p of years) { const ym = Y.get(p), sm = S.get(p);
       for (const [iso, xo] of X.get(p)) { const yo = ym.get(iso); if (!yo) continue; xs.push(xo.v); ys.push(yo.v); const so = sm && sm.get(iso); if (so) ss.push(so.v); }
@@ -100,13 +117,25 @@ const config = {
     const ext = (a) => [Math.min(...a), Math.max(...a)];
     ss.sort((a, b) => a - b);
     state.medSize = ss.length ? ss[Math.floor(ss.length / 2)] : 1;
-    state.dom = { x: ext(xs), y: ext(ys), s: ext(ss.length ? ss : [1]), X, Y, S };
+    state.noSize = !ss.length; // the size series shares no year with X and Y: equal dots, not one giant radius
+    // Y spans the middle 99% of all years, so one war year (life expectancy
+    // of 4 in a series that otherwise runs 25–85) does not leave half the plot
+    // empty; render() widens it for any year whose own values fall outside.
+    const ysort = ys.slice().sort((a, b) => a - b);
+    const q = (f) => ysort[Math.min(ysort.length - 1, Math.max(0, Math.round(f * (ysort.length - 1))))];
+    state.dom = { x: ext(xs), y: ext(ys), yq: [q(0.005), q(0.995)], s: ext(ss.length ? ss : [1]), X, Y, S };
     const slider = el('bub-year');
     slider.min = 0; slider.max = years.length - 1; slider.step = 1;
     if (state.year == null && initYear != null) { const iy = years.find((y) => String(y) === initYear); if (iy != null) state.year = iy; }
-    state.year = (state.year != null && years.includes(state.year)) ? state.year : years[years.length - 1];
+    // Opens on the last observed year that also has bubble sizes: not on a
+    // publisher's projection (IMF series run years ahead), and not on a year
+    // the size series does not reach, where every dot would be the same size.
+    const observed = years.filter((y) => !isProj(y));
+    const sized = observed.filter((y) => { const m = S.get(y); return m && m.size > 0; });
+    const dflt = sized.length ? sized[sized.length - 1] : observed.length ? observed[observed.length - 1] : years[years.length - 1];
+    state.year = (state.year != null && years.includes(state.year)) ? state.year : dflt;
     slider.value = years.indexOf(state.year);
-    el('bub-legend').innerHTML = Object.entries(REGION).map(([r, c]) => `<span class="lr"><span class="lr-dot" style="background:${c}"></span>${r}</span>`).join('');
+    el('bub-legend').innerHTML = Object.entries(REGION).filter(([r]) => r !== 'Middle East & North Africa' || [...X.values()].some((m) => [...m.values()].some((o) => o.group === r))).map(([r, c]) => `<span class="lr"><span class="lr-dot" style="background:${c}"></span>${r}</span>`).join('');
     render();
   }
 
@@ -116,7 +145,7 @@ const config = {
     return M.l + (v - a) / ((b - a) || 1) * PW;
   }
   const sy = (v) => { const [a, b] = state.dom.y; return M.t + PH - (v - a) / ((b - a) || 1) * PH; };
-  const sr = (v) => { const [, b] = state.dom.s; return 4 + Math.sqrt(Math.max(v, 0) / (b || 1)) * 42; };
+  const sr = (v) => { if (state.noSize || state.eqNow) return 7; const [, b] = state.dom.s; return 4 + Math.sqrt(Math.max(v, 0) / (b || 1)) * 42; };
 
   function axisTicks() {
     let g = '';
@@ -125,28 +154,60 @@ const config = {
       ? [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000, 10000, 20000, 50000, 100000].filter((t) => t >= ax * 0.7 && t <= bx * 1.3)
       : Array.from({ length: 5 }, (_, i) => ax + (bx - ax) * i / 4);
     for (const t of xt) { const x = sx(t); g += `<line x1="${x}" y1="${M.t}" x2="${x}" y2="${M.t + PH}" class="bub-grid"/><text x="${x}" y="${H - 16}" class="bub-axt" text-anchor="middle">${fmt(t)}</text>`; }
-    for (let i = 0; i <= 4; i++) { const t = ay + (by - ay) * i / 4, y = sy(t); g += `<line x1="${M.l}" y1="${y}" x2="${M.l + PW}" y2="${y}" class="bub-grid"/><text x="${M.l - 8}" y="${y + 4}" class="bub-axt" text-anchor="end">${fmt(t)}</text>`; }
+    for (const t of state.yticks) { const y = sy(t); g += `<line x1="${M.l}" y1="${y}" x2="${M.l + PW}" y2="${y}" class="bub-grid"/><text x="${M.l - 8}" y="${y + 4}" class="bub-axt" text-anchor="end">${fmt(t)}</text>`; }
     g += `<text x="${M.l + PW / 2}" y="${H - 2}" class="bub-axlbl" text-anchor="middle">${titleOf(state.x)} →</text>`;
     g += `<text transform="translate(14 ${M.t + PH / 2}) rotate(-90)" class="bub-axlbl" text-anchor="middle">${titleOf(state.y)} →</text>`;
     return g;
   }
 
   function render() {
+    if (state.year == null) return; // no year in common: nothing to draw
     const { X, Y, S } = state.dom, p = state.year;
     const ym = Y.get(p), sm = S.get(p);
     const pts = [];
     for (const [iso, xo] of X.get(p)) {
       const yo = ym.get(iso); if (!yo) continue;
       const so = (sm && sm.get(iso)) || null;
-      pts.push({ iso, name: xo.entity, x: xo.v, y: yo.v, s: so ? so.v : state.medSize, region: xo.group });
+      pts.push({ iso, name: xo.entity, x: xo.v, y: yo.v, s: so ? so.v : state.medSize, hasS: !!so, region: regionOf(xo.group) });
     }
+    state.eqNow = !pts.some((d) => d.hasS); // no size figures for this year
     pts.sort((a, b) => b.s - a.s); // big bubbles behind
+    // Round Y ticks over the usual range, widened to this year's own values.
+    {
+      let lo = state.dom.yq[0], hi = state.dom.yq[1];
+      for (const d of pts) { if (d.y < lo) lo = d.y; if (d.y > hi) hi = d.y; }
+      if (!(hi > lo)) { lo -= 1; hi += 1; }
+      const raw = (hi - lo) / 5, mag = Math.pow(10, Math.floor(Math.log10(raw))), n = raw / mag;
+      const step = (n > 5 ? 10 : n > 2 ? 5 : n > 1 ? 2 : 1) * mag;
+      const a = Math.floor(lo / step) * step, b = Math.ceil(hi / step) * step;
+      state.dom.y = [a, b];
+      state.yticks = [];
+      for (let t = a; t <= b + step / 2; t += step) state.yticks.push(Math.abs(t) < step / 1e6 ? 0 : +t.toPrecision(12));
+    }
     const circles = pts.map((d) => `<circle cx="${sx(d.x).toFixed(1)}" cy="${sy(d.y).toFixed(1)}" r="${sr(d.s).toFixed(1)}" fill="${REGION[d.region] || REGION.Other}" fill-opacity="0.72" stroke="#0e0f11" stroke-width="0.6" data-i="${d.iso}"><title>${d.name}</title></circle>`).join('');
     const labels = pts.slice(0, 6).map((d) => `<text x="${sx(d.x).toFixed(1)}" y="${(sy(d.y) + 4).toFixed(1)}" class="bub-lbl" text-anchor="middle">${d.name}</text>`).join('');
     svg.innerHTML = axisTicks() + `<text x="${M.l + PW - 6}" y="${M.t + PH - 10}" class="bub-watermark" text-anchor="end">${p}</text>` + circles + labels;
     el('bub-yearlabel').textContent = p;
     el('bub-year').value = state.years.indexOf(p);
-    el('bub-note').textContent = `${pts.length} countries · ${p} · size = ${titleOf(state.size)} · x = ${titleOf(state.x)} (${unitOf(state.x)}) · y = ${titleOf(state.y)} (${unitOf(state.y)})`;
+    // Pearson r on the values as drawn (log X when the axis is logarithmic),
+    // so the number describes the cloud the reader is looking at.
+    let r = null;
+    const useLog = state.logx && state.dom.x[0] > 0;
+    const cp = pts.filter((d) => !useLog || d.x > 0).map((d) => [useLog ? Math.log10(d.x) : d.x, d.y]);
+    if (cp.length >= 10) {
+      const mx = cp.reduce((a, c) => a + c[0], 0) / cp.length, my = cp.reduce((a, c) => a + c[1], 0) / cp.length;
+      let sxy = 0, sxx = 0, syy = 0;
+      for (const [a, b] of cp) { sxy += (a - mx) * (b - my); sxx += (a - mx) ** 2; syy += (b - my) ** 2; }
+      if (sxx > 0 && syy > 0) r = sxy / Math.sqrt(sxx * syy);
+    }
+    // The figure first, then what it rests on; the axes name themselves.
+    const note = el('bub-note');
+    note.textContent = '';
+    if (r != null) { const bEl = document.createElement('b'); bEl.className = 'bub-r'; bEl.textContent = `r = ${r.toFixed(2).replace('-', '−')}`; note.append(bEl, ' · '); }
+    note.append(`${pts.length} countries · ${p}${isProj(p) ? ' (projection)' : ''}${useLog ? ' · log x' : ''}`);
+    const small = document.createElement('span'); small.className = 'bub-note2';
+    small.textContent = (r != null ? 'A correlation shows association, not cause. ' : '') + 'Bubble size: ' + (state.noSize ? 'equal (no ' + titleOf(state.size) + ' for these years)' : state.eqNow ? 'equal (no ' + titleOf(state.size) + ' for ' + p + ')' : titleOf(state.size)) + '.';
+    note.append(small);
     // store for tooltip
     svg._pts = pts;
   }
@@ -175,7 +236,7 @@ const config = {
     const t = e.target;
     if (t.tagName === 'circle' && svg._pts) {
       const d = svg._pts.find((p) => p.iso === t.getAttribute('data-i'));
-      if (d) { tip.hidden = false; tip.innerHTML = `<b>${d.name}</b><br>${titleOf(state.x)}: ${fmt(d.x)}<br>${titleOf(state.y)}: ${fmt(d.y)}<br>${titleOf(state.size)}: ${fmt(d.s)}`;
+      if (d) { tip.hidden = false; tip.innerHTML = `<b>${d.name}</b><br>${titleOf(state.x)}: ${fmt(d.x)}<br>${titleOf(state.y)}: ${fmt(d.y)}${d.hasS ? '<br>' + titleOf(state.size) + ': ' + fmt(d.s) + (unitOf(state.size) ? ' ' + unitOf(state.size) : '') : ''}`;
         const r = svg.getBoundingClientRect(); tip.style.left = (e.clientX - r.left + 12) + 'px'; tip.style.top = (e.clientY - r.top + 12) + 'px'; }
     } else tip.hidden = true;
   });

@@ -28,7 +28,7 @@ function sectionLink(e: GuideEntry): { href: string; label: string } {
     const own = datasets.filter((d) => m.some((s) => d.source.includes(s)));
     macro = own.filter((d) => d.kind === 'macro').length >= own.length / 2;
   }
-  return macro ? { href: `${base}/macro/`, label: 'Macro' } : { href: `${base}/surveys/#studies`, label: 'Polls' };
+  return macro ? { href: `${base}/macro/`, label: 'Stats' } : { href: `${base}/surveys/#studies`, label: 'Polls' };
 }
 const host = (u: string) => u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/.*$/, '');
 

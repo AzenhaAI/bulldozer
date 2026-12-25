@@ -11,6 +11,9 @@ import globeData from '@data/globe-indicators.json';
 import isoNumeric from '@data/iso-numeric.json';
 import countryMeta from '@data/country-meta.json';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+// `initial`: a country (ISO3) shown in the panel from the start, so the panel
+// demonstrates what a click gives. `metricsLabel`: a caption for the chip row.
+const { initial = '', metricsLabel = '' } = Astro.props as { initial?: string; metricsLabel?: string };
 const scored = Object.values(globeData.countries as Record<string, any>).filter((c: any) => c.score != null).length;
 // Trimmed capital lookup for the globe: iso3 → [name, lon, lat]. Drops the
 // coat-of-arms URLs so we ship only what the label layer needs.
@@ -19,11 +22,12 @@ for (const [iso, m] of Object.entries(countryMeta as Record<string, any>)) {
   if (m && m.capital && m.lon != null && m.lat != null) capitals[iso] = [m.capital, m.lon, m.lat];
 }
 ---
-<div class="globe-x">
+<div class="globe-x" id="gx-root" data-initial={initial}>
   <div id="gx-views" class="gx-views" role="tablist" aria-label="Map style">
     <button type="button" class="gx-vbtn active" data-v="globe" role="tab" aria-selected="true">🌐 Globe</button>
     <button type="button" class="gx-vbtn" data-v="flat" role="tab" aria-selected="false">🗺️ Flat map</button>
   </div>
+  {metricsLabel && <span class="gx-mlabel">{metricsLabel}</span>}
   <div id="gx-metrics" class="fchips" role="tablist" aria-label="Colour the map by"></div>
   <div class="gx-grid">
     <div class="gx-stage">
@@ -366,7 +370,7 @@ for (const [iso, m] of Object.entries(countryMeta as Record<string, any>)) {
     const rows = METRIC_KEYS.filter((k) => k !== 'score').concat('pop').map((k) => {
       const v = c.v[k];
       const p = v ? v[2] : null;
-      return '<div class="gx-row"><span class="gl">' + META[k].label + '</span>' +
+      return '<div class="gx-row"><span class="gl">' + META[k].label + ' <em>' + META[k].period + '</em></span>' +
         '<span class="gb">' + (p != null ? '<i style="width:' + p + '%;background:' + tierColor(p) + '"></i>' : '') + '</span>' +
         '<span class="gv">' + (v ? fmt(k, v[0]) : '—') + (unitOf(k) ? '<em>' + unitOf(k) + '</em>' : '') + '</span>' +
         '<span class="gr">' + (v ? '#' + v[1] + '<em>/' + META[k].n + '</em>' : '') + '</span></div>';
@@ -380,7 +384,7 @@ for (const [iso, m] of Object.entries(countryMeta as Record<string, any>)) {
           '<p class="gx-dim" style="margin:2px 0 8px">BullDozer composite — mean percentile across 8 indicators</p>'
         : '<p class="gx-dim" style="margin:10px 0">Not enough data for a composite score.</p>') +
       '<div class="gx-rows">' + rows + '</div>' +
-      '<p class="gx-dim" style="margin-top:10px">Latest year per dataset · every number sourced.</p>';
+      '<p class="gx-dim" style="margin-top:10px">Latest measured year of each dataset · every number sourced.</p>';
   }
   // Below the 860px breakpoint the panel sits under the globe, so a tap on a
   // country changed nothing on screen. After a touch selection, scroll just
@@ -439,6 +443,10 @@ for (const [iso, m] of Object.entries(countryMeta as Record<string, any>)) {
     if (dirty) { render(); dirty = false; }
     requestAnimationFrame(frame);
   }
+  // A page may ask for a country in the panel from the start (the wide front
+  // page: an empty panel was the brightest thing on the first screen).
+  const init0 = (document.getElementById('gx-root') || {}).dataset;
+  if (init0 && init0.initial && C[init0.initial]) { selected = init0.initial; rot = [-12, -38]; } // Europe in view: the default country is there
   resize(); renderPanel(); frame();
   setTimeout(resize, 60);
 })();
@@ -507,6 +515,7 @@ for (const [iso, m] of Object.entries(countryMeta as Record<string, any>)) {
   #gx-panel .gx-row { display: grid; grid-template-columns: 112px 1fr auto auto; gap: 8px; align-items: center; padding: 6px 8px; border-radius: 8px; }
   #gx-panel .gx-row:nth-child(odd) { background: var(--bg-elev); }
   #gx-panel .gx-row .gl { font-size: 12px; color: var(--text-dim); }
+  #gx-panel .gx-row .gl em { font-style: normal; font-size: 10.5px; opacity: 0.85; white-space: nowrap; }
   #gx-panel .gx-row .gb { height: 5px; border-radius: 3px; background: var(--border); overflow: hidden; }
   #gx-panel .gx-row .gb i { display: block; height: 100%; border-radius: 3px; }
   #gx-panel .gx-row .gv { font-weight: 700; font-size: 13px; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--text); }

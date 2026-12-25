@@ -1,0 +1,538 @@
+---
+/**
+ * Desktop-first front page, built beside the current one so the two can be
+ * compared before anything is switched. Everything here is an existing tool
+ * put where a wide screen can use it: the globe on the first screen, the
+ * country comparison, the bubble chart, and four expert-vs-public pairs.
+ * Not linked from the navigation and kept out of search (the deploy copies it
+ * to its own address).
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import GlobeExplorer from '@components/GlobeExplorer.astro';
+import CompareCountries from '@components/CompareCountries.astro';
+import BubbleChart from '@components/BubbleChart.astro';
+import Scatter from '@components/Scatter.astro';
+import QuizGame from '@components/QuizGame.astro';
+import { datasets, datasetsByKind, getDataset, isCountryDataset, recentlyAdded } from '@data/datasets';
+import { buildCountryIndex, countrySlug } from '@lib/countryIndex';
+import { colorFor } from '@lib/palette';
+import { upcoming } from '@data/releases';
+import { stories as storyList } from '@data/stories';
+import isoAlpha2 from '@data/iso-alpha2.json';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const countries = buildCountryIndex();
+// Source programmes as the datasets name them; one spelled with and without
+// a parenthetical counts once.
+const nSources = new Set(datasets.map((d) => d.source.replace(/\s*\(.*\)\s*$/, '').trim())).size;
+
+const flag = (iso: string) => {
+  const a2 = (isoAlpha2 as Record<string, string>)[iso];
+  return a2 ? String.fromCodePoint(...[...a2.toUpperCase()].map((c) => 0x1f1e6 + c.charCodeAt(0) - 65)) : '';
+};
+
+// ---- first screen: topic shortcuts, each a real dataset page ----
+const shortcuts = [
+  ['Happiness', 'whr-happiness'], ['GDP per person', 'imf-gdp-per-capita-ppp'], ['Democracy', 'v-dem-v2x-libdem'],
+  ['Life expectancy', 'wb-life-expectancy'], ['Internet', 'gapminder-internet'], ['Inflation', 'imf-inflation'],
+  ['Corruption', 'qog-ti-cpi'],
+].filter(([, s]) => getDataset(s)).map(([label, s]) => ({ label, href: `${base}/dataset/${s}/` }));
+
+// ---- compare: ready-made line-ups (the table takes up to five) ----
+const lineups = [
+  { label: 'Southern Europe', iso: ['PRT', 'ESP', 'ITA', 'GRC'] },
+  { label: 'USA vs China', iso: ['USA', 'CHN'] },
+  { label: 'Nordics', iso: ['DNK', 'FIN', 'ISL', 'NOR', 'SWE'] },
+  { label: 'BRICS', iso: ['BRA', 'RUS', 'IND', 'CHN', 'ZAF'] },
+  { label: 'G7 Europe', iso: ['DEU', 'FRA', 'GBR', 'ITA'] },
+  { label: 'Small islands', iso: ['ISL', 'MLT', 'CYP', 'MUS', 'SGP'] },
+].map((l) => ({ ...l, cmp: l.iso.join(',') }));
+
+// ---- bubble chart: pairs worth a look; only those whose series exist ----
+const indicators = datasets.filter(isCountryDataset).map((d) => ({ slug: d.slug, title: d.title, kind: d.kind, unit: d.unit, proj: (d as any).projectedFrom ?? null }));
+const has = (s: string) => indicators.some((d) => d.slug === s);
+const pairs = [
+  // First = the pair the chart opens on: recent data. The long historical
+  // series below end in 2013-2018.
+  { label: 'Income × happiness', x: 'imf-gdp-per-capita-ppp', y: 'whr-happiness', log: true },
+  { label: 'Income × life expectancy', x: 'gapminder-income', y: 'gapminder-life-expectancy', log: true },
+  { label: 'Democracy × corruption score', x: 'v-dem-v2x-libdem', y: 'qog-ti-cpi', log: false },
+  { label: 'Internet × fertility', x: 'gapminder-internet', y: 'wb-sp-dyn-tfrt-in', log: false },
+  { label: 'Income × solar share', x: 'imf-gdp-per-capita-ppp', y: 'owid-solar-share', log: true },
+  { label: 'Median age × inflation', x: 'gapminder-median-age', y: 'imf-inflation', log: false },
+  { label: 'Income × developers', x: 'imf-gdp-per-capita-ppp', y: 'github-developers-per-1000', log: true },
+  { label: 'Inequality × homicide', x: 'gapminder-gini', y: 'gapminder-homicide', log: false },
+].filter((p) => has(p.x) && has(p.y));
+
+// ---- measured vs felt: an objective or expert series against a survey ----
+// The survey side uses its latest year with at least 20 countries, the measured
+// side the same year or the nearest earlier one (each country's own latest year
+// where the series is published that way); both are printed. Nothing is interpolated: a country is plotted only if it has both.
+function latest(slug: string, year?: string) {
+  const ds = getDataset(slug);
+  if (!ds) return null;
+  const proj = (ds as any).projectedFrom != null ? String((ds as any).projectedFrom) : null;
+  const by = new Map<string, Map<string, { v: number; name: string; group: string }>>();
+  for (const o of ds.data) {
+    if (!o.iso || o.value == null || !Number.isFinite(o.value)) continue;
+    if (year && o.period > year) continue; // never a later year than the survey
+    if (proj != null && o.period >= proj) continue; // a projection is not a measurement
+    if (!by.has(o.period)) by.set(o.period, new Map());
+    by.get(o.period)!.set(o.iso, { v: o.value, name: o.entity, group: o.group });
+  }
+  const sorted = [...by.keys()].sort();
+  if (!sorted.length) return null;
+  // Series that publish each country in a different year (homicides) are read
+  // the way their own page reads them: every country at its latest year.
+  if (ds.latestPerCountry) {
+    const rows = new Map<string, { v: number; name: string; group: string }>();
+    const at = new Map<string, string>();
+    for (const p of sorted) for (const [iso, o] of by.get(p)!) { rows.set(iso, o); at.set(iso, p); }
+    return rows.size >= 20 ? { ds, period: 'latest year per country', cap: sorted.at(-1)!, at, rows } : null;
+  }
+  const period = sorted.reverse().find((p) => by.get(p)!.size >= 20);
+  return period ? { ds, period, cap: period, at: null as Map<string, string> | null, rows: by.get(period)! } : null;
+}
+// Spearman's rank correlation: one country far from the rest (India in two of
+// these pairs) moved Pearson's r from 0.4 to 0.1; ranks do not swing like that.
+function ranks(a: number[]) {
+  const idx = a.map((v, i) => [v, i] as const).sort((x, y) => x[0] - y[0]);
+  const r = new Array<number>(a.length);
+  for (let i = 0; i < idx.length;) {
+    let j = i;
+    while (j + 1 < idx.length && idx[j + 1][0] === idx[i][0]) j++;
+    for (let k = i; k <= j; k++) r[idx[k][1]] = (i + j) / 2 + 1;
+    i = j + 1;
+  }
+  return r;
+}
+function pearson(a: number[], b: number[]) {
+  const n = a.length, ma = a.reduce((s, v) => s + v, 0) / n, mb = b.reduce((s, v) => s + v, 0) / n;
+  let sab = 0, saa = 0, sbb = 0;
+  for (let i = 0; i < n; i++) { sab += (a[i] - ma) * (b[i] - mb); saa += (a[i] - ma) ** 2; sbb += (b[i] - mb) ** 2; }
+  return sab / Math.sqrt(saa * sbb);
+}
+const spearman = (a: number[], b: number[]) => pearson(ranks(a), ranks(b));
+const regionOf = new Map(countries.map((c) => [c.iso, c.region]));
+const nameOf = new Map(countries.map((c) => [c.iso, c.name]));
+const felt = [
+  { x: 'gapminder-homicide', y: 'wrp-worry-crime', xLog: false, head: 'Crime', measured: 'Homicides per 100,000', feltLabel: 'Worried about violent crime, %' },
+  { x: 'imf-gdp-growth', y: 'pew-economy-good', xLog: false, head: 'The economy', measured: 'Real GDP growth, %', feltLabel: 'Say the economy is good, %' },
+  { x: 'v-dem-v2x-libdem', y: 'pew-democracy-satisfaction', xLog: false, head: 'Democracy', measured: 'Liberal democracy index (V-Dem, 0–1)', feltLabel: 'Satisfied with democracy, %' },
+  { x: 'wri-exposure', y: 'wrp-disaster-experienced', xLog: false, head: 'Natural disasters', measured: 'Disaster exposure (World Risk Index, 0–100)', feltLabel: 'Experienced a disaster in the past 5 years, %' },
+].map((f) => {
+  const Y = latest(f.y), X = Y ? latest(f.x, Y.cap) : null;
+  if (!X || !Y) return null;
+  const pts = [...X.rows].filter(([iso, o]) => Y.rows.has(iso) && (!f.xLog || o.v > 0)).map(([iso, o]) => ({
+    x: o.v, y: Y.rows.get(iso)!.v, label: nameOf.get(iso) ?? o.name, group: regionOf.get(iso) ?? o.group,
+  }));
+  if (pts.length < 15) return null;
+  const r = spearman(pts.map((p) => p.x), pts.map((p) => p.y));
+  // The years actually plotted, for series read at each country's own latest.
+  const span = (S: NonNullable<ReturnType<typeof latest>>) => {
+    if (!S.at) return S.period;
+    const ys = [...S.at].filter(([iso]) => X.rows.has(iso) && Y.rows.has(iso)).map(([, p]) => p).sort();
+    return ys[0] === ys.at(-1) ? ys[0] : `${S.period}, ${ys[0]}–${ys.at(-1)}`;
+  };
+  return Number.isFinite(r) ? { ...f, X, Y, pts, r, n: pts.length, xWhen: span(X), yWhen: span(Y) } : null;
+}).filter(Boolean) as any[];
+// A correlation the sample cannot tell from zero (|ρ| under about 1.96/√(n−1))
+// is not called weak: with 24 countries that covers anything below 0.41.
+const strength = (r: number, n: number) => { const a = Math.abs(r); return a < 1.96 / Math.sqrt(n - 1) ? 'no clear link' : a >= 0.6 ? 'strong' : a >= 0.3 ? 'moderate' : 'weak'; };
+const feltRegions = [...new Set(felt.flatMap((f) => f.pts.map((p: any) => p.group as string)))].filter(Boolean).sort();
+const rTxt = (r: number) => r.toFixed(2).replace('-', '−');
+
+// ---- country pages: the ones people look for first, then the full list ----
+const passportIso = ['PRT', 'ESP', 'DEU', 'FRA', 'GBR', 'USA', 'BRA', 'CHN', 'IND', 'JPN', 'ZAF', 'AUS', 'CAN', 'MEX', 'TUR', 'IDN'];
+const passports = passportIso.map((iso) => countries.find((c) => c.iso === iso)).filter(Boolean)
+  .map((c) => ({ name: c!.name, flag: flag(c!.iso), n: c!.items.length, href: `${base}/country/${countrySlug(c!.name)}/` }));
+
+const stories = storyList.map((s) => ({ ...s, href: `${base}/stories/${s.slug}/` }));
+const calendar = upcoming(new Date().getMonth() + 1).slice(0, 5);
+const fresh = recentlyAdded(30);
+---
+<BaseLayout title="The world, measured" active="news" noindex canonicalPath="/bulldozer/">
+  <div class="v2">
+    <section class="v2-hero">
+      <div class="container v2-hero-grid">
+        <div class="v2-lead">
+          <span class="v2-brandrow"><span id="v2-brand"></span><span class="kicker">Understand the world</span></span>
+          <h1>The world, <span class="hl">measured.</span></h1>
+          <p class="v2-dek">Countries compared on economy, health, democracy and opinion. Every dataset names its source and its year.</p>
+          <button type="button" class="v2-search" id="v2-search">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M10.5 17a6.5 6.5 0 1 1 0-13 6.5 6.5 0 0 1 0 13Zm5-1.5L20 20"/></svg>
+            <span>Search any country or indicator</span>
+            <kbd id="v2-kbd" aria-hidden="true">Ctrl K</kbd>
+          </button>
+          <div class="v2-short">
+            {shortcuts.map((s) => <a href={s.href}>{s.label}</a>)}
+          </div>
+          <ul class="v2-stats">
+            <li><b>{datasets.length}</b><span>datasets</span></li>
+            <li><b>{countries.length}</b><span>countries</span></li>
+            <li><b>{nSources}</b><span>sources</span></li>
+          </ul>
+          <nav class="v2-jump" aria-label="On this page">
+            <a href="#compare">Compare</a>
+            <a href="#correlation">Correlate</a>
+            <a href="#felt">Measured vs felt</a>
+            <a href="#countries">Countries</a>
+            <a href="#stories">Stories</a>
+          </nav>
+        </div>
+        <div class="v2-globe">
+          <GlobeExplorer initial="DNK" metricsLabel="Colour the globe by" />
+        </div>
+      </div>
+    </section>
+
+    <section class="section v2-band" id="compare">
+      <div class="container">
+        <div class="v2-head">
+          <div>
+            <span class="kicker">Compare</span>
+            <h2>Country against country</h2>
+            <p class="sub">Up to five countries across every indicator, each value with its year. Pick a line-up or build your own.</p>
+          </div>
+        </div>
+        <div class="v2-chips" id="v2-lineups" role="group" aria-label="Ready-made line-ups">
+          <span class="v2-chiplbl">Line-ups</span>
+          {lineups.map((l) => <button type="button" class="ghost-btn" data-cmp={l.cmp} aria-pressed="false">{l.label}</button>)}
+        </div>
+        <CompareCountries />
+      </div>
+    </section>
+
+    <section class="section v2-band" id="correlation">
+      <div class="container">
+        <div class="v2-head">
+          <div>
+            <span class="kicker">Correlate</span>
+            <h2>Any two indicators, every country</h2>
+            <p class="sub">One dot per country, sized by a third series, coloured by region. Drag the year or press play; the correlation and the number of countries are under the chart.</p>
+          </div>
+        </div>
+        <div class="v2-chips" id="v2-pairs" role="group" aria-label="Ready-made pairs">
+          <button type="button" class="v2-surprise" id="v2-surprise">Surprise me</button>
+          <span class="v2-chiplbl">or try</span>
+          {pairs.slice(0, 5).map((p) => <button type="button" class="ghost-btn" data-x={p.x} data-y={p.y} data-log={p.log ? '1' : '0'} aria-pressed="false">{p.label}</button>)}
+        </div>
+        <BubbleChart indicators={indicators} defX={pairs[0].x} defY={pairs[0].y} defS="imf-population" />
+        <p class="v2-more"><a href={`${base}/explore/`}>All chart tools: bivariate map, heatmap, trajectories, index builder →</a></p>
+      </div>
+    </section>
+
+    {felt.length > 0 && (
+      <section class="section v2-band" id="felt">
+        <div class="container">
+          <span class="kicker">Measured vs felt</span>
+          <h2>What the figures say, and what people say</h2>
+          <p class="sub v2-narrow">A measured or expert-scored series against a survey answer on the same subject, with both sources and years under each chart. ρ is Spearman’s rank correlation: how far the two country orderings agree. It says nothing about cause.</p>
+          <div class="v2-felt">
+            {felt.map((f) => (
+              <figure class="card v2-fcard">
+                <figcaption>
+                  <h3>{f.head}</h3>
+                  <p class="v2-r"><b>ρ = {rTxt(f.r)}</b> · {strength(f.r, f.n)} · {f.n} countries</p>
+                </figcaption>
+                <Scatter points={f.pts} xLabel={f.measured + (f.xLog ? ' (log scale)' : '')} yLabel={f.feltLabel} xLog={f.xLog} labelTop={3} />
+                <p class="v2-src">
+                  Measured: <a href={`${base}/dataset/${f.X.ds.slug}/`}>{f.X.ds.title}</a>, {f.X.ds.source}, {f.xWhen}.
+                  Felt: <a href={`${base}/dataset/${f.Y.ds.slug}/`}>{f.Y.ds.title}</a>, {f.Y.ds.source}, {f.yWhen}.
+                </p>
+              </figure>
+            ))}
+          </div>
+          <div class="legend-regions">
+            {feltRegions.map((r) => <span class="lr"><span class="lr-dot" style={`background:${colorFor(r)}`}></span>{r}</span>)}
+          </div>
+        </div>
+      </section>
+    )}
+
+    <section class="section v2-band" id="countries">
+      <div class="container">
+        <div class="v2-head">
+          <div>
+            <span class="kicker">Countries</span>
+            <h2>One page per country</h2>
+            <p class="sub">Where it ranks on every indicator, how it has moved, and which countries look most like it.</p>
+          </div>
+          <a class="ghost-btn" href={`${base}/country/`}>All {countries.length} →</a>
+        </div>
+        <div class="v2-pass">
+          {passports.map((c) => (
+            <a class="card link" href={c.href}>
+              <span class="v2-flag" aria-hidden="true">{c.flag}</span>
+              <span><b>{c.name}</b><small>{c.n} indicators</small></span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section v2-band" id="stories">
+      <div class="container v2-cols">
+        <div>
+          <span class="kicker">Stories</span>
+          <h2>What the data is saying</h2>
+          <div class="v2-stories">
+            {stories.slice(0, 5).map((s, i) => (
+              <a class={`card link news-card${i === 0 ? ' v2-first' : ''}`} href={s.href}>
+                <span class="tag">{s.tag}</span>
+                <h3>{s.title}</h3>
+                <p class="meta">{s.dek}</p>
+              </a>
+            ))}
+          </div>
+        </div>
+        <aside>
+          <span class="kicker">Calendar</span>
+          <h2>Next releases</h2>
+          <div class="releases">
+            {calendar.map((r) => (
+              <a class="rel-row" href={r.url} target="_blank" rel="noopener">
+                <span class={`rel-when ${r.kind}`}>{r.window}</span>
+                <span class="rel-body"><b>{r.name} ↗</b><span class="meta">{r.description}</span></span>
+              </a>
+            ))}
+          </div>
+          {fresh && (
+            <div class="v2-new">
+              <span class="kicker">New this month</span>
+              <ul>
+                {fresh.items.slice(0, 8).map((d) => <li><a href={`${base}/dataset/${d.slug}/`}>{d.title}</a><small>{d.source}</small></li>)}
+              </ul>
+            </div>
+          )}
+        </aside>
+      </div>
+    </section>
+
+    <section class="section v2-band" id="quiz">
+      <div class="container">
+        <div class="v2-head">
+          <div>
+            <span class="kicker">Quiz</span>
+            <h2>One mystery country, five real statistics</h2>
+          </div>
+        </div>
+        <div class="v2-quiz">
+          <QuizGame autostart />
+          <div class="v2-quizside">
+            <p>Each round shows five real figures for one country. Guess it in as few hints as you can; every figure links to its dataset afterwards.</p>
+            <a class="ghost-btn" href={`${base}/quiz/`}>Full quiz →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section v2-band">
+      <div class="container"><h2 class="sr-only">Browse everything</h2></div>
+      <div class="container v2-browse">
+        <a class="card link" href={`${base}/macro/`}><h3>Stats</h3><p class="meta">{datasetsByKind('macro').length} measured indicators: economy, people, health, governance, environment.</p></a>
+        <a class="card link" href={`${base}/surveys/`}><h3>Polls</h3><p class="meta">{datasetsByKind('survey').length} opinion and perception series from international surveys.</p></a>
+        <a class="card link" href={`${base}/explore/`}><h3>Charts</h3><p class="meta">Eight tools for any indicator, period and country.</p></a>
+        <a class="card link" href={`${base}/glossary/`}><h3>Glossary</h3><p class="meta">Every metric and method in plain language.</p></a>
+      </div>
+    </section>
+  </div>
+
+  <script is:inline src="/az/nav.js" data-product="bulldozer" data-mount="#v2-brand" defer></script>
+  <script type="application/json" id="v2-pairs-data" set:html={JSON.stringify(pairs)}></script>
+  <script is:inline>
+    (function () {
+      // The header's search dialog, opened from the first screen.
+      var s = document.getElementById('v2-search');
+      if (s) s.addEventListener('click', function (e) { e.stopPropagation(); var b = document.getElementById('hdr-search'); if (b) b.click(); });
+      var k = document.getElementById('v2-kbd');
+      if (k && /Mac|iPhone|iPad/.test(navigator.platform)) k.textContent = '⌘ K';
+
+      // Arriving with #compare or #correlation: the tools above the target grow
+      // as they load, so the browser's own jump lands short. Follow the
+      // target while the page is still growing, until the reader takes over.
+      (function () {
+        var t = location.hash && document.getElementById(location.hash.slice(1));
+        if (!t || !t.closest('.v2')) return;
+        var on = true;
+        function settle() { if (on) t.scrollIntoView({ behavior: 'instant' }); }
+        function stop() { on = false; }
+        ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (e) { window.addEventListener(e, stop, { once: true, passive: true }); });
+        settle();
+        window.addEventListener('load', settle);
+        if ('ResizeObserver' in window) { var ro = new ResizeObserver(settle); ro.observe(document.querySelector('.v2')); setTimeout(function () { ro.disconnect(); stop(); }, 6000); }
+        else { setTimeout(settle, 500); setTimeout(settle, 1500); setTimeout(stop, 3000); }
+      })();
+
+      // Line-ups and pairs reload the page with the component's own URL state,
+      // the same deep links the share buttons produce.
+      function go(set, hash) {
+        var p = new URLSearchParams(location.search);
+        Object.keys(set).forEach(function (key) { if (set[key] == null) p.delete(key); else p.set(key, set[key]); });
+        location.href = location.pathname + '?' + p.toString() + '#' + hash;
+      }
+      // Show which line-up or pair the page was opened with.
+      var q0 = new URLSearchParams(location.search);
+      function press(sel, test) {
+        var bs = document.querySelectorAll(sel);
+        for (var i = 0; i < bs.length; i++) if (test(bs[i])) bs[i].setAttribute('aria-pressed', 'true');
+      }
+      press('#v2-lineups [data-cmp]', function (b) { return b.getAttribute('data-cmp') === q0.get('cmp'); });
+      press('#v2-pairs [data-x]', function (b) { return q0.get('bbx') ? b.getAttribute('data-x') === q0.get('bbx') && b.getAttribute('data-y') === q0.get('bby') : b === document.querySelector('#v2-pairs [data-x]'); });
+      // A changed list or axis is no longer the line-up or pair it opened with.
+      function unpress(sel) {
+        var bs = document.querySelectorAll(sel);
+        for (var i = 0; i < bs.length; i++) bs[i].setAttribute('aria-pressed', 'false');
+      }
+      document.addEventListener('change', function (e) {
+        if (/^bub-(x|y|logx)$/.test(e.target.id)) unpress('#v2-pairs [data-x]');
+        else if (e.target.closest('.compare')) unpress('#v2-lineups [data-cmp]');
+      });
+      // Capture: the chip is gone from the page once its own handler has run.
+      document.addEventListener('click', function (e) {
+        if (e.target.closest('[data-rm]')) unpress('#v2-lineups [data-cmp]');
+      }, true);
+      var lu = document.getElementById('v2-lineups');
+      if (lu) lu.addEventListener('click', function (e) {
+        var b = e.target.closest('[data-cmp]'); if (b) go({ cmp: b.dataset.cmp }, 'compare');
+      });
+      var pairs = JSON.parse(document.getElementById('v2-pairs-data').textContent || '[]');
+      // Bubble size: the population series that covers the pair's years.
+      function pair(x, y, log) { go({ bbx: x, bby: y, bbs: x.indexOf('gapminder-income') === 0 ? 'gapminder-population' : 'imf-population', bbl: log ? null : '0', bbyr: null }, 'correlation'); }
+      var pr = document.getElementById('v2-pairs');
+      if (pr) pr.addEventListener('click', function (e) {
+        var b = e.target.closest('[data-x]'); if (b) pair(b.dataset.x, b.dataset.y, b.dataset.log === '1');
+      });
+      var su = document.getElementById('v2-surprise');
+      if (su) su.addEventListener('click', function () {
+        var cur = new URLSearchParams(location.search);
+        // With no pair in the address the chart shows the first one.
+        var cx = cur.get('bbx') || (pairs[0] && pairs[0].x), cy = cur.get('bby') || (pairs[0] && pairs[0].y);
+        var rest = pairs.filter(function (p) { return !(p.x === cx && p.y === cy); });
+        var p = rest[Math.floor(Math.random() * rest.length)];
+        if (p) pair(p.x, p.y, p.log);
+      });
+    })();
+  </script>
+</BaseLayout>
+
+<style is:global>
+  /* Wide-screen budget for this page only; phones keep the site's own rules. */
+  @media (min-width: 1024px) { :root { --maxw: 1360px; } }
+  .v2 h1 { font-size: clamp(40px, 5vw, 68px); line-height: 1.02; letter-spacing: -0.03em; margin: 8px 0 14px; }
+  .v2 h2 { font-size: clamp(24px, 2.4vw, 32px); letter-spacing: -0.02em; margin: 4px 0 6px; }
+  .v2 .hl { color: var(--accent); }
+  .v2-hero { padding: 18px 0 8px; background:
+    linear-gradient(var(--border) 1px, transparent 1px) 0 0 / 100% 56px,
+    linear-gradient(90deg, var(--border) 1px, transparent 1px) 0 0 / 56px 100%;
+    background-blend-mode: normal; position: relative; }
+  .v2-hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 70% 40%, transparent 0, var(--bg) 78%), linear-gradient(var(--bg), transparent 30%, transparent 70%, var(--bg)); opacity: 0.94; pointer-events: none; }
+  .v2-hero-grid { position: relative; display: grid; grid-template-columns: minmax(300px, 380px) minmax(0, 1fr); gap: 36px; align-items: start; }
+  .v2-lead { padding-top: 14px; }
+  .v2-dek { font-size: 17px; color: var(--text-dim); margin: 0 0 20px; max-width: 34ch; }
+  .v2-search { display: flex; align-items: center; gap: 10px; width: 100%; padding: 13px 14px; font: inherit; font-size: 15px; color: var(--text-dim); background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; cursor: text; text-align: left; }
+  .v2-search:hover { border-color: var(--accent); color: var(--text); }
+  .v2-search:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; color: var(--text); }
+  .v2-search span { flex: 1; }
+  .v2-search kbd { font: 12px var(--mono); padding: 2px 6px; border: 1px solid var(--border); border-radius: 6px; color: var(--text-dim); }
+  .v2-short { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 22px; }
+  .v2-short a { font-size: 13px; padding: 5px 10px; border: 1px solid var(--border); border-radius: 999px; color: var(--text); background: var(--bg-elev); }
+  .v2-short a:hover { border-color: var(--accent); text-decoration: none; }
+  .v2-stats { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 22px; margin: 0 0 20px; }
+  .v2-stats li { border-left: 2px solid var(--accent); padding-left: 10px; }
+  .v2-stats b { display: block; font: 600 26px/1.1 var(--mono); font-variant-numeric: tabular-nums; }
+  .v2-stats span { display: block; margin: 2px 0 0; font-size: 12px; color: var(--text-dim); max-width: 12ch; line-height: 1.3; }
+  .v2-jump { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 13px; }
+  .v2-jump a { color: var(--text-dim); border-bottom: 1px dotted var(--border); }
+  .v2-jump a:hover { color: var(--accent); text-decoration: none; }
+  .v2-globe { min-width: 0; }
+  /* Globe beside its country panel only where both fit; narrower, the
+     component's own rules apply (they stack below 860 px), and between 1024
+     and 1199 the panel goes under the globe: 260 px clipped its rank column. */
+  @media (min-width: 1200px) { .v2-globe .gx-grid { grid-template-columns: minmax(300px, 410px) minmax(260px, 1fr); gap: 18px; } }
+  @media (min-width: 1024px) and (max-width: 1199px) { .v2-globe .gx-grid { grid-template-columns: minmax(200px, 240px) minmax(0, 1fr); gap: 14px; } }
+  .v2-globe .gx-views { margin-top: 0; }
+  .v2-band { border-top: 1px solid var(--border); padding: 34px 0; scroll-margin-top: 64px; }
+  .v2-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 12px; }
+  .v2-head .sub { max-width: 68ch; margin-bottom: 0; }
+  .v2-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 14px; }
+  .v2-chips .ghost-btn { margin: 0; white-space: nowrap; }
+  .v2-chips [aria-pressed='true'] { border-color: var(--accent); background: rgba(255,176,0,0.14); color: var(--text); }
+  .v2-chiplbl { font: 12px var(--mono); color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.06em; margin: 0 4px; }
+  .v2-surprise { font: inherit; font-size: 14px; font-weight: 700; min-height: 36px; padding: 6px 14px; border: 0; border-radius: 999px; background: var(--accent-fill, #ffb000); color: #1a1300; cursor: pointer; }
+  .v2-surprise:hover { filter: brightness(1.06); }
+  .v2-surprise:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+  .v2-brandrow { display: flex; align-items: center; gap: 10px; min-height: 28px; }
+  .v2-narrow { max-width: 68ch; }
+  .v2 #bub-svg { max-height: 500px; }
+  .v2-quiz { display: grid; grid-template-columns: minmax(0, 640px) minmax(220px, 1fr); gap: 32px; align-items: start; }
+  .v2-quizside { padding-top: 8px; color: var(--text-dim); font-size: 15px; max-width: 44ch; }
+  .v2-quizside .ghost-btn { display: inline-block; margin-top: 10px; }
+  @media (min-width: 601px) { .v2 .rel-row { grid-template-columns: 120px minmax(0, 1fr); } }
+  .v2 .rel-body .meta { font-size: 13px; color: var(--text-dim); }
+  .v2 .rel-row:hover { text-decoration: none; }
+  .v2-stories h3 { color: var(--text); }
+  .v2-stories a:hover h3 { color: var(--accent); }
+  /* The install hint sits over the first screen's globe panel and the chips
+     on a wide screen; this page shows it on phones only. */
+  @media (min-width: 1024px) { body:has(.v2) #a2hs { display: none !important; } }
+  /* The comparison has a row per indicator, hundreds of them: on this page it
+     scrolls inside its own frame so the sections below stay within reach. */
+  .v2 .compare .cmp-scroll { max-height: 560px; overflow: auto; border: 1px solid var(--border); border-radius: var(--radius); }
+  .v2 .compare .cmp-scroll thead th { position: sticky; top: 0; z-index: 3; background: var(--bg); }
+  .v2-more { font-size: 13px; margin: 10px 0 0; }
+  .v2-felt { display: grid; grid-template-columns: 1fr; gap: 16px; margin: 16px 0 12px; }
+  /* Two abreast the 760-unit drawing is scaled to about 0.75: its text is
+     set larger so it still reads at 11 px. */
+  @media (min-width: 1200px) {
+    .v2-felt { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .v2 .v2-fcard svg text { font-size: 15px !important; }
+  }
+  .v2-fcard { margin: 0; padding: 16px 16px 12px; }
+  .v2-fcard figcaption { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 4px; }
+  .v2-fcard h3 { margin: 0; font-size: 18px; }
+  .v2-r { margin: 0; font-size: 13px; color: var(--text-dim); font-variant-numeric: tabular-nums; }
+  .v2-r b { color: var(--accent); font-family: var(--mono); }
+  .v2-src { font-size: 12px; color: var(--text-dim); margin: 6px 0 0; line-height: 1.45; }
+  .v2-pass { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+  .v2-pass a { display: flex; align-items: center; gap: 12px; padding: 12px 14px; color: var(--text); }
+  .v2-pass a:hover { text-decoration: none; }
+  .v2-flag { font-size: 28px; line-height: 1; }
+  .v2-pass b { display: block; font-size: 15px; }
+  .v2-pass small { color: var(--text-dim); font-size: 12px; }
+  .v2-cols { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(280px, 1fr); gap: 36px; align-items: start; }
+  .v2-stories { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 10px; }
+  .v2-stories .v2-first { grid-column: 1 / -1; }
+  .v2-stories .v2-first h3 { font-size: 24px; }
+  .v2-new { margin-top: 22px; }
+  .v2-new ul { list-style: none; margin: 6px 0 0; padding: 0; }
+  .v2-new li { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-bottom: 1px solid var(--border); font-size: 14px; }
+  .v2-new small { color: var(--text-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 45%; }
+  .v2-browse { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  @media (max-width: 1023px) {
+    .v2-hero-grid, .v2-cols { grid-template-columns: 1fr; gap: 20px; }
+    .v2-lead { padding-top: 6px; }
+    .v2-dek { max-width: none; }
+    .v2-head { flex-direction: column; align-items: flex-start; }
+    .v2-quiz { grid-template-columns: 1fr; gap: 12px; }
+    .v2-pass, .v2-browse { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  /* Touch: targets of 44 px, and no keyboard hint. */
+  @media (pointer: coarse) {
+    .v2-chips .ghost-btn, .v2-surprise, .v2-short a, .v2 a.ghost-btn, .v2-more a { min-height: 44px; display: inline-flex; align-items: center; }
+    .v2-jump a { padding: 12px 4px; }
+    /* One row that scrolls: wrapped, the last link sat under the install banner. */
+    .v2-jump { flex-wrap: nowrap; overflow-x: auto; white-space: nowrap; max-width: calc(100vw - 40px); }
+    .v2-search kbd { display: none; }
+  }
+  /* One column: the 760-unit drawing is a little under full size up to 1023,
+     and the 380-unit phone drawing is scaled to about 0.7. */
+  @media (max-width: 1023px) { .v2 .v2-fcard svg text { font-size: 12.5px !important; } }
+  @media (max-width: 700px) { .v2 .v2-fcard svg text { font-size: 15px !important; } }
+  @media (max-width: 700px) { .v2-fcard figcaption { flex-direction: column; gap: 2px; } }
+  @media (max-width: 560px) {
+    .v2-stories { grid-template-columns: 1fr; }
+    .v2-search kbd { display: none; }
+    .v2-stats { gap: 14px; }
+  }
+</style>

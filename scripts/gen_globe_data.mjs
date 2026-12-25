@@ -33,18 +33,20 @@ const METRICS = [
 const countries = {}, meta = {};
 for (const [key, path, label, unit, good, fmt, inComposite] of METRICS) {
   const ds = load(path);
-  const periods = [...new Set(ds.data.map((o) => o.period))].sort();
-  // among the last 3 periods pick the one with the widest country coverage
-  let best = null;
-  for (const P of periods.slice(-3)) {
-    const rows = ds.data.filter((o) => o.period === P && o.iso);
-    if (!best || rows.length >= best.rows.length) best = { P, rows };
-  }
+  // Observed years only: the IMF series end in the IMF's own forecast.
+  const pf = ds.meta?.projectedFrom == null ? null : String(ds.meta.projectedFrom);
+  const periods = [...new Set(ds.data.map((o) => o.period))].filter((p) => pf == null || String(p) < pf).sort();
+  // The newest of the last 3 periods that covers at least 90% of the countries
+  // the widest of them does: a year only a few have reported yet waits.
+  const recent = periods.slice(-3).map((P) => ({ P, rows: ds.data.filter((o) => o.period === P && o.iso) }));
+  const widest = Math.max(...recent.map((r) => r.rows.length));
+  const best = recent.filter((r) => r.rows.length >= widest * 0.9).pop();
   const sorted = [...best.rows].sort((a, b) => (good === 'low' ? a.value - b.value : b.value - a.value));
   sorted.forEach((r, i) => {
     const c = (countries[r.iso] ??= { n: r.entity, a2: a2map[r.iso] || '', v: {} });
     const pct = sorted.length > 1 ? Math.round((1 - i / (sorted.length - 1)) * 100) : 100;
-    c.v[key] = [r.value, i + 1, good === 'none' ? null : pct];
+    // Equal values share a place, as in the rankings.
+    c.v[key] = [r.value, sorted.findIndex((x) => x.value === r.value) + 1, good === 'none' ? null : pct];
   });
   meta[key] = { label, unit, good, fmt, period: best.P, n: best.rows.length, inComposite };
   console.log(' ', key.padEnd(14), best.P, best.rows.length, 'countries');

@@ -126,6 +126,7 @@ html[data-theme='light'] .th-to-light, html:not([data-theme='light']) .th-to-dar
 /* Search/theme live as icons on desktop, as burger items on mobile */
 .bm-tool { display: block; text-align: left; background: transparent; border: 0; cursor: pointer; color: var(--text); font: 500 15px var(--font); padding: 9px 12px; border-radius: 8px; white-space: nowrap; }
 .bm-tool:hover { background: var(--bg-elev); }
+.bm-head { padding: 9px 12px 3px; font-size: 12px; font-weight: 700; color: var(--text-dim); }
 .bm-sep { height: 1px; background: var(--border); margin: 5px 6px; }
 /* Edu is a plain tab like the rest — there's room on every size */
 .nav-extra { display: inline-block; }
@@ -443,6 +444,15 @@ table.data td.num { text-align: right; font-family: var(--mono); }
 .bub-stage circle { transition: cx 0.6s ease, cy 0.6s ease, r 0.6s ease; cursor: pointer; }
 .bub-tip { position: absolute; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; font-size: 12px; pointer-events: none; z-index: 5; box-shadow: 0 6px 20px rgba(0,0,0,0.4); }
 .bub-tip b { color: var(--accent); }
+/* Squeezed into a phone the 900-wide chart had 4 px axis text: there it keeps
+   its size and scrolls sideways. */
+.bub-hint { display: none; }
+@media (max-width: 900px) {
+  .bub-stage { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  #bub-svg { min-width: 860px; }
+  #bub-svg .bub-axt, #bub-svg .bub-lbl { font-size: 12px; }
+  .bub-hint { display: block; margin: 0 0 6px; font-size: 12px; color: var(--text-dim); }
+}
 
 /* Country profile — indicator filter/sort controls */
 .ci-controls { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
@@ -802,10 +812,10 @@ html[data-theme='light'] #co-slope { --rib: #c3ccd2; --tickc: #9aa4ad; }
 /* "New" marker on dataset cards — the newest batch, while it is under a month old */
 .new-badge { display: inline-block; margin-left: 8px; padding: 1px 6px; border-radius: 4px; background: var(--accent-fill); color: #1a1300; font: 800 10px/1.6 var(--font); letter-spacing: .06em; text-transform: uppercase; vertical-align: 2px; }
 
-/* Bottom tab bar on phones — the app's seven tabs, in the app's order (as on
-   Madeira Ativa's site). The top row of tabs gives way to it there; the burger
+/* Bottom tab bar on phones — the app's places, in the app's order; the four data
+   sections are a strip under the header of their pages (.datatabs). The top row of tabs gives way to it there; the burger
    keeps the full menu. Hidden inside an app's web view, which has its own. */
-.tabbar { display: none; }
+.tabbar, .datatabs { display: none; }
 /* Room for whatever fixed strips are at the bottom (see --tabbar-h above). */
 body { padding-bottom: calc(var(--tabbar-h) + var(--apk-h) + var(--a2hs-h)); }
 @media (max-width: 760px) {
@@ -830,6 +840,11 @@ body { padding-bottom: calc(var(--tabbar-h) + var(--apk-h) + var(--a2hs-h)); }
      screen edge on Home and Edu; it now never exceeds its own tab. The icon
      keeps 24px, centred by the SVG's viewBox. */
   .tabbar a.on svg { background: rgba(255,176,0,0.16); border-radius: 14px; box-sizing: border-box; width: min(56px, calc(100% - 6px)); height: 30px; padding: 3px 0; margin: -3px 0; } /* the taller pill no longer pushes its label 3px down */
+  /* Sticky: these pages run to 28,000 px, and the bar leads back to Stats only. */
+  html:not(.in-app):has(.datatabs) { scroll-padding-top: 47px; }
+  html:not(.in-app) .datatabs { display: flex; position: sticky; top: 60px; z-index: 45; border-bottom: 1px solid var(--border); background: var(--bg); }
+  .datatabs a { flex: 1; min-width: 0; display: flex; align-items: center; justify-content: center; min-height: 46px; box-sizing: border-box; border-top: 3px solid transparent; border-bottom: 3px solid transparent; color: var(--text-dim); font: 500 15px/1 var(--font); text-decoration: none; }
+  .datatabs a.on { color: var(--accent); font-weight: 700; border-bottom-color: var(--accent); }
   /* The bar carries the sections, so the header keeps the brand and tools. */
   html:not(.in-app) .site-header .nav { display: none; }
   html:not(.in-app) .header-tools { margin-left: auto; }
@@ -912,3 +927,8 @@ html:has(#hdr-burger[aria-expanded="true"]) #a2hs { display: none !important; }
    indicator (RankTable linkSlug): readable as text, visibly a link. */
 .rank-link { color: inherit; text-decoration: underline; text-decoration-color: var(--border); text-underline-offset: 3px; }
 .rank-link:hover, .rank-link:focus-visible { color: var(--accent); text-decoration-color: currentColor; }
+
+/* Bubble chart note: the correlation first, the caveat and size series after. */
+#bub-note .bub-r { font-family: var(--mono); font-size: 18px; font-weight: 600; color: var(--accent); }
+#bub-note .bub-note2 { display: block; font-size: 13px; margin-top: 2px; }
+.gx-mlabel { display: block; font: 12px var(--mono); color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.06em; margin: 8px 0 6px; }
