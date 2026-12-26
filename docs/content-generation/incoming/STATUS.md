@@ -37,3 +37,48 @@
 - **Перед выходом сверить с календарём 2027:** июнь — салюты 5, 12, 19 и 26 июня, число стран-участниц («three countries» взято из афиши 2026); октябрь — даты фестиваля органа.
 - **Без второго источника:** праздник Santo António (июнь), «People claim a wall early» (август). Решить до выхода этих месяцев.
 - **levadas_3_terraces и papagaio_1_autocarro** — в программе на 26.12.
+
+## 2026-12-26 — SMM (координация): заказ на январь–февраль 2027
+
+**Новое правило владельца (26.12):** в каждой сети одна основная публикация в день, резервов по дням нет. Невышедшее переходит на следующий день. Поэтому роликов нужно меньше, но в срок.
+
+**Принято:** `2026-12-26/levadas_full_*` (вся история, 46,5 с) — Instagram и Facebook 10.01, TikTok и Shorts 12.01. Отдельная серия 4/6 не выходит. Фильм на 10 языках — к выходу фильма 01.01 (дорожки добавим после публикации).
+
+**Бюджет:** на генерацию — только остаток ключа OpenRouter (26.12 было $9.13). Закончился — остановиться и написать владельцу, лимит не поднимать.
+
+**Нужно, по порядку:**
+1. **Без генерации:** вертикальные 9:16 версии 12 месяцев «A year on Madeira» (кадрирование и титры программно, концовка Ativa с QR `?s=<сеть>`). Первым — февраль (Карнавал), срок 25.01; дальше по месяцу за три недели до его праздника.
+2. **Madeira Decoded 1 «THE UKULELE’S PARENT»**, срок 12.01, выход 16.01. Сценарий ниже.
+3. **Madeira Decoded 2 «THE WINE THAT LIKED STORMS»**, срок 15.02, выход 20.02.
+
+План на весь 2027 год и все 12 сценариев Madeira Decoded — в программе, раздел «Банк».
+
+### Madeira Decoded 1: THE UKULELE’S PARENT (Ativa) — сценарий + пин
+
+1) Teira on a tiny guitar: “You know this sound.”
+2) “But this is not a ukulele. It is a machete, from Madeira.”
+3) Ship at sea, 1879: “Three cabinetmakers sailed to Hawaii.”
+4) “They built small guitars there. The world calls them ukuleles.”
+ФИНАЛ: официальный end card Madeira Ativa с QR.
+Обложка: THE UKULELE’S PARENT
+Формат 1080×1920, английские субтитры, метка AI-generated.
+
+### Madeira Decoded 2: THE WINE THAT LIKED STORMS (Ativa) — сценарий + пин
+
+1) Teira on a barrel, ship rolling: “Months of heat. Months of waves.”
+2) “Most wine would be ruined.”
+3) “Ours came back better.”
+4) “They called it vinho da roda, the wine of the round trip.”
+ФИНАЛ: официальный end card Madeira Ativa с QR.
+Обложка: THE WINE THAT LIKED STORMS
+Формат 1080×1920, английские субтитры, метка AI-generated.
+
+### Madeira Decoded 3: THE WINE OF 1776 (Ativa) — сценарий + пин
+
+1) Teira with a quill: “America, 1776.”
+2) “The colonies loved one wine above all.”
+3) “It came from a small island in the Atlantic.”
+4) “They say the Declaration was toasted with it.”
+ФИНАЛ: официальный end card Madeira Ativa с QR.
+Обложка: THE WINE OF 1776
+Формат 1080×1920, английские субтитры, метка AI-generated.
