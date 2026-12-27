@@ -82,3 +82,10 @@
 ФИНАЛ: официальный end card Madeira Ativa с QR.
 Обложка: THE WINE OF 1776
 Формат 1080×1920, английские субтитры, метка AI-generated.
+
+## Update 2026-12-27 (evening): schedule to 31 January is final
+
+- `docs/content-generation/ready/` holds one finished video per day, 28.12.2026 to 31.01.2027, named by date. This replaces the earlier January dates in this file.
+- Full levadas story: 05.01. Series 5/6 on 28.12, 6/6 on 29.12.
+- January piece of the film: 01.01. February (Carnival) piece: 25.01, already cut and in `ready/`. No need to render it again.
+- Next needed: March to December vertical pieces, one per month.
