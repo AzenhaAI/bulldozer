@@ -9,7 +9,7 @@
     "source": "World Bank Open Data (World Development Indicators)",
     "license": "CC BY 4.0",
     "topic": "connectivity",
-    "parsedAt": "2026-12-15",
+    "parsedAt": "2026-12-28",
     "kind": "macro"
   },
   "data": [
@@ -955,7 +955,7 @@
       "entity": "Armenia",
       "group": "Europe",
       "period": "2024",
-      "value": 1735.29,
+      "value": 1735.17,
       "iso": "ARM"
     },
     {
@@ -1060,7 +1060,7 @@
       "entity": "Aruba",
       "group": "Americas",
       "period": "2024",
-      "value": 1574.15,
+      "value": 1573.84,
       "iso": "ABW"
     },
     {
@@ -1928,7 +1928,7 @@
       "entity": "Belgium",
       "group": "Europe",
       "period": "2013",
-      "value": 1260.55,
+      "value": 1259.24,
       "iso": "BEL"
     },
     {
@@ -2005,7 +2005,7 @@
       "entity": "Belgium",
       "group": "Europe",
       "period": "2024",
-      "value": 36731.88,
+      "value": 36757.65,
       "iso": "BEL"
     },
     {
@@ -5029,7 +5029,7 @@
       "entity": "Croatia",
       "group": "Europe",
       "period": "2024",
-      "value": 29458.64,
+      "value": 29458.39,
       "iso": "HRV"
     },
     {
@@ -6422,7 +6422,7 @@
       "entity": "Estonia",
       "group": "Europe",
       "period": "2015",
-      "value": 3120.71,
+      "value": 3122.6,
       "iso": "EST"
     },
     {
@@ -6765,42 +6765,42 @@
       "entity": "Faeroe Islands",
       "group": "Europe",
       "period": "2019",
-      "value": 4692.03,
+      "value": 4692.12,
       "iso": "FRO"
     },
     {
       "entity": "Faeroe Islands",
       "group": "Europe",
       "period": "2020",
-      "value": 5593.5,
+      "value": 5593.61,
       "iso": "FRO"
     },
     {
       "entity": "Faeroe Islands",
       "group": "Europe",
       "period": "2021",
-      "value": 6305,
+      "value": 6305.24,
       "iso": "FRO"
     },
     {
       "entity": "Faeroe Islands",
       "group": "Europe",
       "period": "2022",
-      "value": 7105.36,
+      "value": 7105.75,
       "iso": "FRO"
     },
     {
       "entity": "Faeroe Islands",
       "group": "Europe",
       "period": "2023",
-      "value": 8364.28,
+      "value": 8364.89,
       "iso": "FRO"
     },
     {
       "entity": "Faeroe Islands",
       "group": "Europe",
       "period": "2024",
-      "value": 11420.2,
+      "value": 11423.76,
       "iso": "FRO"
     },
     {
@@ -7094,28 +7094,28 @@
       "entity": "France",
       "group": "Europe",
       "period": "2021",
-      "value": 39644.05,
+      "value": 39604.75,
       "iso": "FRA"
     },
     {
       "entity": "France",
       "group": "Europe",
       "period": "2022",
-      "value": 47329.44,
+      "value": 47274.39,
       "iso": "FRA"
     },
     {
       "entity": "France",
       "group": "Europe",
       "period": "2023",
-      "value": 52017.99,
+      "value": 51881.13,
       "iso": "FRA"
     },
     {
       "entity": "France",
       "group": "Europe",
       "period": "2024",
-      "value": 57274.64,
+      "value": 57087.85,
       "iso": "FRA"
     },
     {
@@ -7472,70 +7472,70 @@
       "entity": "Georgia",
       "group": "Europe",
       "period": "2015",
-      "value": 118.65,
+      "value": 118.55,
       "iso": "GEO"
     },
     {
       "entity": "Georgia",
       "group": "Europe",
       "period": "2016",
-      "value": 406.71,
+      "value": 405.11,
       "iso": "GEO"
     },
     {
       "entity": "Georgia",
       "group": "Europe",
       "period": "2017",
-      "value": 2360.24,
+      "value": 2344.75,
       "iso": "GEO"
     },
     {
       "entity": "Georgia",
       "group": "Europe",
       "period": "2018",
-      "value": 2182.18,
+      "value": 2162.78,
       "iso": "GEO"
     },
     {
       "entity": "Georgia",
       "group": "Europe",
       "period": "2019",
-      "value": 2776.49,
+      "value": 2741.81,
       "iso": "GEO"
     },
     {
       "entity": "Georgia",
       "group": "Europe",
       "period": "2020",
-      "value": 3497.45,
+      "value": 3446.34,
       "iso": "GEO"
     },
     {
       "entity": "Georgia",
       "group": "Europe",
       "period": "2021",
-      "value": 3725.12,
+      "value": 3661.58,
       "iso": "GEO"
     },
     {
       "entity": "Georgia",
       "group": "Europe",
       "period": "2022",
-      "value": 4942.76,
+      "value": 4826.96,
       "iso": "GEO"
     },
     {
       "entity": "Georgia",
       "group": "Europe",
       "period": "2023",
-      "value": 5251.81,
+      "value": 5043.71,
       "iso": "GEO"
     },
     {
       "entity": "Georgia",
       "group": "Europe",
       "period": "2024",
-      "value": 5293.35,
+      "value": 5157.86,
       "iso": "GEO"
     },
     {
@@ -7878,84 +7878,84 @@
       "entity": "Greece",
       "group": "Europe",
       "period": "2013",
-      "value": 212.49,
+      "value": 213.04,
       "iso": "GRC"
     },
     {
       "entity": "Greece",
       "group": "Europe",
       "period": "2014",
-      "value": 277.81,
+      "value": 278.74,
       "iso": "GRC"
     },
     {
       "entity": "Greece",
       "group": "Europe",
       "period": "2015",
-      "value": 409.95,
+      "value": 411.63,
       "iso": "GRC"
     },
     {
       "entity": "Greece",
       "group": "Europe",
       "period": "2016",
-      "value": 1411.84,
+      "value": 1419.02,
       "iso": "GRC"
     },
     {
       "entity": "Greece",
       "group": "Europe",
       "period": "2017",
-      "value": 3695.69,
+      "value": 3718.95,
       "iso": "GRC"
     },
     {
       "entity": "Greece",
       "group": "Europe",
       "period": "2018",
-      "value": 5035.37,
+      "value": 5073.95,
       "iso": "GRC"
     },
     {
       "entity": "Greece",
       "group": "Europe",
       "period": "2019",
-      "value": 6647.34,
+      "value": 6708.46,
       "iso": "GRC"
     },
     {
       "entity": "Greece",
       "group": "Europe",
       "period": "2020",
-      "value": 8907.71,
+      "value": 9004.18,
       "iso": "GRC"
     },
     {
       "entity": "Greece",
       "group": "Europe",
       "period": "2021",
-      "value": 11383.4,
+      "value": 11450.17,
       "iso": "GRC"
     },
     {
       "entity": "Greece",
       "group": "Europe",
       "period": "2022",
-      "value": 13067.02,
+      "value": 13074.61,
       "iso": "GRC"
     },
     {
       "entity": "Greece",
       "group": "Europe",
       "period": "2023",
-      "value": 14227.25,
+      "value": 14252.63,
       "iso": "GRC"
     },
     {
       "entity": "Greece",
       "group": "Europe",
       "period": "2024",
-      "value": 15657.94,
+      "value": 15704.86,
       "iso": "GRC"
     },
     {
@@ -9068,7 +9068,7 @@
       "entity": "Hungary",
       "group": "Europe",
       "period": "2022",
-      "value": 51406.68,
+      "value": 51196.87,
       "iso": "HUN"
     },
     {
@@ -9712,7 +9712,7 @@
       "entity": "Ireland",
       "group": "Europe",
       "period": "2024",
-      "value": 121467.85,
+      "value": 121463.57,
       "iso": "IRL"
     },
     {
@@ -10027,7 +10027,7 @@
       "entity": "Italy",
       "group": "Europe",
       "period": "2024",
-      "value": 30647.16,
+      "value": 30644.75,
       "iso": "ITA"
     },
     {
@@ -11063,21 +11063,21 @@
       "entity": "Latvia",
       "group": "Europe",
       "period": "2022",
-      "value": 22271.14,
+      "value": 22217.39,
       "iso": "LVA"
     },
     {
       "entity": "Latvia",
       "group": "Europe",
       "period": "2023",
-      "value": 26083.1,
+      "value": 26038.91,
       "iso": "LVA"
     },
     {
       "entity": "Latvia",
       "group": "Europe",
       "period": "2024",
-      "value": 28218.38,
+      "value": 28166.37,
       "iso": "LVA"
     },
     {
@@ -11602,7 +11602,7 @@
       "entity": "Liechtenstein",
       "group": "Europe",
       "period": "2024",
-      "value": 60321.38,
+      "value": 60319.89,
       "iso": "LIE"
     },
     {
@@ -13170,14 +13170,14 @@
       "entity": "Moldova",
       "group": "Europe",
       "period": "2023",
-      "value": 11525.83,
+      "value": 11660.72,
       "iso": "MDA"
     },
     {
       "entity": "Moldova",
       "group": "Europe",
       "period": "2024",
-      "value": 13318.04,
+      "value": 13319.4,
       "iso": "MDA"
     },
     {
@@ -13359,35 +13359,35 @@
       "entity": "Mongolia",
       "group": "Asia",
       "period": "2020",
-      "value": 1709.24,
+      "value": 1706.75,
       "iso": "MNG"
     },
     {
       "entity": "Mongolia",
       "group": "Asia",
       "period": "2021",
-      "value": 1994.83,
+      "value": 1989.12,
       "iso": "MNG"
     },
     {
       "entity": "Mongolia",
       "group": "Asia",
       "period": "2022",
-      "value": 2187.99,
+      "value": 2181.82,
       "iso": "MNG"
     },
     {
       "entity": "Mongolia",
       "group": "Asia",
       "period": "2023",
-      "value": 2354.69,
+      "value": 2348.13,
       "iso": "MNG"
     },
     {
       "entity": "Mongolia",
       "group": "Asia",
       "period": "2024",
-      "value": 2564.13,
+      "value": 2557.08,
       "iso": "MNG"
     },
     {
@@ -15046,28 +15046,28 @@
       "entity": "Norway",
       "group": "Europe",
       "period": "2013",
-      "value": 3211.26,
+      "value": 3210.92,
       "iso": "NOR"
     },
     {
       "entity": "Norway",
       "group": "Europe",
       "period": "2014",
-      "value": 3571.38,
+      "value": 3571.24,
       "iso": "NOR"
     },
     {
       "entity": "Norway",
       "group": "Europe",
       "period": "2015",
-      "value": 4093.97,
+      "value": 4092.95,
       "iso": "NOR"
     },
     {
       "entity": "Norway",
       "group": "Europe",
       "period": "2016",
-      "value": 7003.51,
+      "value": 7001.33,
       "iso": "NOR"
     },
     {
@@ -15116,14 +15116,14 @@
       "entity": "Norway",
       "group": "Europe",
       "period": "2023",
-      "value": 37715.04,
+      "value": 37715.09,
       "iso": "NOR"
     },
     {
       "entity": "Norway",
       "group": "Europe",
       "period": "2024",
-      "value": 35469.87,
+      "value": 35469.91,
       "iso": "NOR"
     },
     {
@@ -16180,98 +16180,98 @@
       "entity": "Portugal",
       "group": "Europe",
       "period": "2011",
-      "value": 213.69,
+      "value": 213.52,
       "iso": "PRT"
     },
     {
       "entity": "Portugal",
       "group": "Europe",
       "period": "2012",
-      "value": 358.26,
+      "value": 357.69,
       "iso": "PRT"
     },
     {
       "entity": "Portugal",
       "group": "Europe",
       "period": "2013",
-      "value": 422.67,
+      "value": 422,
       "iso": "PRT"
     },
     {
       "entity": "Portugal",
       "group": "Europe",
       "period": "2014",
-      "value": 535.52,
+      "value": 534.57,
       "iso": "PRT"
     },
     {
       "entity": "Portugal",
       "group": "Europe",
       "period": "2015",
-      "value": 901.33,
+      "value": 899.26,
       "iso": "PRT"
     },
     {
       "entity": "Portugal",
       "group": "Europe",
       "period": "2016",
-      "value": 3180.3,
+      "value": 3170.76,
       "iso": "PRT"
     },
     {
       "entity": "Portugal",
       "group": "Europe",
       "period": "2017",
-      "value": 12464.78,
+      "value": 12416.78,
       "iso": "PRT"
     },
     {
       "entity": "Portugal",
       "group": "Europe",
       "period": "2018",
-      "value": 15977.33,
+      "value": 15898.77,
       "iso": "PRT"
     },
     {
       "entity": "Portugal",
       "group": "Europe",
       "period": "2019",
-      "value": 19150.59,
+      "value": 19024.48,
       "iso": "PRT"
     },
     {
       "entity": "Portugal",
       "group": "Europe",
       "period": "2020",
-      "value": 22178.91,
+      "value": 22015.5,
       "iso": "PRT"
     },
     {
       "entity": "Portugal",
       "group": "Europe",
       "period": "2021",
-      "value": 24123.92,
+      "value": 24017.59,
       "iso": "PRT"
     },
     {
       "entity": "Portugal",
       "group": "Europe",
       "period": "2022",
-      "value": 27622.76,
+      "value": 26775.73,
       "iso": "PRT"
     },
     {
       "entity": "Portugal",
       "group": "Europe",
       "period": "2023",
-      "value": 28927.2,
+      "value": 27649.43,
       "iso": "PRT"
     },
     {
       "entity": "Portugal",
       "group": "Europe",
       "period": "2024",
-      "value": 28710.25,
+      "value": 27182.44,
       "iso": "PRT"
     },
     {
@@ -16383,105 +16383,105 @@
       "entity": "Qatar",
       "group": "Asia",
       "period": "2010",
-      "value": 71.13,
+      "value": 67.05,
       "iso": "QAT"
     },
     {
       "entity": "Qatar",
       "group": "Asia",
       "period": "2011",
-      "value": 118.79,
+      "value": 111.39,
       "iso": "QAT"
     },
     {
       "entity": "Qatar",
       "group": "Asia",
       "period": "2012",
-      "value": 220.62,
+      "value": 207.32,
       "iso": "QAT"
     },
     {
       "entity": "Qatar",
       "group": "Asia",
       "period": "2013",
-      "value": 253.6,
+      "value": 242.55,
       "iso": "QAT"
     },
     {
       "entity": "Qatar",
       "group": "Asia",
       "period": "2014",
-      "value": 321.13,
+      "value": 311.8,
       "iso": "QAT"
     },
     {
       "entity": "Qatar",
       "group": "Asia",
       "period": "2015",
-      "value": 393.68,
+      "value": 378.62,
       "iso": "QAT"
     },
     {
       "entity": "Qatar",
       "group": "Asia",
       "period": "2016",
-      "value": 388.76,
+      "value": 367.89,
       "iso": "QAT"
     },
     {
       "entity": "Qatar",
       "group": "Asia",
       "period": "2017",
-      "value": 429.33,
+      "value": 401.16,
       "iso": "QAT"
     },
     {
       "entity": "Qatar",
       "group": "Asia",
       "period": "2018",
-      "value": 427.4,
+      "value": 399.61,
       "iso": "QAT"
     },
     {
       "entity": "Qatar",
       "group": "Asia",
       "period": "2019",
-      "value": 468.04,
+      "value": 441.2,
       "iso": "QAT"
     },
     {
       "entity": "Qatar",
       "group": "Asia",
       "period": "2020",
-      "value": 446.29,
+      "value": 440.06,
       "iso": "QAT"
     },
     {
       "entity": "Qatar",
       "group": "Asia",
       "period": "2021",
-      "value": 532.15,
+      "value": 485.05,
       "iso": "QAT"
     },
     {
       "entity": "Qatar",
       "group": "Asia",
       "period": "2022",
-      "value": 512.54,
+      "value": 464.49,
       "iso": "QAT"
     },
     {
       "entity": "Qatar",
       "group": "Asia",
       "period": "2023",
-      "value": 449.54,
+      "value": 389.81,
       "iso": "QAT"
     },
     {
       "entity": "Qatar",
       "group": "Asia",
       "period": "2024",
-      "value": 445.44,
+      "value": 404.96,
       "iso": "QAT"
     },
     {
@@ -16565,28 +16565,28 @@
       "entity": "Romania",
       "group": "Europe",
       "period": "2021",
-      "value": 23316.84,
+      "value": 23316.45,
       "iso": "ROU"
     },
     {
       "entity": "Romania",
       "group": "Europe",
       "period": "2022",
-      "value": 24738.06,
+      "value": 24737.2,
       "iso": "ROU"
     },
     {
       "entity": "Romania",
       "group": "Europe",
       "period": "2023",
-      "value": 26834.6,
+      "value": 26834.12,
       "iso": "ROU"
     },
     {
       "entity": "Romania",
       "group": "Europe",
       "period": "2024",
-      "value": 27229.6,
+      "value": 27224.51,
       "iso": "ROU"
     },
     {
@@ -18644,7 +18644,7 @@
       "entity": "Spain",
       "group": "Europe",
       "period": "2024",
-      "value": 29986.38,
+      "value": 29970.95,
       "iso": "ESP"
     },
     {
@@ -19582,7 +19582,7 @@
       "entity": "Switzerland",
       "group": "Europe",
       "period": "2024",
-      "value": 167357.65,
+      "value": 167337.91,
       "iso": "CHE"
     },
     {
@@ -19687,7 +19687,7 @@
       "entity": "Syria",
       "group": "Asia",
       "period": "2024",
-      "value": 113.89,
+      "value": 114.06,
       "iso": "SYR"
     },
     {

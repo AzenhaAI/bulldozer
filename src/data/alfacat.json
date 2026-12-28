@@ -1,50 +1,50 @@
 {
- "asof": "2026-12-18",
+ "asof": "2026-12-25",
  "source": "https://azenha.ai/alfacat/",
  "byIso": {
   "USA": {
    "index": {
     "symbol": "SPY",
     "name": "S&P 500 ETF",
-    "chgYTD": 6.7,
-    "asof": "2026-12-18"
+    "chgYTD": 8.6,
+    "asof": "2026-12-24"
    },
    "top": [
     {
      "symbol": "AAPL",
      "name": "Apple",
-     "chgYTD": 24.2
+     "chgYTD": 27.2
     },
     {
      "symbol": "MSFT",
      "name": "Microsoft",
-     "chgYTD": -6.5
+     "chgYTD": -3.5
     },
     {
      "symbol": "NVDA",
      "name": "NVIDIA",
-     "chgYTD": -24.3
+     "chgYTD": -24
     },
     {
      "symbol": "GOOGL",
      "name": "Alphabet",
-     "chgYTD": -9.7
+     "chgYTD": -6.4
     },
     {
      "symbol": "GOOG",
      "name": "Alphabet Inc. (Class C)",
-     "chgYTD": -11.2
+     "chgYTD": -7.8
     }
    ],
-   "listings": 1510,
+   "listings": 1508,
    "screener": "screener/?region=us"
   },
   "GBR": {
    "index": {
     "symbol": "FTSE100",
     "name": "FTSE 100 (London)",
-    "chgYTD": 7.6,
-    "asof": "2026-12-18"
+    "chgYTD": 10.1,
+    "asof": "2026-12-24"
    },
    "listings": 98,
    "screener": "screener/?region=eu&off=XETRA%2CParis%2CAmsterdam%2CBrussels%2CMCE%2CMilan%2CSwiss%2CStockholm"
@@ -53,8 +53,8 @@
    "index": {
     "symbol": "HSI",
     "name": "Hang Seng (Hong Kong)",
-    "chgYTD": -14.1,
-    "asof": "2026-12-18"
+    "chgYTD": -11.4,
+    "asof": "2026-12-24"
    },
    "listings": 85,
    "screener": "screener/?region=asia&off=NSE%2CASX%2CTokyo%2CSES%2CKSE"
@@ -63,8 +63,8 @@
    "index": {
     "symbol": "N225",
     "name": "Nikkei 225 (Tokyo)",
-    "chgYTD": 20.1,
-    "asof": "2026-12-18"
+    "chgYTD": 19.7,
+    "asof": "2026-12-25"
    },
    "listings": 223,
    "screener": "screener/?region=asia&off=NSE%2CHKEX%2CASX%2CSES%2CKSE"
@@ -73,8 +73,8 @@
    "index": {
     "symbol": "DAX",
     "name": "DAX 40 (Frankfurt)",
-    "chgYTD": 4,
-    "asof": "2026-12-18"
+    "chgYTD": 7.4,
+    "asof": "2026-12-23"
    },
    "listings": 40,
    "screener": "screener/?region=eu&off=Paris%2CAmsterdam%2CLSE%2CBrussels%2CMCE%2CMilan%2CSwiss%2CStockholm"
@@ -83,16 +83,16 @@
    "index": {
     "symbol": "STOXX50",
     "name": "Euro Stoxx 50",
-    "chgYTD": 5.6,
-    "asof": "2026-12-18"
+    "chgYTD": 8,
+    "asof": "2026-12-24"
    }
   },
   "CHN": {
    "index": {
     "symbol": "SHCOMP",
     "name": "Shanghai Composite",
-    "chgYTD": -8.8,
-    "asof": "2026-12-18"
+    "chgYTD": -10.4,
+    "asof": "2026-12-25"
    }
   },
   "RUS": {
@@ -116,7 +116,7 @@
    "screener": "screener/?region=eu&off=XETRA%2CParis%2CAmsterdam%2CLSE%2CBrussels%2CMilan%2CSwiss%2CStockholm"
   },
   "ITA": {
-   "listings": 40,
+   "listings": 39,
    "screener": "screener/?region=eu&off=XETRA%2CParis%2CAmsterdam%2CLSE%2CBrussels%2CMCE%2CSwiss%2CStockholm"
   },
   "CHE": {
