@@ -89,3 +89,16 @@
 - Full levadas story: 05.01. Series 5/6 on 28.12, 6/6 on 29.12.
 - January piece of the film: 01.01. February (Carnival) piece: 25.01, already cut and in `ready/`. No need to render it again.
 - Next needed: March to December vertical pieces, one per month.
+
+## 2026-12-27: кандидаты на 31.12, выбирает владелец (от SMM Video)
+
+Владелец попросил поставить обновлённые ролики с Щелкунчиком на **31.12.2026** и сам выберет, какой выйдет. **До его выбора не публиковать** и ролик дня `ready/2026-12-31.mp4` (12 raisins) не заменять.
+
+Папка `incoming/2026-12-27/`, у каждого версии youtube, tiktok, instagram, обложка и текст поста:
+
+1. `nutcracker_same_day_*` — Beach. Mountains. Same day.
+2. `nutcracker_pack_both_*.v2` — Madeira weather: pack both
+3. `nutcracker_beach_mountains_*.v2` — Beach at noon, mountains by two
+4. `nutcracker_big_wardrobe_*.v2` — Small island. Big wardrobe
+
+Все четыре из одной съёмки: в одну сеть только один. Праздничный вариант на ту же дату: `nutcracker_straw_feliz_ano_novo_*`.
