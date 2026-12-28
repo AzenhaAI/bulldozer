@@ -2,6 +2,8 @@
 
 One video a day, named by date, 1080x1920, sound inside. Texts and the Muse task are in the SMM program.
 
+**Moved on 28.12:** levadas 4/6 goes out on 28.12 (`incoming/2026-12-21/levadas_4_baskets_en_1080x1920.mp4`, cover `levadas_4_cover.jpg`). File `2026-12-28.mp4` (5/6) goes out on 29.12, `2026-12-29.mp4` (6/6) on 30.12, `2026-12-30.mp4` (honey cake) on 14.01. `2027-01-14.mp4` is in reserve. File names are unchanged so that shared links keep working.
+
 | Date | Video | AI label |
 |---|---|---|
 | [2026-12-28](2026-12-28.mp4) | How the levadas were made · 5/6: thousands of km (Ativa) | yes |
