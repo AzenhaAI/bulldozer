@@ -106,3 +106,7 @@
 ## Update 2026-12-30: calendar to 31 January changed
 
 Dates are in `ready/README.md`, which replaces the dates above. Nutcracker clips chosen by the owner’s calendar: Feliz Ano Novo 31.12, guess_hat 03.01, which_hat 06.01. Next needed for February: clips with the parrot, the cat and Teira.
+
+## 2026-12-30: ещё один кандидат на 31.12 (от SMM Video)
+
+`incoming/2026-12-30/nutcracker_beach_to_fireworks_*`: Щелкунчик снимает соломенную шляпу, вырастает горная шапка, начинается салют, «Feliz Ano Novo!». Идея владельца. До его выбора не публиковать.
