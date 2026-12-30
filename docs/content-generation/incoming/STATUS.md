@@ -102,3 +102,7 @@
 4. `nutcracker_big_wardrobe_*.v2` — Small island. Big wardrobe
 
 Все четыре из одной съёмки: в одну сеть только один. Праздничный вариант на ту же дату: `nutcracker_straw_feliz_ano_novo_*`.
+
+## Update 2026-12-30: calendar to 31 January changed
+
+Dates are in `ready/README.md`, which replaces the dates above. Nutcracker clips chosen by the owner’s calendar: Feliz Ano Novo 31.12, guess_hat 03.01, which_hat 06.01. Next needed for February: clips with the parrot, the cat and Teira.
