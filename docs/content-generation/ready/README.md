@@ -10,7 +10,7 @@ One video a day, 1080x1920, sound inside. Texts and the Muse task are in the SMM
 |---|---|---|---|
 | 2026-12-30 | Madeira’s honey cake, quiz (Ativa) | [file](2026-12-30.mp4) | no |
 | 2026-12-31 19:00 | 12 raisins at midnight, quiz (PapaGaio) | [file](2026-12-31.mp4) | no |
-| 2026-12-31 21:00 | Nutcracker: Feliz Ano Novo! (Ativa) | [file](../incoming/2026-12-27/nutcracker_straw_feliz_ano_novo_instagram_en_1080x1920.mp4) | yes |
+| 2026-12-31 21:00 | Nutcracker: from the beach to the fireworks, Feliz Ano Novo! (Ativa) | [file](../incoming/2026-12-30/nutcracker_beach_to_fireworks_instagram_en_1080x1920.mp4) | yes |
 | 2027-01-01 | A year on Madeira · January: Christmas isn’t over (Ativa) | [file](2027-01-01.mp4) | yes |
 | 2027-01-02 | Забег · Trail Boa Ventura 17.01, регистрация до 4.01 (Ativa) | [file](x-boa-ventura-entries.mp4) | no |
 | 2027-01-03 | Щелкунчик · Угадай, что за шляпа: carapuça (Ativa) | [file](../incoming/2026-12-27/nutcracker_guess_hat_instagram_en_1080x1920.mp4) | yes |

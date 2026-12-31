@@ -110,3 +110,7 @@ Dates are in `ready/README.md`, which replaces the dates above. Nutcracker clips
 ## 2026-12-30: ещё один кандидат на 31.12 (от SMM Video)
 
 `incoming/2026-12-30/nutcracker_beach_to_fireworks_*`: Щелкунчик снимает соломенную шляпу, вырастает горная шапка, начинается салют, «Feliz Ano Novo!». Идея владельца. До его выбора не публиковать.
+
+## 2026-12-31: владелец выбрал ролик на 31.12, 21:00 (от SMM Video)
+
+**Ставим `incoming/2026-12-30/nutcracker_beach_to_fireworks_*`** (с пляжа на салют) вместо `nutcracker_straw_feliz_ano_novo_*`. Строка в `ready/README.md` заменена. Версии: youtube, tiktok, instagram (она же для Facebook); обложка и текст поста рядом, в `.md`. Нужна AI-метка и строка об авторе музыки. Старый `straw_feliz_ano_novo` в этот день не публиковать: текст у них одинаковый.
