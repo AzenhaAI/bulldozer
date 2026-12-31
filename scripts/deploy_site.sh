@@ -44,7 +44,11 @@ echo "→ $pages pages"
 
 echo "→ copying into the site tree"
 rsync -a dist/_astro/ "$DEST/_astro/"                      # add, never remove
-rsync -a --delete --exclude '_astro' dist/ "$DEST/"        # pages, mirrored
+rsync -a --delete --exclude '_astro' --exclude '/old' dist/ "$DEST/"  # pages, mirrored
+# The previous front page, at its own address; copied every time because its
+# assets are pruned below once a newer build replaces them.
+mkdir -p "$SITE/bulldozer-old"
+sed 's#azenha.ai/bulldozer/old/#azenha.ai/bulldozer-old/#g' dist/old/index.html > "$SITE/bulldozer-old/index.html"
 pruned=0
 while read -r f; do rm -f "$DEST/_astro/$f"; pruned=$((pruned + 1)); done \
   < <(comm -23 <(cd "$DEST/_astro" && ls | sort) <(cd dist/_astro && ls | sort))

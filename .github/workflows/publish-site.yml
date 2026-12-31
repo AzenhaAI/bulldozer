@@ -73,7 +73,11 @@ jobs:
           rsync -a dist/_astro/ "$DEST/_astro/"                       # add, never remove
           # The APK is not in git (store builds stay out of the public repo),
           # so the CI build has no downloads/ — keep the published copy.
-          rsync -a --delete --exclude '_astro' --exclude 'downloads' dist/ "$DEST/"
+          rsync -a --delete --exclude '_astro' --exclude 'downloads' --exclude '/old' dist/ "$DEST/"
+          # The previous front page, at its own address. Copied every time: its
+          # scripts and styles are pruned below once a newer build replaces them.
+          mkdir -p azenha/bulldozer-old
+          sed 's#azenha.ai/bulldozer/old/#azenha.ai/bulldozer-old/#g' dist/old/index.html > azenha/bulldozer-old/index.html
           comm -23 <(cd "$DEST/_astro" && ls | sort) <(cd dist/_astro && ls | sort) \
             | while read -r f; do rm -f "$DEST/_astro/$f"; done
 
@@ -91,7 +95,7 @@ jobs:
           cd azenha
           git config user.name "bulldozer-bot"
           git config user.email "agent@azenha.ai"
-          git add -A bulldozer
+          git add -A bulldozer bulldozer-old
           if git diff --cached --quiet; then echo "Nothing changed on the site."; exit 0; fi
           git commit -m "BullDozer: weekly data refresh ($(date -u +%Y-%m-%d))"
           git push
