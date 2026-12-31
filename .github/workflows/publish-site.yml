@@ -33,6 +33,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
+          fetch-depth: 0  # gen_first_seen.mjs dates datasets by git history
 
       - uses: actions/setup-node@v4
         with:
@@ -52,6 +53,17 @@ jobs:
                  -H "Accept: application/vnd.github+json" https://api.github.com/repos/AzenhaAI/azenha)
           [ "$code" = "200" ] || { echo "::error::AZENHA_DEPLOY_TOKEN cannot reach AzenhaAI/azenha (HTTP $code): give it Contents: Read and write on that repository."; exit 1; }
 
+      - name: Checkout azenha (deploy target)
+        uses: actions/checkout@v4
+        with:
+          repository: AzenhaAI/azenha
+          token: ${{ secrets.AZENHA_DEPLOY_TOKEN }}
+          path: azenha
+
+      # Not in this repo, but the pages print its size: take the published one.
+      - name: Bring in the published APK
+        run: mkdir -p public/downloads && cp azenha/bulldozer/downloads/bulldozer-stats.apk public/downloads/
+
       - name: Build
         run: |
           node scripts/gen_first_seen.mjs
@@ -59,13 +71,6 @@ jobs:
           pages=$(find dist -name index.html | wc -l | tr -d ' ')
           echo "pages=$pages"
           [ "$pages" -ge 100 ] || { echo "::error::only $pages pages built — refusing to publish"; exit 1; }
-
-      - name: Checkout azenha (deploy target)
-        uses: actions/checkout@v4
-        with:
-          repository: AzenhaAI/azenha
-          token: ${{ secrets.AZENHA_DEPLOY_TOKEN }}
-          path: azenha
 
       - name: Copy the build into azenha/bulldozer
         run: |
