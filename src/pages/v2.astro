@@ -35,12 +35,13 @@ const flag = (iso: string) => {
 const shortcuts = [
   ['Happiness', 'whr-happiness'], ['GDP per person', 'imf-gdp-per-capita-ppp'], ['Democracy', 'v-dem-v2x-libdem'],
   ['Life expectancy', 'wb-life-expectancy'], ['Internet', 'gapminder-internet'], ['Inflation', 'imf-inflation'],
-  ['Corruption', 'qog-ti-cpi'],
+  ['Clean government', 'cpi-corruption-perceptions'],
 ].filter(([, s]) => getDataset(s)).map(([label, s]) => ({ label, href: `${base}/dataset/${s}/` }));
 
 // ---- compare: ready-made line-ups (the table takes up to five) ----
 const lineups = [
   { label: 'Southern Europe', iso: ['PRT', 'ESP', 'ITA', 'GRC'] },
+  { label: 'Portugal in Europe', iso: ['PRT', 'ESP', 'FRA', 'DEU', 'POL'] },
   { label: 'USA vs China', iso: ['USA', 'CHN'] },
   { label: 'Nordics', iso: ['DNK', 'FIN', 'ISL', 'NOR', 'SWE'] },
   { label: 'BRICS', iso: ['BRA', 'RUS', 'IND', 'CHN', 'ZAF'] },
@@ -143,9 +144,55 @@ const feltRegions = [...new Set(felt.flatMap((f) => f.pts.map((p: any) => p.grou
 const rTxt = (r: number) => r.toFixed(2).replace('-', '−');
 
 // ---- country pages: the ones people look for first, then the full list ----
+// Where a country stands best and worst among plain outcome series, counted
+// from the better end whichever way the series runs. Series most countries tie
+// on (electricity at 100%) are left out by the tie rule.
+const OUTCOMES: Record<string, string> = {
+  'whr-happiness': 'Happiness', 'imf-gdp-per-capita-ppp': 'GDP per person', 'wb-life-expectancy': 'Life expectancy',
+  'cpi-corruption-perceptions': 'Clean government', 'v-dem-v2x-libdem': 'Liberal democracy', 'gapminder-internet': 'Internet use',
+  'owid-child-mortality': 'Child mortality', 'imf-unemployment': 'Unemployment', 'who-road-deaths': 'Road deaths',
+  'who-tobacco': 'Tobacco use', 'who-obesity': 'Obesity', 'who-suicide': 'Suicide rate', 'who-hypertension': 'Hypertension',
+  'gapminder-homicide': 'Homicide rate', 'wb-fixed-broadband': 'Fixed broadband',
+};
+const ord = (n: number) => n + (n % 100 >= 11 && n % 100 <= 13 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] ?? 'th');
+function standing(c: (typeof countries)[number]) {
+  const r = c.items.filter((i) => OUTCOMES[i.slug] && i.better && i.total >= 100 && (i.ties ?? 1) <= 3).map((i) => {
+    const place = i.better === 'high' ? i.rank : i.total - i.rank - (i.ties ?? 1) + 2;
+    // Said from the nearer end of the plain ranking: "4th lowest of 165".
+    const low = i.total - i.rank - (i.ties ?? 1) + 2, end = i.rank <= low ? [i.rank, 'highest'] : [low, 'lowest'];
+    const say = `${end[0] === 1 ? '' : ord(end[0] as number) + ' '}${end[1]}`;
+    return { t: OUTCOMES[i.slug], say, of: i.total, y: i.period, p: (place - 1) / (i.total - 1) };
+  }).sort((a, b) => a.p - b.p);
+  return r.length > 1 ? { best: r[0], worst: r.at(-1)! } : { best: null, worst: null };
+}
 const passportIso = ['PRT', 'ESP', 'DEU', 'FRA', 'GBR', 'USA', 'BRA', 'CHN', 'IND', 'JPN', 'ZAF', 'AUS', 'CAN', 'MEX', 'TUR', 'IDN'];
 const passports = passportIso.map((iso) => countries.find((c) => c.iso === iso)).filter(Boolean)
-  .map((c) => ({ name: c!.name, flag: flag(c!.iso), n: c!.items.length, href: `${base}/country/${countrySlug(c!.name)}/` }));
+  .map((c) => ({ name: c!.name, flag: flag(c!.iso), n: c!.items.length, href: `${base}/country/${countrySlug(c!.name)}/`, ...standing(c!) }));
+
+// ---- small charts on the story cards, from the same datasets as the stories ----
+const newest = (slug: string, year?: string) => {
+  const d = getDataset(slug)?.data.filter((o) => o.iso && o.value != null) ?? [];
+  const p = year ?? d.map((o) => String(o.period)).sort().at(-1);
+  return { p, rows: d.filter((o) => String(o.period) === p).sort((a, b) => b.value - a.value) };
+};
+type Mini = { kind: 'bars'; cap: string; rows: { l: string; v: string; w: number; gap?: boolean }[] } | { kind: 'dots'; cap: string; pts: number[][] } | { kind: 'line'; cap: string; pts: number[][] };
+const dots = (cap: string, a: any[], b: any[]): Mini | null => {
+  const by = new Map(b.map((o) => [o.iso, o.value]));
+  const ps = a.filter((o) => o.iso && by.has(o.iso)).map((o) => [o.value, by.get(o.iso)!]);
+  if (ps.length < 20) return null;
+  const [x0, x1] = [Math.min(...ps.map((p) => p[0])), Math.max(...ps.map((p) => p[0]))], [y0, y1] = [Math.min(...ps.map((p) => p[1])), Math.max(...ps.map((p) => p[1]))];
+  return { kind: 'dots', cap: `${cap} · ${ps.length} countries`, pts: ps.map(([x, y]) => [8 + ((x - x0) / (x1 - x0)) * 264, 82 - ((y - y0) / (y1 - y0)) * 74]) };
+};
+const hap = newest('whr-happiness'), dem = newest('v-dem-v2x-libdem');
+const nm = (o: any) => `${flag(o.iso)} ${nameOf.get(o.iso) ?? o.entity}`;
+const minis: Record<string, Mini | null> = {
+  // Bars start at zero, so near-equal leaders look near equal.
+  'happiest-countries': { kind: 'bars', cap: `Life evaluation, 0–10, average of ${Number(hap.p) - 2}–${hap.p}`, rows: hap.rows.slice(0, 5).map((o) => ({ l: nm(o), v: o.value.toFixed(2), w: o.value * 10 })) },
+  'strongest-democracies': { kind: 'bars', cap: `Top and bottom three, 0–1, ${dem.p}`, rows: [...dem.rows.slice(0, 3), ...dem.rows.slice(-3)].map((o, i) => ({ l: nm(o), v: o.value.toFixed(2), w: o.value * 100, gap: i === 3 })) },
+  'what-people-die-of': dots('Life expectancy (→) and cancer’s share of deaths (↑), 2021', newest('wb-life-expectancy', '2021').rows, newest('who-ghe-cancer', '2021').rows),
+  'cultural-map': dots('Emancipative (→) and secular (↑) values', getDataset('wvs-emancipative')?.data ?? [], getDataset('wvs-secular')?.data ?? []),
+  'cultural-dimensions': dots('Power distance (→) and individualism (↑)', getDataset('hofstede-power-distance')?.data ?? [], getDataset('hofstede-individualism')?.data ?? []),
+};
 
 const stories = storyList.map((s) => ({ ...s, href: `${base}/stories/${s.slug}/` }));
 const calendar = upcoming(new Date().getMonth() + 1).slice(0, 5);
@@ -179,9 +226,17 @@ const fresh = recentlyAdded(30);
             <a href="#countries">Countries</a>
             <a href="#stories">Stories</a>
           </nav>
+          {fresh && (
+            <div class="v2-new v2-newlead">
+              <span class="kicker">Just added</span>
+              <ul>
+                {fresh.items.slice(0, 3).map((d) => <li><a href={`${base}/dataset/${d.slug}/`}>{d.title}</a><small>{d.source}</small></li>)}
+              </ul>
+            </div>
+          )}
         </div>
         <div class="v2-globe">
-          <GlobeExplorer initial="DNK" metricsLabel="Colour the globe by" />
+          <GlobeExplorer initial="DNK" metricsLabel="Colour the globe by" timeline />
         </div>
       </div>
     </section>
@@ -192,14 +247,14 @@ const fresh = recentlyAdded(30);
           <div>
             <span class="kicker">Compare</span>
             <h2>Country against country</h2>
-            <p class="sub">Up to five countries across every indicator, each value with its year. Pick a line-up or build your own.</p>
+            <p class="sub">Up to five countries on the key indicators, and on every other one in the full table. Point at or tap a chart to read a year; scales differ and need not start at zero.</p>
           </div>
         </div>
         <div class="v2-chips" id="v2-lineups" role="group" aria-label="Ready-made line-ups">
           <span class="v2-chiplbl">Line-ups</span>
           {lineups.map((l) => <button type="button" class="ghost-btn" data-cmp={l.cmp} aria-pressed="false">{l.label}</button>)}
         </div>
-        <CompareCountries />
+        <CompareCountries headline />
       </div>
     </section>
 
@@ -256,7 +311,7 @@ const fresh = recentlyAdded(30);
           <div>
             <span class="kicker">Countries</span>
             <h2>One page per country</h2>
-            <p class="sub">Where it ranks on every indicator, how it has moved, and which countries look most like it.</p>
+            <p class="sub">Its best (▲) and weakest (▼) place on a dozen plain outcomes, among the countries with data. Open one for every rank and its most similar countries.</p>
           </div>
           <a class="ghost-btn" href={`${base}/country/`}>All {countries.length} →</a>
         </div>
@@ -264,7 +319,9 @@ const fresh = recentlyAdded(30);
           {passports.map((c) => (
             <a class="card link" href={c.href}>
               <span class="v2-flag" aria-hidden="true">{c.flag}</span>
-              <span><b>{c.name}</b><small>{c.n} indicators</small></span>
+              <span><b>{c.name}</b>
+                {c.best && <small class="up"><i aria-hidden="true">▲</i> <span class="sr-only">Best: </span>{c.best.t}: <em>{c.best.say}</em> of {c.best.of} ({c.best.y})</small>}
+                {c.worst && <small class="dn"><i aria-hidden="true">▼</i> <span class="sr-only">Weakest: </span>{c.worst.t}: <em>{c.worst.say}</em> of {c.worst.of} ({c.worst.y})</small>}</span>
             </a>
           ))}
         </div>
@@ -279,9 +336,18 @@ const fresh = recentlyAdded(30);
           <div class="v2-stories">
             {stories.slice(0, 5).map((s, i) => (
               <a class={`card link news-card${i === 0 ? ' v2-first' : ''}`} href={s.href}>
-                <span class="tag">{s.tag}</span>
-                <h3>{s.title}</h3>
-                <p class="meta">{s.dek}</p>
+                <div>
+                  <span class="tag">{s.tag}</span>
+                  <h3>{s.title}</h3>
+                  <p class="meta">{s.dek}</p>
+                </div>
+                {((m) => m && (
+                  <figure class="v2-mini">
+                    {m.kind === 'bars' && m.rows.map((r) => <div class:list={['mb', { gap: r.gap }]}><span>{r.l}</span><i><b style={`width:${r.w.toFixed(1)}%`}></b></i><em>{r.v}</em></div>)}
+                    {m.kind === 'dots' && <svg viewBox="0 0 280 90" aria-hidden="true">{m.pts.map(([x, y]) => <circle cx={x.toFixed(1)} cy={y.toFixed(1)} r="2.6" />)}</svg>}
+                    <figcaption>{m.cap}</figcaption>
+                  </figure>
+                ))(minis[s.slug])}
               </a>
             ))}
           </div>
@@ -298,7 +364,7 @@ const fresh = recentlyAdded(30);
             ))}
           </div>
           {fresh && (
-            <div class="v2-new">
+            <div class="v2-new v2-newaside">
               <span class="kicker">New this month</span>
               <ul>
                 {fresh.items.slice(0, 8).map((d) => <li><a href={`${base}/dataset/${d.slug}/`}>{d.title}</a><small>{d.source}</small></li>)}
@@ -386,7 +452,8 @@ const fresh = recentlyAdded(30);
       }
       document.addEventListener('change', function (e) {
         if (/^bub-(x|y|logx)$/.test(e.target.id)) unpress('#v2-pairs [data-x]');
-        else if (e.target.closest('.compare')) unpress('#v2-lineups [data-cmp]');
+        // A refused sixth country leaves the line-up as it was.
+        else if (e.target.closest('.compare')) setTimeout(function () { if (document.getElementById('cmp-msg').hidden) unpress('#v2-lineups [data-cmp]'); }, 0);
       });
       // Capture: the chip is gone from the page once its own handler has run.
       document.addEventListener('click', function (e) {
@@ -394,7 +461,10 @@ const fresh = recentlyAdded(30);
       }, true);
       var lu = document.getElementById('v2-lineups');
       if (lu) lu.addEventListener('click', function (e) {
-        var b = e.target.closest('[data-cmp]'); if (b) go({ cmp: b.dataset.cmp }, 'compare');
+        var b = e.target.closest('[data-cmp]'); if (!b) return;
+        unpress('#v2-lineups [data-cmp]'); b.setAttribute('aria-pressed', 'true');
+        window.__bdCompare = b.getAttribute('data-cmp').split(',');
+        window.dispatchEvent(new CustomEvent('bd-compare', { detail: window.__bdCompare }));
       });
       var pairs = JSON.parse(document.getElementById('v2-pairs-data').textContent || '[]');
       // Bubble size: the population series that covers the pair's years.
@@ -450,7 +520,6 @@ const fresh = recentlyAdded(30);
      component's own rules apply (they stack below 860 px), and between 1024
      and 1199 the panel goes under the globe: 260 px clipped its rank column. */
   @media (min-width: 1200px) { .v2-globe .gx-grid { grid-template-columns: minmax(300px, 410px) minmax(260px, 1fr); gap: 18px; } }
-  @media (min-width: 1024px) and (max-width: 1199px) { .v2-globe .gx-grid { grid-template-columns: minmax(200px, 240px) minmax(0, 1fr); gap: 14px; } }
   .v2-globe .gx-views { margin-top: 0; }
   .v2-band { border-top: 1px solid var(--border); padding: 34px 0; scroll-margin-top: 64px; }
   .v2-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 12px; }
@@ -495,20 +564,46 @@ const fresh = recentlyAdded(30);
   .v2-r b { color: var(--accent); font-family: var(--mono); }
   .v2-src { font-size: 12px; color: var(--text-dim); margin: 6px 0 0; line-height: 1.45; }
   .v2-pass { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
-  .v2-pass a { display: flex; align-items: center; gap: 12px; padding: 12px 14px; color: var(--text); }
+  .v2-pass a { display: flex; align-items: flex-start; gap: 12px; padding: 12px 14px; color: var(--text); }
   .v2-pass a:hover { text-decoration: none; }
+  @media (max-width: 560px) { .v2-pass a:nth-child(n+9) { display: none; } }
   .v2-flag { font-size: 28px; line-height: 1; }
   .v2-pass b { display: block; font-size: 15px; }
-  .v2-pass small { color: var(--text-dim); font-size: 12px; }
+  .v2-pass small { display: block; color: var(--text-dim); font-size: 12px; line-height: 1.5; }
+  .v2-pass small em { font-style: normal; font-weight: 700; color: var(--text); }
+  .v2-pass small i { font-style: normal; font-size: 9px; }
+  .v2-pass .up i { color: var(--accent); }
   .v2-cols { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(280px, 1fr); gap: 36px; align-items: start; }
   .v2-stories { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 10px; }
   .v2-stories .v2-first { grid-column: 1 / -1; }
   .v2-stories .v2-first h3 { font-size: 24px; }
   .v2-new { margin-top: 22px; }
+  /* The list fills the left column beside the tall globe panel; where the
+     columns stack it would push the globe down, so it sits by the calendar. */
+  .v2-newlead { display: none; }
+  @media (min-width: 1200px) { .v2-newlead { display: block; margin-top: 26px; } .v2-newaside { display: none; } }
+  .v2-newlead li { font-size: 13px; }
+  .v2-mini { margin: 12px 0 0; }
+  .v2-mini figcaption { font-size: 12px; color: var(--text-dim); margin-top: 6px; }
+  .v2-mini svg { display: block; width: 100%; height: auto; border-left: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .v2-mini circle { fill: var(--accent); fill-opacity: 0.6; }
+  .v2-mini .mb { display: grid; grid-template-columns: minmax(0, 9.5em) 1fr 3em; gap: 8px; align-items: center; font-size: 13px; line-height: 1.55; }
+  .v2-mini .mb.gap { margin-top: 7px; padding-top: 6px; border-top: 1px dashed var(--border); }
+  .v2-mini .mb span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text); }
+  .v2-mini .mb i { height: 8px; }
+  .v2-mini .mb b { display: block; height: 100%; min-width: 2px; background: var(--accent); border-radius: 0 4px 4px 0; }
+  .v2-mini .mb em { font-style: normal; text-align: right; font-variant-numeric: tabular-nums; color: var(--text); }
+  @media (min-width: 701px) { .v2-stories .v2-first { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: center; } .v2-first .v2-mini { margin: 0; } }
   .v2-new ul { list-style: none; margin: 6px 0 0; padding: 0; }
   .v2-new li { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-bottom: 1px solid var(--border); font-size: 14px; }
   .v2-new small { color: var(--text-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 45%; }
   .v2-browse { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  /* Between, the country panel goes under the globe, which keeps the first screen. */
+  @media (min-width: 1024px) and (max-width: 1199px) {
+    .v2-hero-grid { grid-template-columns: 300px minmax(0, 1fr); gap: 28px; }
+    .v2-globe .gx-grid { grid-template-columns: 1fr; }
+    .v2-globe .gx-stage { width: 100%; max-width: 460px; margin: 0 auto; }
+  }
   @media (max-width: 1023px) {
     .v2-hero-grid, .v2-cols { grid-template-columns: 1fr; gap: 20px; }
     .v2-lead { padding-top: 6px; }
@@ -530,7 +625,10 @@ const fresh = recentlyAdded(30);
   @media (max-width: 1023px) { .v2 .v2-fcard svg text { font-size: 12.5px !important; } }
   @media (max-width: 700px) { .v2 .v2-fcard svg text { font-size: 15px !important; } }
   @media (max-width: 700px) { .v2-fcard figcaption { flex-direction: column; gap: 2px; } }
+  @media (max-width: 360px) { .v2 .v2-pass { grid-template-columns: 1fr; } }
+  .v2 .bub-log { flex-direction: row !important; align-self: end; min-height: 40px; }
   @media (max-width: 560px) {
+    .v2-stories a:nth-child(n+4), .v2 .releases .rel-row:nth-child(n+4) { display: none; }
     .v2-stories { grid-template-columns: 1fr; }
     .v2-search kbd { display: none; }
     .v2-stats { gap: 14px; }

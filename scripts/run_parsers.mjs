@@ -28,7 +28,7 @@ const PARSERS = [
   // Read from their producers' open endpoints since Dec 2026 (were hand-made
   // extracts on one laptop, so the weekly run could not refresh them).
   'parse_oecd_taxwedge.mjs', 'parse_pwt.mjs', 'parse_bis.mjs', 'parse_github.mjs',
-  'parse_wb_digital.mjs', 'parse_wb_homicide.mjs', 'parse_apnic.mjs', 'parse_mlab.mjs', 'parse_majestic.mjs',
+  'parse_wb_digital.mjs', 'parse_time_machine.mjs', 'parse_wb_homicide.mjs', 'parse_apnic.mjs', 'parse_mlab.mjs', 'parse_majestic.mjs',
   'parse_who.mjs', 'parse_who_ghe.mjs', 'parse_cses.mjs', 'parse_afrobarometer.mjs', 'parse_iea.mjs', 'parse_lapop.mjs', 'parse_pew.mjs', 'parse_gesis_aggregates.mjs',
   // SEC EDGAR earnings releases: fetches only filings not yet in
   // data/raw/company-metrics/, so the weekly run adds the new quarter.

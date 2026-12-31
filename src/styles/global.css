@@ -447,7 +447,7 @@ table.data td.num { text-align: right; font-family: var(--mono); }
 /* Squeezed into a phone the 900-wide chart had 4 px axis text: there it keeps
    its size and scrolls sideways. */
 .bub-hint { display: none; }
-@media (max-width: 900px) {
+@media (max-width: 700px) {
   .bub-stage { overflow-x: auto; -webkit-overflow-scrolling: touch; }
   #bub-svg { min-width: 860px; }
   #bub-svg .bub-axt, #bub-svg .bub-lbl { font-size: 12px; }

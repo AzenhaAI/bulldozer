@@ -1,7 +1,8 @@
 {
   "meta": {
     "title": "Mean Years of Schooling",
-    "summary": "Average years of formal education among adults. Our World in Data, 1985–2020.",
+    "projectedFrom": "2015",
+    "summary": "Average years of formal education among adults. Figures from 2015 on are projections by the source (Barro–Lee and Lee–Lee). Our World in Data, 1985–2020.",
     "unit": "years",
     "valueLabel": "Mean Years of Schooling",
     "changeMode": "pp",

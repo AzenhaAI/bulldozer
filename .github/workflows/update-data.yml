@@ -43,8 +43,8 @@ jobs:
           git config user.email "agent@azenha.ai"
           # data/raw/company-metrics holds the SEC filings already read and the
           # per-value filing URLs; committing it keeps next week's run incremental.
-          if [[ -n "$(git status --porcelain src/data data/raw/company-metrics)" ]]; then
-            git add src/data data/raw/company-metrics
+          if [[ -n "$(git status --porcelain src/data public/data/tm data/raw/company-metrics)" ]]; then
+            git add src/data public/data/tm data/raw/company-metrics
             git commit -m "data: refresh from public sources [skip ci]"
             git push
           else

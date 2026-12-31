@@ -146,7 +146,7 @@ const diaSorted = [...cause['who-ghe-diabetes'].values()].sort((a, b) => b.value
 const diaHi = diaSorted.slice(0, 3), diaLo = diaSorted.at(-1)!;
 
 const title = 'What the world dies of — and why cancer is a sign of a long life';
-const description = `Cancer causes ${pct(cHi.value)} of deaths in ${cHi.entity} and ${pct(cLo.value)} in ${cLo.entity}. Across countries it tracks how long people live far more closely than how rich they are. WHO Global Health Estimates, 2021 (a COVID-19 year), ${isos.length} countries.`;
+const description = `Cancer causes ${pct(cHi.value)} of deaths in ${cHi.entity} and ${pct(cLo.value)} in ${cLo.entity}. Across countries it tracks how long people live more closely than how rich they are. WHO Global Health Estimates, 2021 (a COVID-19 year), ${isos.length} countries.`;
 ---
 <BaseLayout title={title} active="news" description={description}>
   <script type="application/ld+json" set:html={JSON.stringify({

@@ -150,7 +150,7 @@ const anySmooth = series.some((s) => s.smooth), anyTrend = series.some((s) => s.
   <svg class={cls} viewBox={`0 0 ${g.W} ${g.H}`} role="img" aria-label="Trend by group">
     {g.projX != null && (
       <g><rect x={g.projX} y={g.m.t} width={g.W - g.m.r - g.projX} height={g.H - g.m.t - g.m.b} class="tc-proj" />
-      <text x={g.W - g.m.r - 4} y={g.m.t + 12} text-anchor="end" class="axis">IMF forecast</text></g>
+      <text x={g.W - g.m.r - 4} y={g.m.t + 12} text-anchor="end" class="axis">Projection</text></g>
     )}
     {ticks.map((v) => (
       <g><line x1={g.m.l} y1={g.Y(v)} x2={g.W - g.m.r} y2={g.Y(v)} stroke="var(--border)" stroke-width={v === 0 ? 1.6 : 1} /><text x={g.m.l - 8} y={g.Y(v) + 4} text-anchor="end" class="axis">{fmtTick(v)}</text>

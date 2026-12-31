@@ -13,7 +13,10 @@ import countryMeta from '@data/country-meta.json';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 // `initial`: a country (ISO3) shown in the panel from the start, so the panel
 // demonstrates what a click gives. `metricsLabel`: a caption for the chip row.
-const { initial = '', metricsLabel = '' } = Astro.props as { initial?: string; metricsLabel?: string };
+// `timeline`: a second chip row of long series that play year by year on the map
+// (public/data/tm, scripts/parse_time_machine.mjs), each file loaded on demand.
+const { initial = '', metricsLabel = '', timeline = false } = Astro.props as { initial?: string; metricsLabel?: string; timeline?: boolean };
+const TM = [['life', 'Life expectancy'], ['births', 'Births per woman'], ['child', 'Child mortality'], ['internet', 'Internet users'], ['income', 'Income'], ['democracy', 'Democracy']];
 const scored = Object.values(globeData.countries as Record<string, any>).filter((c: any) => c.score != null).length;
 // Trimmed capital lookup for the globe: iso3 → [name, lon, lat]. Drops the
 // coat-of-arms URLs so we ship only what the label layer needs.
@@ -22,13 +25,21 @@ for (const [iso, m] of Object.entries(countryMeta as Record<string, any>)) {
   if (m && m.capital && m.lon != null && m.lat != null) capitals[iso] = [m.capital, m.lon, m.lat];
 }
 ---
-<div class="globe-x" id="gx-root" data-initial={initial}>
+<div class:list={['globe-x', { 'gx-tl': timeline }]} id="gx-root" data-initial={initial}>
   <div id="gx-views" class="gx-views" role="tablist" aria-label="Map style">
     <button type="button" class="gx-vbtn active" data-v="globe" role="tab" aria-selected="true">🌐 Globe</button>
     <button type="button" class="gx-vbtn" data-v="flat" role="tab" aria-selected="false">🗺️ Flat map</button>
   </div>
   {metricsLabel && <span class="gx-mlabel">{metricsLabel}</span>}
   <div id="gx-metrics" class="fchips" role="tablist" aria-label="Colour the map by"></div>
+  {timeline && (
+    <div class="gx-tmrow">
+      <span class="gx-mlabel">Watch it change</span>
+      <div id="gx-tm" class="fchips" role="group" aria-label="Play an indicator through the years">
+        {TM.map(([k, l]) => <button type="button" class="fchip" data-tm={k} aria-pressed="false"><span aria-hidden="true">▶</span> {l}</button>)}
+      </div>
+    </div>
+  )}
   <div class="gx-grid">
     <div class="gx-stage">
       <canvas id="gx-globe" aria-label="Interactive globe: drag to rotate, click a country for details"></canvas>
@@ -37,6 +48,13 @@ for (const [iso, m] of Object.entries(countryMeta as Record<string, any>)) {
         <button id="gx-zout" type="button" aria-label="Zoom out">−</button>
         <button id="gx-zreset" type="button" aria-label="Reset view">⟳</button>
       </div>
+      {timeline && (
+        <div id="gx-player" class="gx-player" hidden>
+          <button type="button" id="gx-play" aria-label="Play">▶</button>
+          <input type="range" id="gx-year" min="0" max="1" step="1" value="0" aria-label="Year" />
+          <output id="gx-yl" for="gx-year" aria-live="off"></output>
+        </div>
+      )}
       <div id="gx-legend" class="gx-legend"></div>
     </div>
     <div id="gx-panel" class="gx-panel"></div>
@@ -71,6 +89,8 @@ for (const [iso, m] of Object.entries(countryMeta as Record<string, any>)) {
     'Bosnia and Herzegovina': 'Bosnia & Herz.' };
   for (const iso in C) if (SHORT[C[iso].n]) C[iso].n = SHORT[C[iso].n];
 
+  // With the timeline, the series that also play live in its row only.
+  const TL = !!document.getElementById('gx-tm');
   const METRIC_KEYS = ['score', 'whr-happiness', 'gdp-pc', 'life', 'cpi', 'libdem', 'internet', 'inflation', 'growth'];
   const MLABEL = (k) => (k === 'score' ? 'Overall score' : META[k].label);
   const PAL = ['#23a29b', '#6fb887', '#d9bd6c', '#e08d64', '#d65a6b'];
@@ -110,6 +130,9 @@ for (const [iso, m] of Object.entries(countryMeta as Record<string, any>)) {
     return String(Math.round(v));
   }
   const hexA = (hex, a) => { const n = parseInt(hex.slice(1), 16); return 'rgba(' + (n >> 16) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + a + ')'; };
+
+  // White text on the darker steps of the blue ramp, dark on the rest.
+  const inkOn = (hex) => { const n = parseInt(hex.slice(1), 16); return ((n >> 16) * 0.299 + ((n >> 8) & 255) * 0.587 + (n & 255) * 0.114) < 125; };
 
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const coarse = window.matchMedia('(pointer: coarse)').matches;
@@ -164,13 +187,38 @@ for (const [iso, m] of Object.entries(countryMeta as Record<string, any>)) {
     x.beginPath(); x.arc(3, 3, 1.7, 0, 7); x.fill();
     return (patterns[color] = ctx.createPattern(c, 'repeat'));
   }
+  // ---- through the years: one hue, darker (on dark: brighter) for more, with
+  // breaks that never move, so a change of colour is a change in the figure.
+  const TM_LIGHT = ['#9dc8f7', '#5aa2ee', '#257de0', '#1757ac', '#0c3469'];
+  const TM_DARK = ['#1a437f', '#2467bd', '#4a98ee', '#8cbff6', '#dcebfe'];
+  // A neutral sea under the blue ramp: the lavender one swallowed its light end.
+  const TM_SEA = { light: ['#ffffff', '#f3f2ee', '#e3e1da'], dark: ['#24262b', '#191a1e', '#111215'] };
+  const tmPal = () => (themeName() === 'light' ? TM_LIGHT : TM_DARK);
+  let tm = null, tmI = 0, tmPlaying = false, tmLast = 0;
+  const tmVal = (iso) => (tm && tm.v[iso] ? tm.v[iso][tmI] : null);
+  const has = (iso) => (tm ? tmVal(iso) != null : pctOf(iso, metric) != null);
+  function colorOf(iso) {
+    if (!tm) return tierColor(iso ? pctOf(iso, metric) : null);
+    const v = iso ? tmVal(iso) : null;
+    if (v == null) return TH.nodata;
+    let i = 0; while (i < 4 && v >= tm.breaks[i]) i++;
+    return tmPal()[i];
+  }
   function topCountries(n) {
     return Object.entries(C)
       .map(([iso, c]) => ({ iso, c, p: pctOf(iso, metric), v: valOf(iso, metric) }))
-      .filter((r) => r.p != null && byIso.has(r.iso))
+      .filter((r) => r.p != null)
       .sort((a, b) => b.p - a.p || b.v - a.v).slice(0, n);
   }
 
+  // roundRect came with Safari 16; without it the first frame threw and the
+  // globe never moved on older iPhones and Macs.
+  function pill(x, y, w, h, r) {
+    if (ctx.roundRect) { ctx.roundRect(x, y, w, h, r); return; }
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+  }
   function render() {
     if (!size) return;  // stage not laid out yet (hidden tab, no width)
     const R = size / 2;
@@ -199,23 +247,24 @@ for (const [iso, m] of Object.entries(countryMeta as Record<string, any>)) {
       ctx.fillStyle = g; ctx.fillRect(0, 0, size, sizeH);
       ctx.beginPath(); path({ type: 'Sphere' });
       g = ctx.createRadialGradient(R - R * 0.35, R - R * 0.42, R * 0.1, R, R, (R - 14) * zoom * 1.02);
-      g.addColorStop(0, TH.sphere[0]); g.addColorStop(0.55, TH.sphere[1]); g.addColorStop(1, TH.sphere[2]);
+      const sea = tm ? TM_SEA[themeName()] : TH.sphere;
+      g.addColorStop(0, sea[0]); g.addColorStop(0.55, sea[1]); g.addColorStop(1, sea[2]);
       ctx.fillStyle = g; ctx.fill();
     } else {
       ctx.beginPath(); path({ type: 'Sphere' });
-      ctx.fillStyle = TH.sphere[1]; ctx.fill();
+      ctx.fillStyle = (tm ? TM_SEA[themeName()] : TH.sphere)[1]; ctx.fill();
     }
     for (const f of world) {
-      const p = f.iso ? pctOf(f.iso, metric) : null;
-      const col = tierColor(p);
+      const p = f.iso && has(f.iso) ? 1 : null;
+      const col = colorOf(f.iso);
       ctx.beginPath(); path(f);
-      ctx.fillStyle = hexA(col, p == null ? 0.14 : TH.tint); ctx.fill();
+      ctx.fillStyle = hexA(col, p == null ? 0.14 : tm ? 0.62 : TH.tint); ctx.fill();
       ctx.fillStyle = pat(col); ctx.fill();
       ctx.strokeStyle = TH.border; ctx.lineWidth = 0.6; ctx.stroke();
     }
     if (selected && byIso.has(selected)) {
       const f = byIso.get(selected);
-      const col = tierColor(pctOf(selected, metric));
+      const col = colorOf(selected);
       ctx.beginPath(); path(f);
       ctx.fillStyle = hexA(col, 0.55); ctx.fill();
       ctx.fillStyle = pat(col); ctx.fill();
@@ -261,14 +310,14 @@ for (const [iso, m] of Object.entries(countryMeta as Record<string, any>)) {
       else if (!inside(x, y, w, h)) continue;
       if (!fits(x, y, w, h)) continue;
       placed.push({ cx: x, cy: y, w, h });
-      const col = tierColor(pctOf(iso, metric));
-      ctx.beginPath(); ctx.roundRect(x - w / 2, y - h / 2, w, h, 10);
+      const col = colorOf(iso);
+      ctx.beginPath(); pill(x - w / 2, y - h / 2, w, h, 10);
       ctx.fillStyle = sel ? col : TH.chipBg;
       ctx.shadowColor = 'rgba(0,0,0,0.3)'; ctx.shadowBlur = 6; ctx.shadowOffsetY = 2;
       ctx.fill(); ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
       ctx.strokeStyle = sel ? col : hexA(col, 0.85); ctx.lineWidth = 1.4; ctx.stroke();
       // dark text on the selected pill: white on the amber/green tier fills was ~2:1
-      ctx.fillStyle = sel ? '#14161a' : TH.chipText;
+      ctx.fillStyle = sel ? (tm && inkOn(col) ? '#ffffff' : '#14161a') : TH.chipText;
       ctx.textAlign = 'center';
       ctx.fillText(name, x, y + 0.5);
       chipRects.push({ x: x - w / 2, y: y - h / 2, w, h, iso });
@@ -340,21 +389,22 @@ for (const [iso, m] of Object.entries(countryMeta as Record<string, any>)) {
     const ll = projection.invert([x, y]);
     if (!ll || isNaN(ll[0])) return;
     if (view === 'globe' && d3.geoDistance(ll, [-rot[0], -rot[1]]) > Math.PI / 2) return;
-    for (const f of world) if (d3.geoContains(f, ll)) return select(f.iso, touch);
-    select(null);
+    for (const f of world) if (d3.geoContains(f, ll)) { if (f.iso && C[f.iso]) select(f.iso, touch); return; }
+    if (!tm) select(null); // a tap on the sea mid-play keeps the country being followed
   }
 
   const chipsEl = document.getElementById('gx-metrics');
-  chipsEl.innerHTML = METRIC_KEYS.map((k, i) => '<button type="button" class="fchip' + (i === 0 ? ' active' : '') + '" data-k="' + k + '">' + MLABEL(k) + '</button>').join('');
+  chipsEl.innerHTML = METRIC_KEYS.filter((k) => !TL || ['life', 'libdem', 'internet'].indexOf(k) < 0).map((k, i) => '<button type="button" class="fchip' + (i === 0 ? ' active' : '') + '" data-k="' + k + '">' + MLABEL(k) + '</button>').join('');
   chipsEl.addEventListener('click', (e) => {
     const b = e.target.closest('.fchip'); if (!b) return;
-    metric = b.dataset.k;
+    metric = b.dataset.k; tmStop(); baseLegend();
     [...chipsEl.children].forEach((c) => c.classList.toggle('active', c === b));
     renderPanel(); dirty = true;
   });
 
   const panelEl = document.getElementById('gx-panel');
   function renderPanel() {
+    if (tm) { renderTmPanel(); return; }
     if (!selected || !C[selected]) {
       const best = topCountries(3);
       panelEl.innerHTML = '<div class="gx-ph">' +
@@ -378,7 +428,11 @@ for (const [iso, m] of Object.entries(countryMeta as Record<string, any>)) {
     panelEl.innerHTML =
       '<div class="gx-head"><span class="gx-flag">' + flag(c.a2) + '</span><div><h3>' + c.n + '</h3>' +
       '<span class="gx-dim">' + selected + ' · rank among countries with data</span></div></div>' +
-      (s != null
+      (metric !== 'score'
+        ? '<div class="gx-score"><span class="gx-big">' + fmt(metric, valOf(selected, metric)) + '</span>' +
+          (c.v[metric] ? '<span class="gx-pill" style="background:' + hexA(tierColor(pctOf(selected, metric)), 0.16) + '">#' + c.v[metric][1] + ' of ' + META[metric].n + '</span>' : '') + '</div>' +
+          '<p class="gx-dim" style="margin:2px 0 8px">' + META[metric].label + (unitOf(metric) ? ', ' + unitOf(metric) : '') + ', ' + META[metric].period + '</p>'
+        : s != null
         ? '<div class="gx-score"><span class="gx-big">' + s + '<em>/100</em></span>' +
           '<span class="gx-pill" style="background:' + hexA(tierColor(s), 0.16) + ';color:' + tierColor(s) + '">' + tierName(s) + '</span></div>' +
           '<p class="gx-dim" style="margin:2px 0 8px">BullDozer composite — mean percentile across 8 indicators</p>'
@@ -386,6 +440,48 @@ for (const [iso, m] of Object.entries(countryMeta as Record<string, any>)) {
       '<div class="gx-rows">' + rows + '</div>' +
       '<p class="gx-dim" style="margin-top:10px">Latest measured year of each dataset · every number sourced.</p>';
   }
+  const tmFmt = (v) => (v == null ? 'no data' : (tm.prefix || '') + v.toLocaleString('en-US', { minimumFractionDigits: tm.dp, maximumFractionDigits: tm.dp }) + (tm.unit[0] === '%' ? '%' : ''));
+  // The panel in this mode: the country's own line against the median country.
+  // Drawn once per country and series; while playing only the marker moves.
+  function renderTmPanel() {
+    const c = selected ? C[selected] : null, row = c && tm.v[selected] ? tm.v[selected] : null;
+    panelEl._none = !!c && !row;
+    const W = 320, H = 150, Y = tm.years, x0 = Y[0], x1 = Y[Y.length - 1];
+    const all = (row || []).concat(tm.median).filter((v) => v != null);
+    const lo = Math.min(0, ...all), hi = Math.max(...all) || 1;
+    const sx = (i) => 4 + ((Y[i] - x0) / (x1 - x0)) * (W - 8), sy = (v) => H - 6 - ((v - lo) / (hi - lo)) * (H - 18);
+    const line = (r) => { let d = '', pen = false; r.forEach((v, i) => { if (v == null) { pen = false; return; } d += (pen ? 'L' : 'M') + sx(i).toFixed(1) + ' ' + sy(v).toFixed(1); pen = true; }); return d; };
+    let a = -1, b = -1;
+    if (row) row.forEach((v, i) => { if (v != null) { if (a < 0) a = i; b = i; } });
+    panelEl.innerHTML =
+      '<div class="gx-head">' + (c ? '<span class="gx-flag">' + flag(c.a2) + '</span>' : '') + '<div><h3>' + (c ? c.n : 'The median country') + '</h3>' +
+      '<span class="gx-dim">' + (tm.unit === inSentence(tm.label) ? tm.label : tm.label + ', ' + tm.unit) + '</span></div></div>' +
+      '<div class="gx-tmnow"><b id="gx-tmv"></b><span id="gx-tmy"></span></div>' +
+      '<div class="gx-tmplot"><svg class="gx-tmsvg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + tm.label + ', ' + x0 + ' to ' + x1 + '">' +
+      '<line x1="4" x2="' + (W - 4) + '" y1="' + sy(lo) + '" y2="' + sy(lo) + '" stroke="var(--border)"/>' +
+      '<path d="' + line(tm.median) + '" fill="none" stroke="var(--text-dim)" stroke-width="1.5" stroke-dasharray="4 3"/>' +
+      (row ? '<path d="' + line(row) + '" fill="none" stroke="var(--gx-tmline)" stroke-width="2.5" stroke-linejoin="round"/>' : '') +
+      '<line id="gx-tmx" y1="4" y2="' + (H - 6) + '" stroke="var(--text-dim)" stroke-width="1"/>' +
+      '<circle id="gx-tmc" r="4.5" fill="var(--gx-tmline)" stroke="var(--bg-card)" stroke-width="2"/></svg>' +
+      '<div class="gx-tmhi">' + tmFmt(hi) + '</div></div>' +
+      '<div class="gx-tmax"><span>' + x0 + '</span><span>' + x1 + '</span></div>' +
+      '<p class="gx-dim gx-tmkey">' + (row ? '<i class="k1"></i>' + c.n + ' ' : '') + '<i class="k2"></i>Median country</p>' +
+      (row && a !== b ? '<p class="gx-tmsum">' + Y[a] + ': <b>' + tmFmt(row[a]) + '</b> → ' + Y[b] + ': <b>' + tmFmt(row[b]) + '</b></p>' : '') +
+      (c && !row ? '<p class="gx-dim">This series has no figures for ' + c.n + '; the line is the median country.</p>' : '') +
+      '<p class="gx-dim">' + tm.note + '</p>' +
+      '<p class="gx-dim">Source: <a href="' + tm.url + '" target="_blank" rel="noopener">' + tm.source + '</a>. Colour steps are the same in every year; grey means no figure. Borders are today’s.</p>';
+    panelEl._tm = { sx, sy, row: row || tm.median };
+    tmMark();
+  }
+  function tmMark() {
+    const g = panelEl._tm, v = g.row[tmI], x = g.sx(tmI);
+    document.getElementById('gx-tmv').textContent = panelEl._none ? 'No figures' : tmFmt(v);
+    document.getElementById('gx-tmy').textContent = panelEl._none ? '' : 'in ' + tm.years[tmI];
+    const l = document.getElementById('gx-tmx'), c = document.getElementById('gx-tmc');
+    l.setAttribute('x1', x); l.setAttribute('x2', x);
+    c.style.display = v == null ? 'none' : ''; if (v != null) { c.setAttribute('cx', x); c.setAttribute('cy', g.sy(v)); }
+  }
+
   // Below the 860px breakpoint the panel sits under the globe, so a tap on a
   // country changed nothing on screen. After a touch selection, scroll just
   // far enough that the panel's heading shows, keeping as much of the globe
@@ -421,19 +517,84 @@ for (const [iso, m] of Object.entries(countryMeta as Record<string, any>)) {
     if (!selected) renderPanel();
   });
 
-  document.getElementById('gx-legend').innerHTML =
+  const legendEl = document.getElementById('gx-legend');
+  const tierLegend =
     [['Thriving', PAL[0]], ['Solid', PAL[1]], ['Mixed', PAL[2]], ['Strained', PAL[3]], ['Critical', PAL[4]]]
       .map(([n, c]) => '<span class="lg"><i style="background:' + c + '"></i>' + n + '</span>').join('') +
     '<span class="lg lg-nd"><i></i>No data</span>';
+
+  // Coloured by one indicator the tiers are fifths of its ranking, not a verdict.
+  function baseLegend() {
+    legendEl.innerHTML = metric === 'score' ? tierLegend
+      : ['Best fifth', '2nd', '3rd', '4th', 'Weakest fifth'].map((n, i) => '<span class="lg"><i style="background:' + PAL[i] + '"></i>' + n + '</span>').join('') + '<span class="lg lg-nd"><i></i>No data</span>';
+  }
+  baseLegend();
+  function tmLegend() {
+    const b = tm.breaks, f = (x) => (tm.prefix || '') + x.toLocaleString('en-US') + (tm.unit[0] === '%' ? '%' : '');
+    const t = ['under ' + f(b[0]), f(b[0]) + '–' + f(b[1]), f(b[1]) + '–' + f(b[2]), f(b[2]) + '–' + f(b[3]), f(b[3]) + ' and over'];
+    legendEl.innerHTML = t.map((n, i) => '<span class="lg"><i style="background:' + tmPal()[i] + '"></i>' + n + '</span>').join('') + '<span class="lg lg-nd"><i></i>No data</span>';
+  }
+  new MutationObserver(() => { if (tm) tmLegend(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
+  const tmEl = document.getElementById('gx-tm'), player = document.getElementById('gx-player');
+  const playB = document.getElementById('gx-play'), yearR = document.getElementById('gx-year'), yearL = document.getElementById('gx-yl');
+  let tmReq = 0;
+  function tmPlay(on) { tmPlaying = on; tmLast = performance.now(); playB.textContent = on ? '❚❚' : '▶'; playB.setAttribute('aria-label', on ? 'Pause' : 'Play'); }
+  function tmSet(i) {
+    tmI = i; yearR.value = i; yearL.textContent = tm.years[i]; yearR.setAttribute('aria-valuetext', tm.years[i]);
+    tmMark(); dirty = true;
+  }
+  function tmPress(k) {
+    if (!tmEl) return;
+    [...tmEl.children].forEach((b) => { const on = b.dataset.tm === k; b.classList.toggle('active', on); b.setAttribute('aria-pressed', on); });
+  }
+  function tmStop() {
+    tmReq++;
+    if (!tm) { tmPress(null); return; }
+    tmPlay(false); tm = null; player.hidden = true; tmPress(null); baseLegend(); document.body.classList.remove('gx-playing');
+  }
+  if (tmEl) {
+    const cache = {};
+    tmEl.addEventListener('click', async (e) => {
+      const b = e.target.closest('[data-tm]'); if (!b) return;
+      const k = b.dataset.tm, req = ++tmReq;
+      tmPress(k);
+      try {
+        if (!cache[k]) { const r = await fetch(base + '/data/tm/' + k + '.json'); if (!r.ok) throw 0; cache[k] = await r.json(); }
+      } catch (err) {
+        if (req !== tmReq) return;
+        tmStop(); [...chipsEl.children].forEach((c) => c.classList.toggle('active', c.dataset.k === metric));
+        panelEl.innerHTML = '<p class="gx-dim">This series did not load. Check the connection and try again.</p>';
+        dirty = true; return;
+      }
+      if (req !== tmReq) return; // another chip was pressed meanwhile
+      tm = cache[k];
+      [...chipsEl.children].forEach((c) => c.classList.remove('active'));
+      yearR.max = tm.years.length - 1; player.hidden = false;
+      tmI = reduceMotion ? tm.years.length - 1 : 0;
+      document.body.classList.add('gx-playing'); // the install hint would cover the slider
+      renderPanel(); tmLegend(); tmSet(tmI); tmPlay(!reduceMotion);
+      tmLast += 900; // the first year stands a moment
+      // Stacked, the chips push the globe down: bring globe, slider and year in.
+      if (stacked.matches) window.scrollBy({ top: stage.getBoundingClientRect().top - 68, behavior: reduceMotion ? 'auto' : 'smooth' });
+    });
+    yearR.addEventListener('input', () => { tmPlay(false); tmSet(+yearR.value); });
+    playB.addEventListener('click', () => { if (!tmPlaying && tmI >= tm.years.length - 1) tmSet(0); tmPlay(!tmPlaying); });
+  }
 
   // Off screen or in a hidden tab the globe neither spins nor redraws: the
   // idle spin redrew every frame, a steady load on slow phones that each tap
   // elsewhere on the page had to wait behind (INP, Nov 2026).
   let onScreen = true;
-  if ('IntersectionObserver' in window) new IntersectionObserver((es) => { onScreen = es.some((e) => e.isIntersecting); }).observe(canvas);
+  if ('IntersectionObserver' in window) new IntersectionObserver((es) => { onScreen = es.some((e) => e.isIntersecting); }).observe(document.querySelector('.gx-grid'));
   function frame() {
     if (!onScreen || document.hidden) { requestAnimationFrame(frame); return; }
     if (tween) tween();
+    if (tmPlaying) {
+      // About twelve seconds a series, whatever its length.
+      const now = performance.now(), step = Math.max(90, Math.min(400, 12000 / tm.years.length));
+      if (now - tmLast >= step) { tmLast = now; if (tmI < tm.years.length - 1) tmSet(tmI + 1); else tmPlay(false); }
+    }
     if (view === 'globe' && !dragging && (Math.abs(vel[0]) > 0.02 || Math.abs(vel[1]) > 0.02)) {
       rot[0] += vel[0]; rot[1] = Math.max(-78, Math.min(78, rot[1] - vel[1]));
       vel = [vel[0] * 0.94, vel[1] * 0.94];
@@ -463,6 +624,14 @@ for (const [iso, m] of Object.entries(countryMeta as Record<string, any>)) {
      dark amber for readable text and would sink the dark label. */
   .globe-x .gx-vbtn.active { background: var(--accent-fill, var(--accent)); color: #1a1300; }
   .globe-x .fchips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .gx-tmrow { margin: -2px 0 10px; }
+  .gx-tmrow .fchip span { font-size: 9px; opacity: 0.75; margin-right: 2px; }
+  .gx-player { display: flex; align-items: center; gap: 12px; width: 100%; margin-top: 10px; }
+  .gx-player[hidden] { display: none; }
+  #gx-play { flex: none; width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--accent-fill, #ffb000); color: #1a1300; font-size: 14px; cursor: pointer; }
+  #gx-play:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+  #gx-year { flex: 1; min-width: 0; height: 32px; accent-color: var(--accent); }
+  #gx-yl { flex: none; font: 700 26px/1 var(--mono); font-variant-numeric: tabular-nums; }
   .gx-grid { display: grid; grid-template-columns: minmax(300px, 620px) minmax(280px, 1fr); gap: 22px; align-items: start; }
   /* A column at every width: the legend sits under the globe instead of
      floating over its bottom edge, where on desktop it wrapped to two lines
@@ -493,13 +662,41 @@ for (const [iso, m] of Object.entries(countryMeta as Record<string, any>)) {
 </style>
 
 <style is:global>
+  body.gx-playing #a2hs { display: none !important; }
+  .gx-tmplot { position: relative; }
+  .gx-tmhi { position: absolute; right: 0; top: -8px; font: 11px var(--mono); color: var(--text-dim); text-align: right; pointer-events: none; }
+  /* With the timeline: the map-style switch shares the first caption's line,
+     and on narrow screens each chip group is one row that scrolls sideways. */
+  .gx-tl { position: relative; }
+  .gx-tl .gx-views { position: absolute; right: 0; top: -8px; margin: 0; z-index: 2; }
+  .gx-tl > .gx-mlabel { display: block; min-height: 26px; }
+  @media (max-width: 860px) {
+    .globe-x.gx-tl .fchips { flex-wrap: nowrap !important; overflow-x: auto; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, #000 90%, transparent); mask-image: linear-gradient(90deg, #000 90%, transparent); padding-right: 28px; }
+    .globe-x.gx-tl .fchips::-webkit-scrollbar { display: none; }
+    .gx-tl .fchip { flex: none; }
+    .gx-tl > .gx-mlabel { min-height: 34px; }
+    .globe-x.gx-tl .gx-vbtn { padding-left: 9px; padding-right: 9px; }
+  }
+  .globe-x { --gx-tmline: #338ced; }
+  html[data-theme='light'] .globe-x { --gx-tmline: #1b64be; }
+  .gx-tmnow { display: flex; align-items: baseline; gap: 8px; margin: 12px 0 4px; }
+  .gx-tmnow b { font-size: 34px; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .gx-tmnow span { color: var(--text-dim); font-size: 14px; }
+  .gx-tmsvg { display: block; width: 100%; height: auto; }
+  .gx-tmax { display: flex; justify-content: space-between; font: 12px var(--mono); color: var(--text-dim); }
+  .gx-tmkey { margin: 6px 0; }
+  .gx-tmkey i { display: inline-block; width: 16px; height: 0; vertical-align: middle; margin-right: 5px; border-top: 2.5px solid var(--gx-tmline); }
+  .gx-tmkey i.k2 { border-top: 1.5px dashed var(--text-dim); margin-left: 8px; }
+  .gx-tmsum { margin: 6px 0; font-size: 14px; }
+  .gx-panel p a { text-decoration: underline; }
+  @media (pointer: coarse) { .gx-tmrow .fchip { min-height: 40px; padding: 8px 14px; } }
   /* The panel and legend markup is written with innerHTML at runtime, so it
      never receives Astro's scope attribute and scoped selectors miss it.
      These rules are global but namespaced under the unique #gx-panel /
      #gx-legend ids, so they can't leak onto the rest of the site. */
   #gx-legend .lg { display: inline-flex; align-items: center; gap: 5px; }
   #gx-legend i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
-  #gx-legend .lg-nd i { background: var(--border); }
+  #gx-legend .lg-nd i { background: var(--border); box-shadow: 0 0 0 1px var(--text-dim); }
   #gx-panel .gx-ph { display: flex; flex-direction: column; gap: 10px; font-size: 14px; line-height: 1.55; color: var(--text-dim); }
   #gx-panel .gx-ph b { color: var(--text); }
   #gx-panel .gx-ph p { margin: 0; }  /* the flex gap spaces them; UA margins doubled it */

@@ -1,0 +1,219 @@
+---
+// The front page as it was until the redesign of January 2027, kept whole and
+// published at /bulldozer-old/ (out of search) in case it is wanted back.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { statSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import QuizGame from '../components/QuizGame.astro';
+import GlobeExplorer from '@components/GlobeExplorer.astro';
+import RecentlyAdded from '@components/RecentlyAdded.astro';
+import { datasets, datasetsByKind, getDataset } from '@data/datasets';
+import { upcoming } from '@data/releases';
+import { stories as storyList } from '@data/stories';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+// Read off the file itself: the popup carried a hardcoded 16 MB while the APK had
+// grown to 19, and a number nobody recomputes is a number that drifts.
+const apkMB = Math.round(statSync(fileURLToPath(new URL('../../public/downloads/bulldozer-stats.apk', import.meta.url))).size / 1048576);
+
+// Featured story — the happiest countries, previewed with the Europe map.
+const happy = getDataset('whr-happiness');
+const happyLatest = happy ? [...new Set(happy.data.map((o) => o.period))].sort().at(-1) : null;
+// WHR names each edition after its publication year, one past the last survey
+// year stored as the period ("2025" is the World Happiness Report 2026, as the
+// story itself says), so the link names the edition, not the period.
+const whrEdition = happyLatest ? Number(happyLatest) + 1 : null;
+const month = new Date().getMonth() + 1;
+const calendar = upcoming(month).slice(0, 6);
+
+const stories = storyList.map((s) => ({ ...s, href: `${base}/stories/${s.slug}/` }));
+const [feature, ...rest] = stories;
+
+const picks = ['imf-gdp-growth', 'v-dem-v2x-libdem', 'wb-life-expectancy', 'imf-inflation', 'qog-ti-cpi', 'gapminder-internet']
+  .map((s) => getDataset(s)).filter(Boolean) as NonNullable<ReturnType<typeof getDataset>>[];
+
+const browse = [
+  { title: 'Charts', href: `${base}/explore/`, desc: 'Pick any indicator, period and country — bars, table or world map.' },
+  { title: 'Stats', href: `${base}/macro/`, desc: `${datasetsByKind('macro').length} objective indicators — economy, demographics, health, governance, environment, risk.` },
+  { title: 'Polls', href: `${base}/surveys/`, desc: `${datasetsByKind('survey').length} opinion & perception studies — happiness, attitudes, risk perception.` },
+  { title: 'Glossary', href: `${base}/glossary/`, desc: 'Plain-language explanations of every metric and method.' },
+];
+---
+<BaseLayout active="news" noindex canonicalPath="/bulldozer/">
+  <section class="hero">
+    <div class="container">
+      <div class="hero-tools">
+        <div class="pwa-hint" id="pwa-hint" hidden>
+          <button type="button" class="pwa-chip" id="pwa-chip">📱 Get the app</button>
+          <div class="pwa-pop" id="pwa-pop" hidden>
+            <p><b>BullDozer Stats, wherever you are.</b> On Google Play and the App Store, a Mac app, a Telegram bot, or this site installed as a web app.</p>
+            <div class="app-links">
+              <a class="app-link" href="https://play.google.com/store/apps/details?id=ai.azenha.bulldozer">
+                <svg class="app-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7.2 8.4h9.6v7.4c0 .7-.6 1.3-1.3 1.3h-.8v2.2c0 .6-.5 1.1-1.1 1.1s-1.1-.5-1.1-1.1v-2.2h-1v2.2c0 .6-.5 1.1-1.1 1.1s-1.1-.5-1.1-1.1v-2.2h-.8c-.7 0-1.3-.6-1.3-1.3V8.4Zm-2.1.2c.6 0 1.1.5 1.1 1.1v4.8c0 .6-.5 1.1-1.1 1.1S4 15.1 4 14.5V9.7c0-.6.5-1.1 1.1-1.1Zm13.8 0c.6 0 1.1.5 1.1 1.1v4.8c0 .6-.5 1.1-1.1 1.1s-1.1-.5-1.1-1.1V9.7c0-.6.5-1.1 1.1-1.1ZM8.1 7.3c.2-1.2.9-2.2 1.8-2.8L9 2.9c-.1-.2 0-.4.2-.5s.4 0 .5.2l.9 1.6c.4-.1.9-.2 1.4-.2s1 .1 1.4.2l.9-1.6c.1-.2.3-.3.5-.2s.3.3.2.5l-.9 1.6c.9.6 1.6 1.6 1.8 2.8H8.1Zm2.1-1.5c-.3 0-.5.2-.5.5s.2.5.5.5.5-.2.5-.5-.2-.5-.5-.5Zm3.6 0c-.3 0-.5.2-.5.5s.2.5.5.5.5-.2.5-.5-.2-.5-.5-.5Z"/></svg>
+                <span>Android<small>Google Play</small></span>
+              </a>
+              <a class="app-link" href="https://apps.apple.com/app/id6797664814">
+                <svg class="app-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.8c0-2.1 1.7-3.1 1.8-3.2-1-1.4-2.5-1.6-3-1.6-1.3-.1-2.5.7-3.1.7-.7 0-1.7-.7-2.8-.7-1.4 0-2.7.8-3.4 2.1-1.5 2.6-.4 6.4 1.1 8.5.7 1 1.5 2.2 2.7 2.1 1.1 0 1.5-.7 2.8-.7s1.7.7 2.8.7c1.2 0 1.9-1 2.6-2.1.8-1.2 1.1-2.3 1.2-2.4 0 0-2.7-1-2.7-3.4ZM14.3 6.6c.6-.7 1-1.7.9-2.7-.9 0-1.9.6-2.5 1.3-.6.7-1 1.6-.9 2.6 1 .1 2-.5 2.5-1.2Z"/></svg>
+                <span>iOS<small>App Store</small></span>
+              </a>
+              <a class="app-link" href="/dl/BullDozer-mac.dmg" download>
+                <svg class="app-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.8c0-2.1 1.7-3.1 1.8-3.2-1-1.4-2.5-1.6-3-1.6-1.3-.1-2.5.7-3.1.7-.7 0-1.7-.7-2.8-.7-1.4 0-2.7.8-3.4 2.1-1.5 2.6-.4 6.4 1.1 8.5.7 1 1.5 2.2 2.7 2.1 1.1 0 1.5-.7 2.8-.7s1.7.7 2.8.7c1.2 0 1.9-1 2.6-2.1.8-1.2 1.1-2.3 1.2-2.4 0 0-2.7-1-2.7-3.4ZM14.3 6.6c.6-.7 1-1.7.9-2.7-.9 0-1.9.6-2.5 1.3-.6.7-1 1.6-.9 2.6 1 .1 2-.5 2.5-1.2Z"/></svg>
+                <span>macOS<small>Intel &amp; Apple silicon</small></span>
+              </a>
+              <a class="app-link" href="/dl/BullDozer-setup.exe" download>
+                <svg class="app-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 5.6 10.1 4.6v6.9H3V5.6Zm8.4-1.2L21 3v8.5h-9.6V4.4ZM3 12.8h7.1v6.9L3 18.6v-5.8Zm8.4 0H21V21l-9.6-1.4v-6.8Z"/></svg>
+                <span>Windows<small>installer</small></span>
+              </a>
+              <button type="button" class="app-link" id="pwa-webapp">
+                <svg class="app-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17 1.01 7 1c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-1.99-2-1.99ZM17 19H7V5h10v14Zm-4-7v4h-2v-4H8l4-4 4 4h-3Z"/></svg>
+                <span>Web app<small>PWA</small></span>
+              </button>
+              <a class="app-link" href="https://t.me/bulldozer_ebot">
+                <svg class="app-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.9 4.3 18.7 19c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.4-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.3 12.7 1.5 11.2c-1-.3-1-1 .2-1.5l19-7.3c.9-.3 1.6.2 1.2 1.9Z"/></svg>
+                <span>Telegram<small>bot</small></span>
+              </a>
+            </div>
+            <p class="pwa-ios" hidden>On iPhone (Safari): tap <b>Share</b> ⬆️ → <b>Add to Home Screen</b>.</p>
+            <p class="pwa-other">No Google Play? <a href={`${base}/downloads/bulldozer-stats.apk`} download>Android APK, {apkMB} MB</a> — allow <b>install from unknown sources</b> when your phone asks.</p>
+          </div>
+        </div>
+        <!-- One toggle for the whole site (BaseLayout wires every [data-theme-toggle]);
+             the label is picked by CSS from html[data-theme], so this chip, the header
+             icon and the burger item can never disagree. -->
+        <button type="button" class="pwa-chip" id="theme-toggle" data-theme-toggle><span class="th-to-light">☀️ Light theme</span><span class="th-to-dark">🌙 Dark theme</span></button>
+      </div>
+      <span class="kicker">Marketing Analytics &amp; Research</span>
+      <h1>Bulldoze the noise. <span class="hl">Mine the signal.</span></h1>
+      <p>Visual data stories and {datasets.length} public, parsed datasets — surveys, IMF & World Bank macro, democracy and wellbeing — every number sourced, every metric explained.</p>
+    </div>
+  </section>
+
+  <script>
+    (function () {
+      const hint = document.getElementById('pwa-hint');
+      if (!hint) return;
+      const chip = document.getElementById('pwa-chip');
+      const pop = document.getElementById('pwa-pop');
+      const webappBtn = document.getElementById('pwa-webapp');
+      const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+      hint.querySelector('.pwa-ios').hidden = !isIOS;
+      hint.querySelector('.pwa-other').hidden = isIOS;
+      hint.hidden = false;                          // native downloads work on any device
+      let deferred = null;
+      window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferred = e; });
+      chip.addEventListener('click', () => { pop.hidden = !pop.hidden; });
+      webappBtn.addEventListener('click', async () => {
+        if (deferred) { deferred.prompt(); await deferred.userChoice; deferred = null; pop.hidden = true; }
+        // no native prompt (iOS / already installed): the manual hint below stays visible
+      });
+      document.addEventListener('click', (e) => { if (!hint.contains(e.target)) pop.hidden = true; });
+      window.addEventListener('appinstalled', () => { pop.hidden = true; });
+    })();
+
+  </script>
+
+  <section class="section" id="stories">
+    <div class="container">
+      <nav class="explore-nav">
+        <a class="ghost-btn" href="#stories">📰 Stories</a>
+        <a class="ghost-btn" href="#dashboards">📊 Dashboards</a>
+        <a class="ghost-btn" href="#releases">🗓️ Data releases</a>
+        <a class="ghost-btn" href="#browse">🧭 Browse</a>
+      </nav>
+      <span class="kicker">News &amp; data stories</span>
+      <h2>What the data is saying</h2>
+      <p class="sub">Visual stories built on public data.</p>
+
+      <div class="card news-card news-feature" style="margin-top:8px">
+        <a class="news-feature-head" href={feature.href}>
+          <span class="tag">{feature.tag}</span>
+          <h3>{feature.title}</h3>
+          <p class="meta">{feature.dek}</p>
+        </a>
+        <p class="meta" style="margin:6px 0 2px">The whole world at a glance — every country scored across 8 open datasets, happiness among them. Spin the globe or switch to the flat map, then click a country for its key indicators.</p>
+        <GlobeExplorer />
+        <a class="meta feature-more" href={feature.href} style="color:var(--accent); display:inline-block; margin-top:14px">Read the story · World Happiness Report {whrEdition} →</a>
+      </div>
+
+      <div class="quiz-box">
+        <div class="quiz-row">
+          <span class="quiz-blurb"><span class="q-emo">🎯</span> <b>Country Quiz</b> — one mystery country, five real statistics. Most people lose to a chimp. Will you?</span>
+          <span class="quiz-btns">
+            <a class="quiz-play" id="quiz-play" href={`${base}/quiz/`}>New game 🎲</a>
+            <a class="ghost-btn" href={`${base}/explore/`} style="margin:0">Try other charts →</a>
+          </span>
+        </div>
+        <QuizGame autostart />
+      </div>
+      <script>
+        // The game auto-starts below; this button restarts it. The href to /quiz
+        // stays as the no-JS fallback.
+        document.getElementById('quiz-play')?.addEventListener('click', (e) => {
+          e.preventDefault();
+          document.getElementById('q-start-btn')!.click();
+          document.getElementById('quiz-game-root')!.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+      </script>
+
+      <div class="grid cols-2" style="margin-top:16px">
+        {rest.map((s) => (
+          <a class="card link news-card" href={s.href}>
+            <span class="tag">{s.tag}</span>
+            <h3>{s.title}</h3>
+            <p class="meta">{s.dek}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0" id="dashboards">
+    <div class="container">
+      <h2>Featured dashboards</h2>
+      <p class="sub">Jump straight into the numbers.</p>
+      <div class="grid cols-3">
+        {picks.map((d) => (
+          <a class="card link" href={`${base}/dataset/${d.slug}/`}>
+            <h3 style="font-size:16px">{d.title}</h3>
+            <p class="meta">{d.summary}</p>
+            <span class="pill">{d.source}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <RecentlyAdded />
+
+  <section class="section" style="padding-top:0" id="releases">
+    <div class="container">
+      <h2>Data release calendar</h2>
+      <p class="sub">When the next big numbers drop — sorted by what’s coming up.</p>
+      <div class="releases">
+        {calendar.map((r) => (
+          <a class="rel-row" href={r.url} target="_blank" rel="noopener">
+            <span class={`rel-when ${r.kind}`}>{r.window}</span>
+            <span class="rel-body">
+              <b>{r.name} ↗</b>
+              <span class="meta">{r.description}</span>
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0" id="browse">
+    <div class="container">
+      <h2>Browse</h2>
+      <p class="sub">All {datasets.length} datasets, every source, fully interactive.</p>
+      <div class="grid cols-2">
+        {browse.map((b) => (
+          <a class="card link" href={b.href}>
+            <h3>{b.title}</h3>
+            <p class="meta">{b.desc}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

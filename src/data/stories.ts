@@ -17,7 +17,7 @@ export const stories: Story[] = [
     slug: 'what-people-die-of',
     tag: 'WHO Global Health Estimates',
     title: 'What the world dies of',
-    dek: 'Cancer is a sign of a long life: across countries, the cancer share of deaths tracks life expectancy far more closely than income (2021, a COVID-19 year).',
+    dek: 'Cancer is a sign of a long life: across countries, the cancer share of deaths tracks life expectancy more closely than income (2021, a COVID-19 year).',
   },
   {
     slug: 'strongest-democracies',

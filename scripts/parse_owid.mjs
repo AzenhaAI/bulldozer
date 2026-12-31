@@ -14,7 +14,7 @@ const GAP = join(homedir(), 'Library', 'Mobile Documents', 'com~apple~CloudDocs'
 const REF_YEAR = new Date().getFullYear();
 
 const INDICATORS = [
-  { grapher: 'mean-years-of-schooling-long-run', slug: 'owid-schooling', title: 'Mean Years of Schooling', unit: 'years', topic: 'education', mode: 'pp', dp: 1, summary: 'Average years of formal education among adults.' },
+  { grapher: 'mean-years-of-schooling-long-run', slug: 'owid-schooling', title: 'Mean Years of Schooling', unit: 'years', topic: 'education', mode: 'pp', dp: 1, projectedFrom: '2015', summary: 'Average years of formal education among adults. Figures from 2015 on are projections by the source (Barro–Lee and Lee–Lee).' },
   { grapher: 'share-of-the-population-with-access-to-electricity', slug: 'owid-electricity', title: 'Access to Electricity', unit: '%', topic: 'connectivity', mode: 'pp', dp: 1, summary: 'Share of the population with access to electricity.' },
   { grapher: 'share-of-population-in-extreme-poverty', slug: 'owid-extreme-poverty', title: 'Extreme Poverty', unit: '%', topic: 'economy', mode: 'pp', dp: 1, latest: true,
     summary: 'Share of the population living below the international poverty line ($3 a day, 2021 prices), from national household surveys. Each country’s latest survey, so years differ.' },
@@ -92,6 +92,7 @@ async function main() {
     await writeDataset('macro', cfg.slug, {
       title: cfg.title, summary: `${cfg.summary} Our World in Data, ${periods[0]}–${periods.at(-1)}.`,
       ...(cfg.latest ? { latestPerCountry: true } : {}),
+      ...(cfg.projectedFrom ? { projectedFrom: cfg.projectedFrom } : {}),
       unit: cfg.unit, valueLabel: cfg.title, changeMode: cfg.mode, topic: cfg.topic,
       source: 'Our World in Data', license: 'CC BY 4.0',
       url: `https://ourworldindata.org/grapher/${cfg.grapher}`, parsedAt: new Date().toISOString().slice(0, 10),

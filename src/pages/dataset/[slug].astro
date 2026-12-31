@@ -318,7 +318,7 @@ const breadcrumbLd = {
     <section class="section" style="padding-top:0">
       <div class="container">
         <h2>Movers</h2>
-        <p class="sub">Biggest changes{moverPeriods.length > 1 ? `, ${moverPeriods.at(-2)} to ${moverPeriods.at(-1)}` : ''}{pfYear != null ? ' (observed years; the IMF projection is not counted)' : ''}.{moversBase > 0 && ` Only ${noun === 'company' ? 'companies' : 'countries'} with at least ${moversBase.toLocaleString('en-US')}${moversUnit} in ${moverPeriods.at(-2)}: a percent change on a smaller base is noise (20 becoming 80 is +300%).`}</p>
+        <p class="sub">Biggest changes{moverPeriods.length > 1 ? `, ${moverPeriods.at(-2)} to ${moverPeriods.at(-1)}` : ''}{pfYear != null ? ' (observed years; projections are not counted)' : ''}.{moversBase > 0 && ` Only ${noun === 'company' ? 'companies' : 'countries'} with at least ${moversBase.toLocaleString('en-US')}${moversUnit} in ${moverPeriods.at(-2)}: a percent change on a smaller base is noise (20 becoming 80 is +300%).`}</p>
         <MoversTable data={observedData} n={5} unit={valSuffix} fullUnit={ds.unit} mode={ds.changeMode} better={ds.better} bandData={ds.data} />
       </div>
     </section>
